@@ -66,7 +66,10 @@ Coverage: **${vendorCount} vendor IDs / ${filterCount} valid HID filters** (${sk
 > **Live check (this machine):** Logitech G502 HERO (\`046d:c08b\`, USB, HID++ short/long collections)
 > was auto-detected as \`G502 HERO Gaming Mouse\` with 9 buttons; \`read_dpi\` returned
 > \`{dpi: 1200, min: 100, max: 25600, step: 50, default: 1000}\` and \`read_report_rate\` returned
-> \`{hz: 1000, supported_hz: [1000, 500, 250, 125]}\` through the named-pipe IPC.
+> \`{hz: 1000, supported_hz: [1000, 500, 250, 125]}\` through the named-pipe IPC. The installed
+> build shows the G HUB G502 HERO product render on the Devices card and, on Assignments, the same
+> picture with 9 callout lines (Left, Right, Middle, Back, Forward, Wheel up, Wheel down, Tilt left,
+> Tilt right) wired to the detected controls.
 
 ## Vendor matrix
 
@@ -78,7 +81,8 @@ ${vendorRows}
 
 1. Plug in the mouse (USB, 2.4 G receiver, or Bluetooth) and open the config window.
 2. Confirm the device appears automatically on the Devices page with the correct VID/PID,
-   connection type and support level. No manual picker or illustration is involved.
+   connection type and support level. No manual picker is involved; the card shows the device
+   picture when one is registered in \`src/lib/deviceArt.ts\`, otherwise the vector illustration.
 3. Unplug and replug to confirm \`WM_DEVICECHANGE\` hotplug updates the list without restarting
    the driver.
 4. Check the Diagnostics page: \`hook_installed = true\`, \`hook_thread_alive = true\`,
@@ -109,8 +113,8 @@ const artefacts = [
   ['driver/target/release/hy4flash-driver.exe', 'Resident native driver (release)'],
   ['ui/src-tauri/target/release/hy4flash-ui.exe', 'On-demand config window shell (release)'],
   ['driver/registry/devices.toml', 'Auto-detection HID registry'],
-  ...(jsAsset ? [[`dist/assets/${jsAsset}`, 'Config UI JS bundle (UniHub base + driver bridge)']] : []),
-  ...(cssAsset ? [[`dist/assets/${cssAsset}`, 'Config UI CSS bundle (UniHub styles + autodetect)']] : []),
+  ...(jsAsset ? [[`dist/assets/${jsAsset}`, 'Config UI JS bundle (UniHub base + driver bridge + mouse pictures)']] : []),
+  ...(cssAsset ? [[`dist/assets/${cssAsset}`, 'Config UI CSS bundle (UniHub styles + mouse art)']] : []),
 ].filter(([p]) => exists(p));
 
 const checksumRows = artefacts
@@ -131,13 +135,17 @@ Branch: \`HY-4.1-Flash\` on \`Astra123489/openmouse\` (fork of \`OpenMouse-Proje
   with strict destroy-on-close (WebView2 is destroyed when the window closes, never hidden).
 - **UI base is the complete previous UniHub UI** (App, components, pages, store, lib, styles) copied
   into the branch, then upgraded: \`lib/backend.ts\`, \`lib/hardware.ts\` and \`lib/hid.ts\` speak the
-  driver named-pipe IPC; \`DeviceGlyph\` and \`DeviceControlMap\` replace the mouse artwork. Nori UI
-  stays vendored in \`vendor/nori-ui\` for component reuse.
+  driver named-pipe IPC. Nori UI stays vendored in \`vendor/nori-ui\` for component reuse.
+- **Detected mouse picture**: the Devices card, Assignments, LIGHTSYNC and Device Settings show the
+  connected mouse with its real product render (\`DeviceMouseArt\` + \`lib/deviceArt.ts\`, e.g. the
+  G HUB G502 HERO front render for \`046d-c08b\`). Assignments draws callout lines from each detected
+  button to its current action and accepts click/drop assignment on the picture; devices without a
+  registered picture fall back to the vector \`MouseLayoutArt\` illustration.
 - Adopted OpenMouse multi-brand HID filters: **${vendorCount} vendors / ${filterCount} valid filters**
   with automatic detection and \`WM_DEVICECHANGE\` hotplug. The registry is embedded in the driver at
   compile time, and vendor-wide wildcard filters (Logitech HID++) are supported.
-- Removed the mouse appearance modal, mouse illustrations, draggable button-piece customization,
-  bundled Python runtime, resident WebView2 and PostHog telemetry.
+- Removed the mouse appearance modal, finish picker, drag-to-move button pieces, bundled Python
+  runtime, resident WebView2 and PostHog telemetry.
 - Stability contract: sub-1 ms hook callback budget, dedicated hook thread, lock-free telemetry,
   1 s watchdog with verified hook reinstall, zero focus theft, panic hotkey
   \`Ctrl+Alt+Shift+Q\`.

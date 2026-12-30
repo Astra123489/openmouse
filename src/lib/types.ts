@@ -248,6 +248,42 @@ export interface LightingZoneDescriptor {
   label: string;
 }
 
+/* Mouse illustration types. The illustration is derived from the detected
+ * controls at runtime; nothing here is persisted in the config. */
+export type MouseFinish = "graphite" | "white" | "slate";
+
+export type MousePieceKind =
+  | "primary"
+  | "secondary"
+  | "wheel"
+  | "back"
+  | "forward"
+  | "side"
+  | "sniper"
+  | "dpi_up"
+  | "dpi_down"
+  | "profile"
+  | "tilt_left"
+  | "tilt_right"
+  | "wheel_up"
+  | "wheel_down"
+  | "extra";
+
+export interface MousePiece {
+  id: string;
+  kind: MousePieceKind;
+  x: number;
+  y: number;
+  rotation: number;
+  control_id: string | null;
+  z: number;
+}
+
+export interface MouseLayout {
+  version: 2;
+  pieces: MousePiece[];
+}
+
 export interface DpiRange {
   min: number;
   max: number;

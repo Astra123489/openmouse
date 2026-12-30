@@ -465,6 +465,16 @@
   pointer-events: none;
 }
 
+.device-card-mouse {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-height: 402px;
+  width: auto;
+  max-width: 100%;
+  filter: drop-shadow(0 22px 32px #000000a6);
+}
+
 .device-card-footer {
   display: flex;
   align-items: center;
@@ -530,6 +540,11 @@
 .device-collection-list .device-card-art {
   height: 112px;
   width: 100%;
+}
+
+.device-collection-list .device-card-mouse {
+  height: 112px;
+  max-height: 112px;
 }
 
 .device-collection-list .device-card-footer {
@@ -1679,4 +1694,7 @@
     height: 430px;
   }
 
+  .device-card-mouse {
+    max-height: 348px;
+  }
 }

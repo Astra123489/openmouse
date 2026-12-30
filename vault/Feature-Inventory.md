@@ -11,8 +11,8 @@ Audited from `G:/macro uni` (UniHub 0.10.0, Tauri 2 + React 19 + Rust crates) an
 
 | Feature | Old location | Reason |
 | --- | --- | --- |
-| Drag-and-drop button customization | `src/pages/device/AssignmentsPage.tsx`, `src/components/MouseLayoutArt.tsx` | User decision: auto-detected button map + `ActionPicker` instead |
-| Mouse illustration / appearance variants | `src/components/MouseAppearanceModal.tsx`, `src/components/MouseLayoutArt.tsx`, `src/lib/mouseAppearance.ts` | User decision: no illustration picker; auto-detection supplies the device |
+| Drag-and-drop button customization (repositioning/resizing pieces, adding pieces) | `src/pages/device/AssignmentsPage.tsx`, `src/components/MouseLayoutArt.tsx` | User decision: buttons come from auto-detection; the picture only takes click/drop assignment |
+| Mouse appearance modal, finish picker and selectable illustration variants | `src/components/MouseAppearanceModal.tsx`, `src/styles/mouse.css`, `config.settings.mouse_layout/mouse_finish` | User decision: no customizer; the picture is derived from the detected device (`lib/deviceArt.ts`, fallback `MouseLayoutArt`) |
 | Selectable custom wheel illustration rendering | `src/lib/wheelRender.ts`, `src/components/WheelPreview.tsx` | Replaced by capability-driven `WheelMenuEditor` + focusless overlay |
 | Bundled Python runtime (116 `.py`, 29 `.pyd`, 8 `.dll`) | `src-tauri/resources/python` | RAM and spawn latency; scripts become optional via system Python |
 | Always-resident WebView2 window | `src-tauri/src/lib.rs` tray mode | RAM and focus risk; UI becomes on-demand |

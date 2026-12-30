@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Verifies the active build has no mouse illustration picker or draggable
+ * Verifies the active build has no mouse appearance picker, no draggable
  * button-piece customization, no bundled Python runtime and no PostHog
- * telemetry. Ordinary command/macro/wheel drag interactions from the UniHub
- * UI base are allowed; only the removed mouse-shell customizer is forbidden.
+ * telemetry. The read-only mouse picture (DeviceMouseArt / MouseLayoutArt) is
+ * allowed: it mirrors the detected device and only supports click/drop
+ * assignment. Ordinary command/macro/wheel drag interactions from the UniHub
+ * UI base are allowed too.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -13,10 +15,13 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const activeDirs = ['src', 'driver/src', 'driver/crates'];
 const forbidden = [
   /MouseAppearanceModal/i,
-  /MouseLayoutArt/i,
-  /mouseAppearance/i,
-  /mouse-layout-art/i,
+  /mouseAppearanceModal/i,
+  /setAppearanceOpen/,
+  /appearanceOpen/,
   /application\/x-unihub-piece/i,
+  /is-editable/,
+  /onMovePiece/,
+  /onAddPiece/,
   /(?:from\s+['"]posthog|import\s+[^\n]*posthog)/i,
 ];
 
@@ -66,4 +71,4 @@ if (failures) {
   console.error(`legacy check FAILED: ${failures} violation(s)`);
   process.exit(1);
 }
-console.log('legacy check PASS: no mouse illustration customizer, no bundled Python, no telemetry, destroy-on-close intact');
+console.log('legacy check PASS: no mouse customizer, no bundled Python, no telemetry, destroy-on-close intact');

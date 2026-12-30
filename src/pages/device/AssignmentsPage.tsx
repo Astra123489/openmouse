@@ -11,8 +11,9 @@ import {
   X,
 } from "lucide-react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
-import { DeviceControlMap } from "../../components/DeviceControlMap";
+import { DeviceMouseArt } from "../../components/DeviceMouseArt";
 import { FeaturePanel } from "../../components/FeaturePanel";
+import { deviceArtFor } from "../../lib/deviceArt";
 import {
   actionCommands,
   commandSections,
@@ -53,10 +54,10 @@ const tabs: { id: CommandTab; label: string }[] = [
 ];
 
 const descriptions: Record<CommandTab, string> = {
-  commands: "Pick a command, then click a detected control — or drag it onto one.",
+  commands: "Pick a command, then click a button on the mouse — or drag it onto one.",
   keys: "Pick a key or press a shortcut, then choose a mouse button.",
   actions: "Assign DPI, profiles, media and mouse actions to any button.",
-  macros: "Pick a macro, then click a detected control — or drag it onto one.",
+  macros: "Pick a macro, then click a button on the mouse — or drag it onto one.",
   scripts: "Assign a script to a mouse button.",
   system: "Assign a system action, launch an app, or insert text.",
 };
@@ -217,7 +218,7 @@ export function AssignmentsPage() {
     const next: Record<string, string> = {};
     for (const control of device.controls) {
       const action = layerMap[control.id];
-      next[control.id] = action ? actionLabel(action, config) : "Default";
+      next[control.id] = action ? actionLabel(action, config) : control.label;
     }
     return next;
   }, [device, layerMap, config]);
@@ -324,6 +325,7 @@ export function AssignmentsPage() {
     const action = layerMap[control.id];
     return action?.type === "dpi" && typeof action.command === "object" && "shift" in action.command;
   });
+  const art = deviceArtFor(device);
 
   const engineProfile = engineInfo?.active_profile
     ? config.profiles.find((entry) => entry.id === engineInfo.active_profile)
@@ -745,7 +747,7 @@ export function AssignmentsPage() {
             <span>
               Assigning <strong>{pendingLabel}</strong>
             </span>
-            <span className="canvas-hint-sub">Click a detected control below</span>
+            <span className="canvas-hint-sub">Click a button on the mouse</span>
             <button aria-label="Cancel" onClick={cancelPending}>
               <X size={14} />
             </button>
@@ -753,13 +755,15 @@ export function AssignmentsPage() {
         ) : null}
 
         <div className="mouse-stage">
-          <DeviceControlMap
-            deviceName={device.name}
-            vendor={device.vendor}
-            controls={device.controls}
-            labels={labels}
-            selectedId={selectedControl}
+          <DeviceMouseArt
+            device={device}
+            art={art}
+            primary={profile.lighting.zones.primary}
+            logo={profile.lighting.zones.logo}
+            interactive
             pending={Boolean(pendingAction)}
+            selectedId={selectedControl}
+            labels={labels}
             onSelect={(controlId) => {
               if (pendingAction) assignToControl(controlId);
               else selectControl(controlId);

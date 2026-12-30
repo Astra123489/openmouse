@@ -8,7 +8,6 @@ import "./styles/device.css";
 import "./styles/macro.css";
 import "./styles/scripts.css";
 import "./styles/input-lab.css";
-import "./styles/autodetect.css";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import App from "./App";
 import { isTauri } from "./lib/hardware";

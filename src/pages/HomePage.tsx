@@ -1,7 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import { Cable, Grid2X2, List, MousePointer2 } from "lucide-react";
-import { DeviceGlyph } from "../components/DeviceGlyph";
+import { DeviceMouseArt } from "../components/DeviceMouseArt";
 import { TopNav } from "../components/TopNav";
+import { deviceArtFor } from "../lib/deviceArt";
 import { useAppStore } from "../store/useAppStore";
 
 export function HomePage() {
@@ -27,10 +28,12 @@ export function HomePage() {
   }
 
   const primary = profile.lighting.zones.primary;
+  const logo = profile.lighting.zones.logo;
   const accent = primary
     ? `rgb(${primary.color[0]}, ${primary.color[1]}, ${primary.color[2]})`
     : "#00b8fc";
   const artStyle = { "--card-accent": accent } as CSSProperties;
+  const art = deviceArtFor(device);
 
   return (
     <div className="page-frame">
@@ -71,7 +74,13 @@ export function HomePage() {
               </span>
               <span className="device-card-art" style={artStyle}>
                 <span className="device-card-stage" />
-                <DeviceGlyph className="device-glyph-card" accent={accent} label={device.name} />
+                <DeviceMouseArt
+                  device={device}
+                  art={art}
+                  primary={primary}
+                  logo={logo}
+                  className="device-card-mouse"
+                />
               </span>
               <span className="device-card-footer">
                 <span className="device-card-vendor">{device.vendor}</span>

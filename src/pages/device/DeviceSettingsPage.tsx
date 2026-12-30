@@ -2,8 +2,9 @@ import { useState } from "react";
 import { ArrowLeft, Info, RotateCcw, ScanSearch, ShieldCheck } from "lucide-react";
 import { InputLabModal } from "../../components/InputLabModal";
 import { OnboardSlotModal } from "../../components/OnboardSlotModal";
-import { DeviceGlyph } from "../../components/DeviceGlyph";
+import { DeviceMouseArt } from "../../components/DeviceMouseArt";
 import { Toggle } from "../../components/Toggle";
+import { deviceArtFor } from "../../lib/deviceArt";
 import { useAppStore } from "../../store/useAppStore";
 
 export function DeviceSettingsPage() {
@@ -45,7 +46,12 @@ export function DeviceSettingsPage() {
 
       <div className="settings-hero-title">{device.name}</div>
       <div className="settings-hero">
-        <DeviceGlyph className="device-glyph-hero" label={device.name} />
+        <DeviceMouseArt
+          device={device}
+          art={deviceArtFor(device)}
+          primary={profile.lighting.zones.primary}
+          logo={profile.lighting.zones.logo}
+        />
       </div>
 
       <div className="settings-columns">

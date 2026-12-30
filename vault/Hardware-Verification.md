@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Hardware Verification Matrix
 
-Generated: 2026-12-30T16:49:53.124Z
+Generated: 2026-12-30T17:11:53.521Z
 Source: `@openmouse/protocol@0.95.0` SUPPORTED_HID_FILTERS via `driver/registry/devices.toml`
 Coverage: **65 vendor IDs / 836 valid HID filters** (0 invalid upstream entries skipped; filters without a `pid` are vendor-wide wildcards, e.g. Logitech HID++)
 
@@ -13,7 +13,10 @@ Coverage: **65 vendor IDs / 836 valid HID filters** (0 invalid upstream entries 
 > **Live check (this machine):** Logitech G502 HERO (`046d:c08b`, USB, HID++ short/long collections)
 > was auto-detected as `G502 HERO Gaming Mouse` with 9 buttons; `read_dpi` returned
 > `{dpi: 1200, min: 100, max: 25600, step: 50, default: 1000}` and `read_report_rate` returned
-> `{hz: 1000, supported_hz: [1000, 500, 250, 125]}` through the named-pipe IPC.
+> `{hz: 1000, supported_hz: [1000, 500, 250, 125]}` through the named-pipe IPC. The installed
+> build shows the G HUB G502 HERO product render on the Devices card and, on Assignments, the same
+> picture with 9 callout lines (Left, Right, Middle, Back, Forward, Wheel up, Wheel down, Tilt left,
+> Tilt right) wired to the detected controls.
 
 ## Vendor matrix
 
@@ -89,7 +92,8 @@ Coverage: **65 vendor IDs / 836 valid HID filters** (0 invalid upstream entries 
 
 1. Plug in the mouse (USB, 2.4 G receiver, or Bluetooth) and open the config window.
 2. Confirm the device appears automatically on the Devices page with the correct VID/PID,
-   connection type and support level. No manual picker or illustration is involved.
+   connection type and support level. No manual picker is involved; the card shows the device
+   picture when one is registered in `src/lib/deviceArt.ts`, otherwise the vector illustration.
 3. Unplug and replug to confirm `WM_DEVICECHANGE` hotplug updates the list without restarting
    the driver.
 4. Check the Diagnostics page: `hook_installed = true`, `hook_thread_alive = true`,

@@ -2,7 +2,7 @@
 title: HY 4.1 Flash Progress
 project: HY 4.1 Flash
 branch: HY-4.1-Flash
-updated: 2026-12-30 22:49:54
+updated: 2026-12-30 23:11:55
 percent: 100
 tags: [progress, hy-4.1-flash]
 ---
@@ -22,7 +22,7 @@ tags: [progress, hy-4.1-flash]
 
 - **Phase:** All phases complete
 - **Step:** None - all steps complete
-- **Last refresh:** 2026-12-30 22:49:54
+- **Last refresh:** 2026-12-30 23:11:55
 - **Last edit:** no file list supplied (manual refresh)
 
 ## Phase status
@@ -33,7 +33,7 @@ tags: [progress, hy-4.1-flash]
 | 1 | Architecture & Stability Contract | 4 | 4 | ██████████ 100% |
 | 2 | Native Rust Driver Core | 8 | 8 | ██████████ 100% |
 | 3 | UI Base & Config Shell | 3 | 3 | ██████████ 100% |
-| 4 | Feature Migration (no drag-drop, no illustrations) | 9 | 9 | ██████████ 100% |
+| 4 | Feature Migration (auto-detected buttons, no customizer) | 9 | 9 | ██████████ 100% |
 | 5 | Hardening & Verification | 5 | 5 | ██████████ 100% |
 | 6 | Release Readiness (merge gate) | 3 | 3 | ██████████ 100% |
 
@@ -60,7 +60,7 @@ tags: [progress, hy-4.1-flash]
 - [x] **3.3** Copy the complete UniHub UI into the branch and wire it to the driver IPC (Tauri 2 + React config window) _(Phase 3)_
 - [x] **4.1** Auto-detected device home and status _(Phase 4)_
 - [x] **4.2** DPI stages, polling rate and sensor tuning _(Phase 4)_
-- [x] **4.3** Auto-detected control map replaces the mouse illustration (click a control or drop a command onto it) _(Phase 4)_
+- [x] **4.3** Detected mouse picture with callout lines to every button (click a button or drop a command onto it) _(Phase 4)_
 - [x] **4.4** Macro editor _(Phase 4)_
 - [x] **4.5** Profiles, per-app/game bindings and import/export _(Phase 4)_
 - [x] **4.6** Lighting / RGB controls _(Phase 4)_
@@ -70,7 +70,7 @@ tags: [progress, hy-4.1-flash]
 - [x] **5.1** RAM and hook-latency benchmarks (driver idle target < 10 MB) _(Phase 5)_
 - [x] **5.2** Focus-stress automated harness + manual game checklist _(Phase 5)_
 - [x] **5.3** Hook timeout and watchdog recovery test (real thread teardown, 0 ms reinstall) _(Phase 5)_
-- [x] **5.4** Remove MouseAppearanceModal, MouseLayoutArt, mouse.css and legacy layout data from the copied UI _(Phase 5)_
+- [x] **5.4** Remove MouseAppearanceModal and drag-to-move pieces from the copied UI; keep a read-only mouse picture (G HUB render for known devices, vector fallback otherwise) _(Phase 5)_
 - [x] **5.5** Full build, tests and bundle checks pass on branch _(Phase 5)_
 - [x] **6.1** Hardware verification matrix per vendor (65 VIDs) + physical model checklist _(Phase 6)_
 - [x] **6.2** Release notes and artefact SHA-256 checksums _(Phase 6)_
@@ -83,13 +83,14 @@ _All steps complete._
 ## Intentionally removed from scope
 
 - Drag-and-drop button customization UI
-- Selectable mouse illustration variants / MouseAppearanceModal / MouseLayoutArt
+- Mouse appearance modal, finish picker and selectable illustration variants
 - Resident WebView2 and bundled Python runtime in the driver
 - PostHog telemetry from the OpenMouse fork
 
 ## Notes & manual gates
 
-- UI migration: the complete previous UniHub UI (App, components, pages, store, lib, styles) was copied into the branch as the base, then upgraded: backend/hardware/hid bridges now speak the driver named-pipe IPC, mouse appearance/illustration UI was removed, and DeviceGlyph + DeviceControlMap replace the artwork.
+- UI migration: the complete previous UniHub UI (App, components, pages, store, lib, styles) was copied into the branch as the base, then upgraded: backend/hardware/hid bridges now speak the driver named-pipe IPC and the mouse artwork is derived from the detected device (no saved mouse_layout/mouse_finish fields).
+- Mouse picture: the connected mouse is drawn with its real product render — the G502 HERO picture is the G HUB front render (046d-c08b, 63 KB WebP with alpha) with button markers taken from G HUB metadata; Assignments draws callout lines from each button to its current action, and clicking or dropping on a button assigns it. Devices without a registered picture fall back to the restored vector mouse illustration (MouseLayoutArt). The appearance modal, finish picker and drag-to-move pieces stay removed.
 - Detection fix: the registry generator skipped product-less filters, which dropped Logitech's vendor-wide HID++ filters (0xFF00/0xFF43) — the G502 HERO showed 'No mouse detected'. Registry now supports wildcard PIDs (836 filters / 65 vendors), is embedded at compile time, and the driver detects the G502 HERO with read_dpi/read_report_rate returning real values.
 - IPC fix: the 1 s watchdog HookHealth broadcast could be read as the reply to a short-lived UI request; broadcasts now go only to Hello-subscribed clients (12/12 device requests returned their own device_result during broadcasts).
 - Live verification: installed config window + resident driver exchanged get_state/get_config/update_config/device_command over the named pipe; home page shows the auto-detected G502 HERO and its 9 controls.
@@ -99,6 +100,7 @@ _All steps complete._
 
 ## Recent activity
 
+- 2026-12-30 22:49:54 | 100% | Complete | manual refresh
 - 2026-12-30 22:39:50 | 100% | Complete | manual refresh
 - 2026-12-30 22:08:39 | 100% | Complete | manual refresh
 - 2026-12-30 21:56:47 | 100% | Complete | src/pages/WheelPage.tsx
@@ -110,7 +112,6 @@ _All steps complete._
 - 2026-12-30 21:56:04 | 100% | Complete | src/App.tsx
 - 2026-12-30 21:55:36 | 100% | Complete | src, src/components, src/components/Icons.tsx
 - 2026-12-30 21:55:18 | 100% | Complete | src/styles.css
-- 2026-12-30 21:50:57 | 100% | Complete | manual refresh
 
 ---
 Auto-generated by `tools/refresh-progress.mjs` from `vault/plan.json`. Do not hand-edit `progress.md`; edit `plan.json` or let the watcher update it.

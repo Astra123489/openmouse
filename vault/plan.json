@@ -51,11 +51,11 @@
     },
     {
       "id": "4",
-      "title": "Feature Migration (no drag-drop, no illustrations)",
+      "title": "Feature Migration (auto-detected buttons, no customizer)",
       "steps": [
         { "id": "4.1", "title": "Auto-detected device home and status", "status": "done" },
         { "id": "4.2", "title": "DPI stages, polling rate and sensor tuning", "status": "done" },
-        { "id": "4.3", "title": "Auto-detected control map replaces the mouse illustration (click a control or drop a command onto it)", "status": "done" },
+        { "id": "4.3", "title": "Detected mouse picture with callout lines to every button (click a button or drop a command onto it)", "status": "done" },
         { "id": "4.4", "title": "Macro editor", "status": "done" },
         { "id": "4.5", "title": "Profiles, per-app/game bindings and import/export", "status": "done" },
         { "id": "4.6", "title": "Lighting / RGB controls", "status": "done" },
@@ -71,7 +71,7 @@
         { "id": "5.1", "title": "RAM and hook-latency benchmarks (driver idle target < 10 MB)", "status": "done" },
         { "id": "5.2", "title": "Focus-stress automated harness + manual game checklist", "status": "done" },
         { "id": "5.3", "title": "Hook timeout and watchdog recovery test (real thread teardown, 0 ms reinstall)", "status": "done" },
-        { "id": "5.4", "title": "Remove MouseAppearanceModal, MouseLayoutArt, mouse.css and legacy layout data from the copied UI", "status": "done" },
+        { "id": "5.4", "title": "Remove MouseAppearanceModal and drag-to-move pieces from the copied UI; keep a read-only mouse picture (G HUB render for known devices, vector fallback otherwise)", "status": "done" },
         { "id": "5.5", "title": "Full build, tests and bundle checks pass on branch", "status": "done" }
       ]
     },
@@ -86,7 +86,8 @@
     }
   ],
   "notes": [
-    "UI migration: the complete previous UniHub UI (App, components, pages, store, lib, styles) was copied into the branch as the base, then upgraded: backend/hardware/hid bridges now speak the driver named-pipe IPC, mouse appearance/illustration UI was removed, and DeviceGlyph + DeviceControlMap replace the artwork.",
+    "UI migration: the complete previous UniHub UI (App, components, pages, store, lib, styles) was copied into the branch as the base, then upgraded: backend/hardware/hid bridges now speak the driver named-pipe IPC and the mouse artwork is derived from the detected device (no saved mouse_layout/mouse_finish fields).",
+    "Mouse picture: the connected mouse is drawn with its real product render — the G502 HERO picture is the G HUB front render (046d-c08b, 63 KB WebP with alpha) with button markers taken from G HUB metadata; Assignments draws callout lines from each button to its current action, and clicking or dropping on a button assigns it. Devices without a registered picture fall back to the restored vector mouse illustration (MouseLayoutArt). The appearance modal, finish picker and drag-to-move pieces stay removed.",
     "Detection fix: the registry generator skipped product-less filters, which dropped Logitech's vendor-wide HID++ filters (0xFF00/0xFF43) — the G502 HERO showed 'No mouse detected'. Registry now supports wildcard PIDs (836 filters / 65 vendors), is embedded at compile time, and the driver detects the G502 HERO with read_dpi/read_report_rate returning real values.",
     "IPC fix: the 1 s watchdog HookHealth broadcast could be read as the reply to a short-lived UI request; broadcasts now go only to Hello-subscribed clients (12/12 device requests returned their own device_result during broadcasts).",
     "Live verification: installed config window + resident driver exchanged get_state/get_config/update_config/device_command over the named pipe; home page shows the auto-detected G502 HERO and its 9 controls.",
@@ -96,7 +97,7 @@
   ],
   "removed_scope": [
     "Drag-and-drop button customization UI",
-    "Selectable mouse illustration variants / MouseAppearanceModal / MouseLayoutArt",
+    "Mouse appearance modal, finish picker and selectable illustration variants",
     "Resident WebView2 and bundled Python runtime in the driver",
     "PostHog telemetry from the OpenMouse fork"
   ]
