@@ -1,13 +1,21 @@
-import { createRoot } from "react-dom/client";
-import "nori-ui/styles.css";
-import "./styles.css";
-import { ErrorBoundary, ToastProvider } from "nori-ui";
-import { App } from "./App";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "@fontsource-variable/inter";
+import "./styles/tokens.css";
+import "./styles/global.css";
+import "./styles/shell.css";
+import "./styles/device.css";
+import "./styles/macro.css";
+import "./styles/scripts.css";
+import "./styles/mouse.css";
+import "./styles/input-lab.css";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+import App from "./App";
+import { isTauri } from "./lib/hardware";
+import { WheelOverlay } from "./pages/WheelOverlay";
 
-createRoot(document.getElementById("root")!).render(
-  <ToastProvider>
-    <ErrorBoundary title="Config UI error">
-      <App />
-    </ErrorBoundary>
-  </ToastProvider>,
+const overlay = isTauri && getCurrentWindow().label === "wheel-overlay";
+
+ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+  <React.StrictMode>{overlay ? <WheelOverlay /> : <App />}</React.StrictMode>,
 );

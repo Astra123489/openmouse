@@ -1,0 +1,92 @@
+html.wheel-overlay-root,
+html.wheel-overlay-root body,
+html.wheel-overlay-root #root {
+  background: transparent !important;
+  margin: 0;
+  overflow: hidden;
+}
+
+.wheel-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+.wheel-overlay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-overlay-slice {
+  fill: #232b36f2;
+  stroke: #7c8797;
+  transition:
+    fill 80ms linear,
+    stroke 80ms linear;
+}
+
+.wheel-overlay-slice.empty {
+  fill: #171d25e6;
+  stroke: #566170;
+  stroke-dasharray: 4 5;
+}
+
+.wheel-overlay-slice.selected {
+  fill: url(#overlay-selected);
+  stroke: #8feaff;
+  filter: drop-shadow(0 0 12px #00b8fc99);
+}
+
+.wheel-overlay-slice.empty.selected {
+  stroke-dasharray: none;
+}
+
+.wheel-overlay-wing {
+  fill: #1a2633f2;
+  stroke: #58718a;
+  transition:
+    fill 80ms linear,
+    stroke 80ms linear;
+}
+
+.wheel-overlay-wing.active {
+  fill: #17618cf5;
+  stroke: #8feaff;
+  filter: drop-shadow(0 0 12px #38bdf8cc);
+}
+
+.wheel-overlay-label {
+  fill: #f2f5f8;
+  font-family: var(--font);
+  font-weight: 560;
+  pointer-events: none;
+}
+
+.wheel-overlay-label.muted {
+  fill: #d7e4ee;
+}
+
+.wheel-overlay-label.active {
+  fill: #ffffff;
+  font-weight: 700;
+}
+
+.wheel-overlay-hub-title {
+  fill: #f7fafc;
+  font-family: var(--font);
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.wheel-overlay-hub-caption {
+  fill: #a6b2bf;
+  font-family: var(--font);
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}

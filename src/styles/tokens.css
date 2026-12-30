@@ -1,0 +1,38 @@
+:root {
+  color-scheme: dark;
+  --bg: #08090a;
+  --bg-raised: #0d0e10;
+  --surface: #212225;
+  --surface-low: #17181b;
+  --surface-high: #2a2b2f;
+  --surface-hover: #303136;
+  --text: #f4f5f6;
+  --text-secondary: #ffffff99;
+  --text-tertiary: #ffffff66;
+  --text-disabled: #ffffff3d;
+  --outline: #ffffff1a;
+  --outline-soft: #ffffff0d;
+  --outline-strong: #ffffff33;
+  --accent: #00b8fc;
+  --accent-hover: #29c6ff;
+  --accent-press: #009fd8;
+  --accent-dim: #00b8fc26;
+  --accent-glow: #00b8fc59;
+  --yellow: #ffd54a;
+  --red: #ff4f5e;
+  --red-dim: #ff4f5e1f;
+  --panel-width: 310px;
+  --rail-width: 76px;
+  --header-height: 96px;
+  --topnav-height: 64px;
+  --window-controls-width: 138px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Consolas", monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-panel: 0 24px 64px #00000059;
+  --shadow-menu: 0 16px 40px #00000073;
+}
