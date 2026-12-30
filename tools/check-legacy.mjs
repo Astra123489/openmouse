@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Verifies the active build has no drag-and-drop customization, no mouse
- * illustration picker, no bundled Python runtime and no PostHog telemetry.
+ * Verifies the active build has no mouse illustration picker or draggable
+ * button-piece customization, no bundled Python runtime and no PostHog
+ * telemetry. Ordinary command/macro/wheel drag interactions from the UniHub
+ * UI base are allowed; only the removed mouse-shell customizer is forbidden.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -13,9 +15,9 @@ const forbidden = [
   /MouseAppearanceModal/i,
   /MouseLayoutArt/i,
   /mouseAppearance/i,
+  /mouse-layout-art/i,
+  /application\/x-unihub-piece/i,
   /(?:from\s+['"]posthog|import\s+[^\n]*posthog)/i,
-  /draggable\s*=/i,
-  /onDragStart/i,
 ];
 
 function walk(dir, out = []) {
@@ -64,4 +66,4 @@ if (failures) {
   console.error(`legacy check FAILED: ${failures} violation(s)`);
   process.exit(1);
 }
-console.log('legacy check PASS: no drag-drop, no illustrations, no bundled Python, no telemetry, destroy-on-close intact');
+console.log('legacy check PASS: no mouse illustration customizer, no bundled Python, no telemetry, destroy-on-close intact');

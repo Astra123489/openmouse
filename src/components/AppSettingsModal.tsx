@@ -54,7 +54,7 @@ export function AppSettingsModal() {
             <div className="setting-row">
               <div>
                 <div className="setting-title">Start with Windows</div>
-                <div className="setting-caption">Launch UniHub in the tray when you sign in.</div>
+                <div className="setting-caption">Launch the HY 4.1 Flash driver when you sign in.</div>
               </div>
               <Toggle
                 checked={config.settings.start_with_windows}
@@ -77,14 +77,16 @@ export function AppSettingsModal() {
             </div>
             <div className="setting-row">
               <div>
-                <div className="setting-title">Close to tray</div>
-                <div className="setting-caption">Keep remapping active after closing the window.</div>
+                <div className="setting-title">Config window</div>
+                <div className="setting-caption">
+                  Closing this window destroys it completely to free memory. The resident
+                  driver keeps your bindings active.
+                </div>
               </div>
-              <Toggle
-                checked={config.settings.close_to_tray}
-                label="Close to tray"
-                onChange={(value) => updateSettings({ close_to_tray: value })}
-              />
+              <span className="version-chip live-chip">
+                <Cable size={11} />
+                ON DEMAND
+              </span>
             </div>
           </section>
 
@@ -100,7 +102,7 @@ export function AppSettingsModal() {
                 </div>
                 <div className="setting-caption">
                   {hardwareConnected
-                    ? `${snapshot.devices[0]?.name ?? "Mouse"} · DPI, polling rate and lighting are live over HID++; button remapping is active`
+                    ? `${snapshot.devices[0]?.name ?? "Mouse"} · auto-detected by the resident driver over HID++`
                     : hardwareError ?? "Open the desktop app to connect to the mouse."}
                 </div>
               </div>
@@ -141,8 +143,9 @@ export function AppSettingsModal() {
               <div>
                 <strong>Running in the background</strong>
                 <p>
-                  Closing the window keeps UniHub in the tray so assignments keep working. Use
-                  the tray menu to reopen the dashboard or quit.
+                  The resident driver owns the hooks, tray icon and device state. Closing this
+                  window destroys it completely so it uses no memory while closed; reopen it
+                  from the tray to edit again.
                 </p>
               </div>
             </div>
@@ -175,7 +178,7 @@ export function AppSettingsModal() {
 
           <div className="about-note">
             <Info size={14} />
-            <span>UniHub {snapshot.agent_version} · Universal mouse configuration for Windows</span>
+            <span>HY 4.1 Flash {snapshot.agent_version} · Universal mouse configuration for Windows</span>
           </div>
         </div>
       </div>

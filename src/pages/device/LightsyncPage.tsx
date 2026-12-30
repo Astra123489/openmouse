@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Layers3 } from "lucide-react";
 import { FeaturePanel } from "../../components/FeaturePanel";
-import { MouseLayoutArt } from "../../components/MouseLayoutArt";
+import { DeviceGlyph } from "../../components/DeviceGlyph";
 import { Select } from "../../components/Select";
 import { effectLabel, hexToRgb, rgbToHex } from "../../lib/actions";
 import type { LightingEffect } from "../../lib/types";
@@ -46,8 +46,6 @@ export function LightsyncPage() {
   const showColor = zone.effect === "fixed" || zone.effect === "breathing";
   const showRate = zone.effect === "breathing" || zone.effect === "color_cycle";
   const showBrightness = zone.effect !== "off";
-  const primary = profile.lighting.zones.primary ?? zone;
-  const logo = profile.lighting.zones.logo ?? zone;
 
   return (
     <>
@@ -158,11 +156,10 @@ export function LightsyncPage() {
           }}
         />
         <div className="lighting-stage">
-          <MouseLayoutArt
-            layout={config.settings.mouse_layout}
-            finish={config.settings.mouse_finish}
-            primary={primary}
-            logo={logo}
+          <DeviceGlyph
+            className="device-glyph-stage"
+            accent={colorHex}
+            label={`${device.name} lighting preview`}
           />
         </div>
         <div className="lighting-caption">

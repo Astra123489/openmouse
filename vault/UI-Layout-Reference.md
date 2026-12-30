@@ -1,38 +1,51 @@
 ---
-title: UI Layout Reference (UniHub)
-tags: [ui, design, nori-ui]
+title: UI Layout Reference (UniHub base copy)
+tags: [ui, design, unihub, migration]
 ---
 
-# UI layout reference — keep the old UniHub layout
+# UI layout reference — copy the UniHub UI first, upgrade on top
 
-The user preferred the previous UniHub installer's layout because it was **simpler, easier to understand, and easier to find things**. HY 4.1 Flash uses the same layout and visual language, rendered with Nori UI v0.4.0 components and styled through UniHub's design tokens.
+The earlier attempt to re-create the old UniHub look with Nori UI components from scratch never
+matched closely enough. The strategy is now simpler and exact:
 
-## Structure
+1. **Copy the complete previous UniHub UI** (`App.tsx`, `components/`, `pages/`, `store/`,
+   `lib/`, `styles/`) into `hy-4.1-flash/src` as the base — commit `21fa217`.
+2. **Upgrade on top of that base** with HY 4.1 Flash behaviour, without changing the layout.
 
-| Area | UniHub reference | HY 4.1 Flash |
-| --- | --- | --- |
-| Top bar (64 px) | Brand diamond + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear | Same: cyan diamond + `HY 4.1 FLASH` + `Devices / Profiles / Scripts` + `ProfileSwitcher` pill (`AUTO`/`LOCK`) + settings gear |
-| Window chrome | Frameless, custom `− □ ×` top-right | Same (`decorations: false`, 1440×900, dark theme) |
-| Devices home | Centered 360×492 device card(s), click to open | Same exact card dimensions, position, glow, USB badge and footer; neutral placeholder replaces the removed mouse illustration |
-| Device page | **Top bar hidden**; back + uppercase device name, `AUTO` profile switcher, 76 px icon rail, 310 px feature panel, main stage | Same: TopNav hidden on device drill-down; back + `G502 HERO`, profile switcher, rail (Sensitivity, Assignments, Lighting, Macro Wheel, Device Settings) |
-| Feature panel | Panel title + lock icon + `COMMANDS / KEYS / ACTIONS` tabs + description + list + bottom `TEST INPUT` box | Same structure: title + lock toggle + tabs + description + section rows + `TEST INPUT` box |
-| Settings & Diagnostics | Settings modal from gear icon | Same: Nori `Modal` with Settings / Diagnostics tabs |
-| Quick navigation | — | Ctrl+K `CommandPalette` (hidden until invoked, no visual clutter) |
+## What the upgrade changed on top of the copied UI
 
-## Visual tokens
+| Layer | Change |
+| --- | --- |
+| `lib/driver.ts` | Named-pipe IPC client (`\\.\pipe\hy4flash`), `ensureDriver()` auto-launches the resident driver, `deviceCommand()` helper |
+| `lib/backend.ts` | `loadState` / `saveConfig` / `saveRuntime` / `clearLocalState` now read and write the driver's config (`get_config`, `update_config`, `select_profile`, `set_profile_locked`); localStorage remains the browser-preview fallback |
+| `lib/hardware.ts` | `probe_hardware`, `set_dpi`, `set_report_rate`, `sync_engine`, `engine_status` go through driver IPC; `foregroundProfile()` mirrors the driver's own foreground auto-switch; unported write codecs and removed Python runtime return graceful no-ops/errors |
+| `lib/hid.ts` | HID inventory is built from the driver's auto-detection registry instead of a separate WebView scan |
+| Removed | `MouseAppearanceModal`, `MouseLayoutArt`, `lib/mouseAppearance.ts`, `styles/mouse.css`, all appearance triggers ("Mouse appearance", "Edit shell"), and `mouse_layout` / `mouse_finish` config fields |
+| Added | `DeviceGlyph` (neutral detection ring) and `DeviceControlMap` (auto-detected button grid for Assignments) + `styles/autodetect.css` |
+| Tauri shell | `tauri-plugin-dialog` registered so the copied UI's file pickers work; `dialog:default` capability added |
 
-UniHub palette mapped onto Nori CSS variables in `src/styles.css`:
-- Background `#08090a`, surface `#17181b`, feature panel `#202125`, raised `#2a2b2f`
-- Accent `#00b8fc` (cyan), danger `#ff4f5e`, gold `#ffd54a`
-- Font `"Inter", "Segoe UI", system-ui, sans-serif` (overrides Nori's Nunito for this app)
+## Layout (unchanged from UniHub)
+
+- Top bar (64 px): brand diamond + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear.
+- Frameless window with custom `− □ ×` controls, 1440×900, dark theme.
+- Devices home: centered 360×492 device card with cyan glow, connection badge and footer
+  (`Auto-detected · N buttons`). The mouse illustration is replaced by the neutral detection ring.
+- Device page: top bar hidden; back arrow + uppercase device name; 76 px icon rail
+  (Sensitivity, Assignments, LIGHTSYNC, Macro Wheel, Device Settings); 310 px feature panel with
+  lock button, tabs and `TEST INPUT`; main stage.
+- Assignments stage: auto-detected control map grouped by Primary / Side / Wheel / DPI / Custom.
+  Controls are fixed targets — click one to assign or inspect, or drop a command/macro row onto it.
+- Profiles, Scripts, Macro editor, Macro Wheel editor, Settings modal: identical to UniHub.
+
+## Visual verification
+
+Headless Chrome screenshots at 1440×900 of the old UniHub `dist/` and the new `dist/` were compared
+side by side (home, assignments, DPI, LIGHTSYNC, settings) plus a live WebView2 capture of the
+Tauri window connected to the resident driver. All layout positions, spacing and palette match; only
+the intentionally removed illustration/customizer areas differ.
 
 ## Explicitly not restored
 
-- Drag-and-drop button customization
-- Selectable mouse illustration variants / appearance modal
-- Resident WebView2, bundled Python runtime, PostHog telemetry
-- 8-item flat left sidebar with technical labels ("DPI & buttons", "Radial wheel", "Diagnostics", etc.)
-
-## Verification
-
-Headless Chrome screenshots at 1440×900 of the **old UniHub `dist/`** and **new HY 4.1 Flash `dist/`** were captured side by side and compared for both the home and device drill-down views. Matching items: brand diamond, 3-item top nav, `AUTO` profile pill, `− □ ×` controls, 360×492 centered card, hidden top nav on device page, 31 px uppercase device title, 76 px rail, 310 px feature panel with lock/tabs/`TEST INPUT`, and the dark `#08090a` / `#202125` / cyan `#00b8fc` palette. Only the main stage differs intentionally (button map grid instead of the removed mouse illustration and drag-and-drop targets).
+- Mouse appearance modal, mouse illustrations and draggable button pieces (`application/x-unihub-piece`)
+- Resident WebView2 in the driver, bundled Python runtime, PostHog telemetry
+- `tools/check-legacy.mjs` enforces the removed-scope markers on every run

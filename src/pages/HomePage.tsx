@@ -1,8 +1,7 @@
 import { useState, type CSSProperties } from "react";
-import { Cable, Grid2X2, List, MousePointer2, Palette } from "lucide-react";
-import { MouseLayoutArt } from "../components/MouseLayoutArt";
+import { Cable, Grid2X2, List, MousePointer2 } from "lucide-react";
+import { DeviceGlyph } from "../components/DeviceGlyph";
 import { TopNav } from "../components/TopNav";
-import { finishLabel, mouseLayoutButtonCount } from "../lib/mouseAppearance";
 import { useAppStore } from "../store/useAppStore";
 
 export function HomePage() {
@@ -10,12 +9,9 @@ export function HomePage() {
   const config = useAppStore((state) => state.config);
   const activeProfileId = useAppStore((state) => state.activeProfileId);
   const openDevice = useAppStore((state) => state.openDevice);
-  const setAppearanceOpen = useAppStore((state) => state.setAppearanceOpen);
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const profile = config.profiles.find((entry) => entry.id === activeProfileId) ?? config.profiles[0];
   const device = snapshot.devices[0];
-  const mouseLayout = config.settings.mouse_layout;
-  const finish = config.settings.mouse_finish;
 
   if (!device) {
     return (
@@ -31,7 +27,6 @@ export function HomePage() {
   }
 
   const primary = profile.lighting.zones.primary;
-  const logo = profile.lighting.zones.logo;
   const accent = primary
     ? `rgb(${primary.color[0]}, ${primary.color[1]}, ${primary.color[2]})`
     : "#00b8fc";
@@ -42,11 +37,6 @@ export function HomePage() {
       <TopNav />
       <main className="home-main">
         <div className="home-toolbar">
-          <button className="mouse-appearance-trigger" onClick={() => setAppearanceOpen(true)}>
-            <Palette size={14} />
-            <span>Mouse appearance</span>
-            <span className="mouse-appearance-trigger-model">{finishLabel(finish)}</span>
-          </button>
           <div className="view-toggle" role="group" aria-label="Device layout">
             <button
               className={layout === "grid" ? "active" : ""}
@@ -76,33 +66,19 @@ export function HomePage() {
                 <span className="device-card-name">{device.name}</span>
                 <span className="device-card-connection">
                   <Cable size={13} />
-                  USB
+                  {device.transport}
                 </span>
               </span>
               <span className="device-card-art" style={artStyle}>
                 <span className="device-card-stage" />
-                <MouseLayoutArt
-                  layout={mouseLayout}
-                  finish={finish}
-                  primary={primary}
-                  logo={logo}
-                  className="device-card-mouse"
-                />
+                <DeviceGlyph className="device-glyph-card" accent={accent} label={device.name} />
               </span>
               <span className="device-card-footer">
                 <span className="device-card-vendor">{device.vendor}</span>
                 <span className="device-card-model">
-                  Custom layout · {mouseLayoutButtonCount(mouseLayout)} buttons
+                  Auto-detected · {device.controls.length} buttons
                 </span>
               </span>
-            </button>
-            <button
-              className="device-card-appearance"
-              aria-label="Change mouse appearance"
-              title="Change mouse appearance"
-              onClick={() => setAppearanceOpen(true)}
-            >
-              <Palette size={15} />
             </button>
           </div>
         </div>

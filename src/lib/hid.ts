@@ -1,5 +1,4 @@
-import { invoke } from "@tauri-apps/api/core";
-import { isTauri } from "./hardware";
+import { fetchState, isTauri } from "./driver";
 
 export interface HidUsage {
   page: number;
@@ -41,14 +40,41 @@ export interface RawCaptureOutcome {
   elapsed_ms: number;
 }
 
+/**
+ * Inventory comes from the driver's HID auto-detection registry instead of a
+ * separate WebHID scan, so the UI and the resident driver always agree.
+ */
 export async function loadHidInventory(): Promise<HidDeviceInfo[]> {
   if (!isTauri) throw new Error("HID inventory requires the desktop app.");
-  return invoke<HidDeviceInfo[]>("hid_inventory");
+  const state = await fetchState();
+  return state.devices.map((device) => ({
+    vendor_id: device.vid,
+    product_id: device.pid,
+    manufacturer: device.vendor,
+    product: device.name,
+    serial: null,
+    is_mouse: true,
+    interfaces: [
+      {
+        path: device.id,
+        interface_number: 0,
+        usage_page: device.usage_page,
+        usage: device.usage,
+        is_mouse_collection: true,
+        standard_buttons: device.buttons.length,
+        button_usages: [],
+        consumer_controls: 0,
+        vendor_pages: [],
+        top_level_usages: [{ page: device.usage_page, usage: device.usage }],
+        descriptor_bytes: 0,
+        descriptor_error: null,
+      },
+    ],
+  }));
 }
 
-export async function captureRawButton(timeoutMs = 8000): Promise<RawCaptureOutcome> {
-  if (!isTauri) throw new Error("Button capture requires the desktop app.");
-  return invoke<RawCaptureOutcome>("capture_raw_button", { timeoutMs });
+export async function captureRawButton(_timeoutMs = 8000): Promise<RawCaptureOutcome> {
+  throw new Error("Raw button capture is not available in the HY 4.1 Flash driver");
 }
 
 export function hidUsageLabel(page: number, usage: number): string {

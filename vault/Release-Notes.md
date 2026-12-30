@@ -1,18 +1,22 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2026-12-30T16:07:12.936Z
+Generated: 2026-12-30T22:39:50.000Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
 ## What changed
 
-- Rebuilt from scratch as a **Rust native resident driver** plus an **on-demand Tauri 2 / React 19 /
-  Nori UI v0.4.0 config window** with strict destroy-on-close (WebView2 is destroyed when the window
-  closes, never hidden).
+- Rebuilt as a **Rust native resident driver** plus an **on-demand Tauri 2 / React 19 config window**
+  with strict destroy-on-close (WebView2 is destroyed when the window closes, never hidden).
+- **UI base is now the complete previous UniHub UI** (App, components, pages, store, lib, styles)
+  copied into the branch, then upgraded: the data layer (`lib/backend.ts`, `lib/hardware.ts`,
+  `lib/hid.ts`) speaks the driver named-pipe IPC; mouse appearance/illustration UI was removed;
+  `DeviceGlyph` and `DeviceControlMap` replace the artwork. Nori UI remains vendored in
+  `vendor/nori-ui` for component reuse.
 - Adopted OpenMouse multi-brand HID filters: **58 vendors / 810 valid filters**
   with automatic detection and `WM_DEVICECHANGE` hotplug.
-- Removed drag-and-drop button customization, mouse illustrations, bundled Python runtime,
-  resident WebView2 and PostHog telemetry.
+- Removed the mouse appearance modal, mouse illustrations, draggable button-piece customization,
+  bundled Python runtime, resident WebView2 and PostHog telemetry.
 - Stability contract: sub-1 ms hook callback budget, dedicated hook thread, lock-free telemetry,
   1 s watchdog with verified hook reinstall, zero focus theft, panic hotkey
   `Ctrl+Alt+Shift+Q`.
@@ -38,9 +42,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 2521.4 KB | `f56f9415663066d1fe5ab5b02fb0b5683d7b04a74f9aa6d34efc834ad19262f5` |
+| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 2807.0 KB | `17c6c5605fed4d6b9c985ef7d5b01a7e6f7eaf50d3a2d2378a55e865c2f516d4` |
 | `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2133.0 KB | `c1256dac3bdd021fe340528b4b5fda5432469a33b31be94e022736d38c76f1d8` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 8713.0 KB | `3ec5c136ae423a8bfdd0859e72236d64290d45848aeafc57ef053374e36950aa` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9346.5 KB | `58028de4e4ca7231c91addf62921c8239bb6468ab32cedff92174d95feed1a20` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 48.3 KB | `3a70c837f5e6fa9e87f45bf6cd14abc9eb5c584ed64a6253f3fb0b7ac437ad8e` |
-| `dist/assets/index-CXCUxCGX.js` | Config UI JS bundle | 362.8 KB | `94f0c7acace3709aa8e20fb064f25737b789bec64628da7801782df5af3023b7` |
-| `dist/assets/index-DBz4S3TE.css` | Config UI CSS bundle (nori-ui) | 158.1 KB | `388cca0c7dbb642b2a69b967182b74c39e7ee3388674f4c6e0b97c9f7179bfeb` |
+| `dist/assets/index-ChfJRp7I.js` | Config UI JS bundle (UniHub base + driver bridge) | 436.3 KB | `a492e1f2d850c64be1042a74a8bcb969b2dc2ec3512e0429caa5718a43f7b3f8` |
+| `dist/assets/index-Cp5kBI9E.css` | Config UI CSS bundle (UniHub styles + autodetect) | 107.3 KB | `7e967a02d02bf0c83c16713e43261a7209ea4ea6c926f1bef93bc4a7c47f4ed0` |

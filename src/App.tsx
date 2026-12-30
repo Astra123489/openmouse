@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { AppSettingsModal } from "./components/AppSettingsModal";
 import { BrandMark } from "./components/BrandMark";
-import { MouseAppearanceModal } from "./components/MouseAppearanceModal";
 import { ToastViewport } from "./components/ToastViewport";
 import { WindowChrome } from "./components/WindowChrome";
 import { DevicePage } from "./pages/DevicePage";
@@ -211,7 +210,6 @@ function App() {
         {route.name === "scripts" ? <ScriptsPage /> : null}
       </div>
       <AppSettingsModal />
-      <MouseAppearanceModal />
       <ToastViewport />
     </div>
   );

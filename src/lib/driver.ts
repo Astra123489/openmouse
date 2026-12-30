@@ -53,7 +53,7 @@ export interface DriverState {
   config?: unknown;
 }
 
-const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+export const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
 const mockState: DriverState = {
   devices: [],
@@ -72,6 +72,7 @@ const mockState: DriverState = {
 };
 
 let lastState: DriverState = mockState;
+let driverLaunchAttempt: Promise<boolean> | null = null;
 
 export async function driverRequest(message: ClientMessage): Promise<Record<string, unknown>> {
   if (!isTauri) {
@@ -85,7 +86,11 @@ export async function driverRequest(message: ClientMessage): Promise<Record<stri
 
 export async function driverRunning(): Promise<boolean> {
   if (!isTauri) return false;
-  return invoke<boolean>("driver_running");
+  try {
+    return await invoke<boolean>("driver_running");
+  } catch {
+    return false;
+  }
 }
 
 export async function launchDriver(): Promise<string> {
@@ -93,7 +98,34 @@ export async function launchDriver(): Promise<string> {
   return invoke<string>("launch_driver");
 }
 
+/**
+ * The config window is on-demand: if the resident driver is not running yet
+ * (for example on a fresh debug launch) start it and wait for the pipe.
+ */
+export async function ensureDriver(): Promise<boolean> {
+  if (!isTauri) return false;
+  if (await driverRunning()) return true;
+  if (!driverLaunchAttempt) {
+    driverLaunchAttempt = (async () => {
+      try {
+        await launchDriver();
+      } catch {
+        return false;
+      }
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        await new Promise((resolve) => window.setTimeout(resolve, 120));
+        if (await driverRunning()) return true;
+      }
+      return false;
+    })().finally(() => {
+      driverLaunchAttempt = null;
+    });
+  }
+  return driverLaunchAttempt;
+}
+
 export async function fetchState(): Promise<DriverState> {
+  await ensureDriver();
   const response = await driverRequest({ type: "get_state" });
   if (response.type === "state") {
     lastState = response as unknown as DriverState;
@@ -102,6 +134,7 @@ export async function fetchState(): Promise<DriverState> {
 }
 
 export async function fetchConfig(): Promise<Record<string, unknown> | null> {
+  await ensureDriver();
   const response = await driverRequest({ type: "get_config" });
   if (response.type === "config") {
     return response.config as Record<string, unknown>;
@@ -110,9 +143,34 @@ export async function fetchConfig(): Promise<Record<string, unknown> | null> {
 }
 
 export async function saveConfig(config: unknown): Promise<DriverState | null> {
+  await ensureDriver();
   const response = await driverRequest({ type: "update_config", config });
   if (response.type === "state") {
     return response as unknown as DriverState;
   }
+  if (response.type === "error") {
+    throw new Error(String(response.message ?? response.code ?? "driver_error"));
+  }
   return null;
+}
+
+export async function deviceCommand(
+  deviceId: string,
+  command: string,
+  value: unknown = {},
+): Promise<Record<string, unknown>> {
+  await ensureDriver();
+  const response = await driverRequest({
+    type: "device_command",
+    device_id: deviceId,
+    command,
+    value,
+  });
+  if (response.type === "device_result") {
+    return (response.data ?? {}) as Record<string, unknown>;
+  }
+  if (response.type === "error") {
+    throw new Error(String(response.message ?? response.code ?? "driver_error"));
+  }
+  return {};
 }

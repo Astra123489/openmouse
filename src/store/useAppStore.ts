@@ -59,7 +59,6 @@ interface AppStore {
   pendingLabel: string | null;
   selectedZone: string;
   appSettingsOpen: boolean;
-  appearanceOpen: boolean;
   hardwareConnected: boolean;
   hardwareError: string | null;
   toast: Toast | null;
@@ -121,7 +120,6 @@ interface AppStore {
 
   updateSettings: (patch: Partial<AppSettings>) => void;
   setAppSettingsOpen: (open: boolean) => void;
-  setAppearanceOpen: (open: boolean) => void;
   notify: (message: string, tone?: "default" | "error") => void;
   clearToast: (id: number) => void;
   resetLocalData: () => Promise<void>;
@@ -245,7 +243,6 @@ export const useAppStore = create<AppStore>((set, get) => {
     pendingLabel: null,
     selectedZone: "primary",
     appSettingsOpen: false,
-    appearanceOpen: false,
     hardwareConnected: false,
     hardwareError: null,
     toast: null,
@@ -957,8 +954,6 @@ export const useAppStore = create<AppStore>((set, get) => {
 
     setAppSettingsOpen: (appSettingsOpen) => set({ appSettingsOpen }),
 
-    setAppearanceOpen: (appearanceOpen) => set({ appearanceOpen }),
-
     notify: (message, tone = "default") => {
       const id = ++toastId;
       set({ toast: { id, message, tone } });
@@ -984,7 +979,6 @@ export const useAppStore = create<AppStore>((set, get) => {
         pendingAction: null,
         pendingLabel: null,
         appSettingsOpen: false,
-        appearanceOpen: false,
       });
       pushEngineConfig(30);
       get().notify("Local data reset");

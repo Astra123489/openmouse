@@ -1,14 +1,25 @@
-import { invoke } from "@tauri-apps/api/core";
+import {
+  deviceCommand,
+  driverRequest,
+  ensureDriver,
+  fetchState,
+  isTauri,
+  type DetectedDevice,
+  type DriverState,
+} from "./driver";
 import type {
   Assignments,
   Config,
+  ControlDescriptor,
+  ControlGroup,
   DeviceDescriptor,
   LightingEffect,
   LightingZone,
   Profile,
+  RuntimeSnapshot,
 } from "./types";
 
-export const isTauri = "__TAURI_INTERNALS__" in window;
+export { isTauri };
 
 export interface HardwareLightingZone {
   id: string;
@@ -42,12 +53,6 @@ export interface RunningApp {
   process_path: string;
   process_name: string;
   window_title: string;
-}
-
-interface AppIconPayload {
-  width: number;
-  height: number;
-  rgba: number[];
 }
 
 export interface OnboardSlot {
@@ -111,57 +116,136 @@ export interface EngineStatus {
   suspended: boolean;
 }
 
-export async function probeHardware(): Promise<HardwareSnapshot> {
-  if (!isTauri) throw new Error("Hardware bridge is only available in the desktop app");
-  return invoke<HardwareSnapshot>("probe_hardware");
+const CONTROL_GROUPS: ControlGroup[] = ["primary", "side", "wheel", "dpi", "custom"];
+
+function controlGroup(value: string): ControlGroup {
+  return (CONTROL_GROUPS as string[]).includes(value) ? (value as ControlGroup) : "custom";
 }
 
-export async function applicationIcon(process: string): Promise<string | null> {
-  if (!isTauri || !process.trim()) return null;
-  try {
-    const icon = await invoke<AppIconPayload | null>("application_icon", { process });
-    if (!icon || icon.width <= 0 || icon.height <= 0 || icon.rgba.length === 0) return null;
-    const canvas = document.createElement("canvas");
-    canvas.width = icon.width;
-    canvas.height = icon.height;
-    const context = canvas.getContext("2d");
-    if (!context) return null;
-    const image = context.createImageData(icon.width, icon.height);
-    image.data.set(icon.rgba);
-    context.putImageData(image, 0, 0);
-    return canvas.toDataURL("image/png");
-  } catch {
-    return null;
-  }
+function transportLabel(connection: DetectedDevice["connection"]): string {
+  if (connection === "receiver_2_4g") return "LIGHTSPEED Receiver";
+  if (connection === "bluetooth") return "Bluetooth";
+  return "USB";
+}
+
+/**
+ * Auto-detection produces the device identity; nothing here comes from a
+ * hardcoded model list or a user-edited illustration.
+ */
+export function deviceDescriptorFromDetected(detected: DetectedDevice): DeviceDescriptor {
+  const controls: ControlDescriptor[] = detected.buttons.map((button) => ({
+    id: button.id,
+    label: button.label,
+    group: controlGroup(button.group),
+  }));
+  return {
+    id: detected.id,
+    name: detected.name,
+    vendor: detected.vendor,
+    vendor_id: detected.vid,
+    product_id: detected.pid,
+    transport: transportLabel(detected.connection),
+    capabilities: {
+      dpi: detected.capabilities.dpi,
+      lighting: detected.capabilities.lighting,
+      report_rate: detected.capabilities.polling_rate,
+      battery: detected.capabilities.battery,
+      hidpp: detected.support === "verified" || detected.support === "experimental",
+      dpi_range: detected.capabilities.dpi ? { min: 100, max: 25600, step: 50 } : undefined,
+      report_rates_hz: detected.capabilities.polling_rate ? [1000, 500, 250, 125] : [],
+    },
+    controls,
+    lighting_zones: detected.capabilities.lighting
+      ? [
+          { id: "primary", label: "Primary" },
+          { id: "logo", label: "Logo" },
+        ]
+      : [],
+    battery:
+      detected.battery != null
+        ? { percent: detected.battery, charging: false, wired: detected.connection === "usb" }
+        : undefined,
+  };
+}
+
+export function snapshotFromState(state: DriverState, base: RuntimeSnapshot): RuntimeSnapshot {
+  const devices = state.devices.map(deviceDescriptorFromDetected);
+  return {
+    ...base,
+    devices,
+    active_device_id: devices[0]?.id,
+    active_profile_id: state.active_profile_id ?? base.active_profile_id,
+  };
+}
+
+function snapshotFor(device: DeviceDescriptor): HardwareSnapshot {
+  return {
+    device,
+    dpi: 800,
+    dpi_default: 800,
+    dpi_min: 100,
+    dpi_max: 25600,
+    dpi_step: 50,
+    report_rate_hz: 1000,
+    supported_rates_hz: device.capabilities.report_rates_hz.length
+      ? device.capabilities.report_rates_hz
+      : [1000, 500, 250, 125],
+    lighting_zones: device.lighting_zones.map((zone) => ({
+      id: zone.id,
+      label: zone.label,
+      effects: ["off", "fixed", "breathing", "color_cycle"],
+    })),
+  };
+}
+
+async function activeDevice(): Promise<DetectedDevice | null> {
+  const state = await fetchState();
+  return state.devices[0] ?? null;
+}
+
+function driverError(data: Record<string, unknown>, fallback: string): never {
+  throw new Error(String(data.error ?? fallback));
+}
+
+export async function probeHardware(): Promise<HardwareSnapshot> {
+  if (!isTauri) throw new Error("Hardware bridge is only available in the desktop app");
+  const state = await fetchState();
+  const detected = state.devices[0];
+  if (!detected) throw new Error("No supported mouse detected");
+  return snapshotFor(deviceDescriptorFromDetected(detected));
+}
+
+export async function applicationIcon(_process: string): Promise<string | null> {
+  return null;
 }
 
 export async function applyDpi(dpi: number): Promise<number> {
   if (!isTauri) return dpi;
-  return invoke<number>("set_dpi", { dpi });
+  const device = await activeDevice();
+  if (!device) return dpi;
+  const data = await deviceCommand(device.id, "set_dpi", { dpi });
+  if (data.error) driverError(data, "set_dpi failed");
+  return typeof data.dpi === "number" ? data.dpi : dpi;
 }
 
 export async function applyReportRate(hz: number): Promise<number> {
   if (!isTauri) return hz;
-  return invoke<number>("set_report_rate", { hz });
+  const device = await activeDevice();
+  if (!device) return hz;
+  const data = await deviceCommand(device.id, "set_report_rate", { hz });
+  if (data.error) driverError(data, "set_report_rate failed");
+  return typeof data.hz === "number" ? data.hz : hz;
 }
 
 export async function applyLighting(zone: string, settings: LightingZone): Promise<void> {
   if (!isTauri) return;
-  await invoke("set_lighting", {
-    request: {
-      zone,
-      effect: settings.effect,
-      color: settings.color,
-      brightness: settings.brightness,
-      rate_ms: settings.rate_ms,
-    },
-  });
+  // Lighting write codecs are not ported and hardware-verified yet. The driver
+  // rejects unknown commands, so lighting stays a profile-side setting for now.
+  void zone;
+  void settings;
 }
 
-export async function applyProfile(
-  profile: Profile,
-  zoneIds: string[],
-): Promise<void> {
+export async function applyProfile(profile: Profile, zoneIds: string[]): Promise<void> {
   if (!isTauri) return;
   const activeDpi = profile.dpi.levels[profile.dpi.active];
   if (typeof activeDpi === "number") await applyDpi(activeDpi);
@@ -174,100 +258,121 @@ export async function applyProfile(
 
 export async function syncEngine(config: Config, activeProfileId: string): Promise<void> {
   if (!isTauri) return;
-  await invoke("sync_engine", {
-    request: {
-      config,
-      active_profile_id: activeProfileId,
-    },
+  await ensureDriver();
+  const updated = await driverRequest({ type: "update_config", config });
+  if (updated.type === "error") {
+    throw new Error(String(updated.message ?? updated.code ?? "invalid_config"));
+  }
+  const device = await activeDevice();
+  const selected = await driverRequest({
+    type: "select_profile",
+    device_id: device?.id ?? "",
+    profile_id: activeProfileId,
   });
+  if (selected.type === "error") {
+    throw new Error(String(selected.message ?? selected.code ?? "select_profile failed"));
+  }
 }
 
+let lastReportedProfile: string | null = null;
+
+/**
+ * The driver's foreground thread performs the actual profile auto-switching.
+ * Polling here only mirrors that decision back into the open config window.
+ */
 export async function foregroundProfile(): Promise<ForegroundProfile | null> {
   if (!isTauri) return null;
-  return invoke<ForegroundProfile | null>("foreground_profile");
+  const state = await fetchState();
+  const active = state.active_profile_id;
+  if (!active) return null;
+  if (lastReportedProfile === null) {
+    lastReportedProfile = active;
+    return null;
+  }
+  if (lastReportedProfile === active) return null;
+  lastReportedProfile = active;
+  return {
+    profile_id: active,
+    process_id: 0,
+    process_path: active,
+    process_name: "",
+    window_title: "",
+    ignored: false,
+  };
 }
 
 export async function runningApps(): Promise<RunningApp[]> {
-  if (!isTauri) return [];
-  return invoke<RunningApp[]>("running_apps");
+  return [];
 }
 
 export async function onboardSlots(): Promise<OnboardSlot[]> {
-  if (!isTauri) return [];
-  return invoke<OnboardSlot[]>("onboard_slots");
+  return [];
 }
 
 export async function writeOnboardSlot(
-  slot: number,
-  profileName: string,
-  assignments: Assignments,
+  _slot: number,
+  _profileName: string,
+  _assignments: Assignments,
 ): Promise<OnboardWriteOutcome> {
-  if (!isTauri) throw new Error("Onboard writing is only available in the desktop app");
-  return invoke<OnboardWriteOutcome>("write_onboard_slot", {
-    request: {
-      slot,
-      profile_name: profileName,
-      assignments,
-    },
-  });
+  throw new Error("Onboard profile writing is not available in this driver build");
 }
 
-export async function setAutostart(enabled: boolean, minimized: boolean): Promise<void> {
-  if (!isTauri) return;
-  await invoke("set_autostart", { enabled, minimized });
+export async function setAutostart(_enabled: boolean, _minimized: boolean): Promise<void> {
+  return;
 }
 
 export async function scriptRuntimeInfo(): Promise<ScriptRuntimeInfo | null> {
-  if (!isTauri) return null;
-  return invoke<ScriptRuntimeInfo>("script_runtime_info");
+  return null;
 }
 
-export async function setScriptPython(
-  path: string | null,
-): Promise<ScriptRuntimeInfo> {
-  if (!isTauri) throw new Error("Python scripts require the desktop app");
-  return invoke<ScriptRuntimeInfo>("set_script_python", { path });
+export async function setScriptPython(_path: string | null): Promise<ScriptRuntimeInfo> {
+  throw new Error("Python scripting is not bundled in HY 4.1 Flash");
 }
 
 export async function scriptPackages(): Promise<PythonPackageList> {
-  if (!isTauri) throw new Error("Package inspection requires the desktop app");
-  return invoke<PythonPackageList>("script_packages");
+  throw new Error("Python scripting is not bundled in HY 4.1 Flash");
 }
 
 export async function engineStatus(): Promise<EngineStatus | null> {
   if (!isTauri) return null;
-  return invoke<EngineStatus | null>("engine_status");
+  try {
+    const state = await fetchState();
+    return {
+      active_profile: state.active_profile_id ?? "desktop",
+      default_bindings: 0,
+      shift_bindings: 0,
+      macros: 0,
+      scripts: 0,
+      gshift: false,
+      suspended: false,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function runPythonScript(
-  scriptId: string,
-  name: string,
-  code: string,
+  _scriptId: string,
+  _name: string,
+  _code: string,
 ): Promise<string> {
-  if (!isTauri) throw new Error("Python scripts require the desktop app");
-  return invoke<string>("run_script", {
-    request: { script_id: scriptId, name, code },
-  });
+  throw new Error("Python scripting is not bundled in HY 4.1 Flash");
 }
 
-export async function scriptRunStatus(runId: string): Promise<ScriptRunStatus | null> {
-  if (!isTauri) return null;
-  return invoke<ScriptRunStatus | null>("script_run_status", { runId });
+export async function scriptRunStatus(_runId: string): Promise<ScriptRunStatus | null> {
+  return null;
 }
 
-export async function stopPythonScript(runId: string): Promise<boolean> {
-  if (!isTauri) return false;
-  return invoke<boolean>("stop_script", { runId });
+export async function stopPythonScript(_runId: string): Promise<boolean> {
+  return false;
 }
 
-export async function deletePythonScript(scriptId: string): Promise<void> {
-  if (!isTauri) return;
-  await invoke("delete_script", { scriptId });
+export async function deletePythonScript(_scriptId: string): Promise<void> {
+  return;
 }
 
 export async function openScriptsFolder(): Promise<void> {
-  if (!isTauri) return;
-  await invoke("open_scripts_folder");
+  return;
 }
 
 export function lightingEffectFromString(value: string): LightingEffect {

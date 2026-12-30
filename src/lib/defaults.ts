@@ -1,5 +1,4 @@
 import type { AppSettings, LightingSettings, Profile, WheelSettings, WheelSlice } from "./types";
-import { defaultMouseLayout } from "./mouseAppearance";
 
 export const DESKTOP_APPLICATION_ID = "desktop";
 export const MIN_WHEEL_SLICES = 3;
@@ -38,8 +37,6 @@ export function defaultSettings(): AppSettings {
     close_to_tray: true,
     show_notifications: true,
     script_python_path: null,
-    mouse_layout: defaultMouseLayout(),
-    mouse_finish: "graphite",
   };
 }
 

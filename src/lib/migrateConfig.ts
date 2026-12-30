@@ -24,7 +24,6 @@ import {
   DESKTOP_APPLICATION_ID,
 } from "./defaults";
 import { applicationNameFromProcess, normalizeTitleFilter } from "./profiles";
-import { normalizeMouseFinish, normalizeMouseLayout } from "./mouseAppearance";
 
 export interface LegacyConfig {
   schema_version: 1;
@@ -146,6 +145,9 @@ export function normalizeConfig(config: Config): Config {
     : [];
   const savedSettings: Partial<AppSettings> = { ...(config.settings ?? {}) };
   delete (savedSettings as Partial<AppSettings> & { mouse_preset?: string }).mouse_preset;
+  // Mouse illustrations and their custom piece layout were removed in HY 4.1 Flash.
+  delete (savedSettings as Record<string, unknown>).mouse_layout;
+  delete (savedSettings as Record<string, unknown>).mouse_finish;
   return {
     ...config,
     macros: (config.macros ?? []).map((macro) => normalizeMacro(macro as LegacyMacro)),
@@ -154,8 +156,6 @@ export function normalizeConfig(config: Config): Config {
       ...defaultSettings(),
       ...savedSettings,
       script_python_path: savedSettings.script_python_path ?? null,
-      mouse_layout: normalizeMouseLayout(savedSettings.mouse_layout),
-      mouse_finish: normalizeMouseFinish(savedSettings.mouse_finish),
     },
     profiles: config.profiles.map((profile) => ({
       ...profile,

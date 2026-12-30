@@ -11,7 +11,7 @@ export function TopNav() {
   return (
     <header className="top-nav" data-tauri-drag-region>
       <div className="top-nav-left">
-        <button className="brand-button" onClick={() => navigate({ name: "home" })} aria-label="UniHub home">
+        <button className="brand-button" onClick={() => navigate({ name: "home" })} aria-label="HY 4.1 Flash home">
           <BrandMark />
         </button>
         <nav className="primary-nav" aria-label="Primary">

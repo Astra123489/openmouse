@@ -68,7 +68,7 @@ export const defaultConfig = (): Config => {
 };
 
 export const mockSnapshot = (): RuntimeSnapshot => ({
-  agent_version: "0.4.5-preview",
+  agent_version: "4.1.0",
   devices: [device],
   active_device_id: device.id,
   active_profile_id: "desktop",

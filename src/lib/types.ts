@@ -224,8 +224,6 @@ export interface AppSettings {
   close_to_tray: boolean;
   show_notifications: boolean;
   script_python_path: string | null;
-  mouse_layout: MouseLayout;
-  mouse_finish: MouseFinish;
 }
 
 export interface Config {
@@ -297,44 +295,6 @@ export interface RuntimeSnapshot {
   suspended: boolean;
   agent_elevated: boolean;
   ghub_running: boolean;
-}
-
-export type MouseFinish = "graphite" | "white" | "slate";
-
-export type NumericPieceKind = `num_${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12}`;
-
-export type MousePieceKind =
-  | "primary"
-  | "secondary"
-  | "wheel"
-  | "back"
-  | "forward"
-  | "side"
-  | "sniper"
-  | "dpi_up"
-  | "dpi_down"
-  | "profile"
-  | "tilt_left"
-  | "tilt_right"
-  | "thumbwheel"
-  | "gesture"
-  | "ring"
-  | "extra"
-  | NumericPieceKind;
-
-export interface MousePiece {
-  id: string;
-  kind: MousePieceKind;
-  x: number;
-  y: number;
-  rotation: number;
-  control_id: string | null;
-  z: number;
-}
-
-export interface MouseLayout {
-  version: 2;
-  pieces: MousePiece[];
 }
 
 export type DeviceTab = "assignments" | "dpi" | "lightsync" | "wheel" | "settings";

@@ -3,7 +3,6 @@ import { listen } from "@tauri-apps/api/event";
 import {
   FileCode2,
   Keyboard,
-  Palette,
   Pencil,
   Plus,
   RotateCcw,
@@ -12,8 +11,8 @@ import {
   X,
 } from "lucide-react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { DeviceControlMap } from "../../components/DeviceControlMap";
 import { FeaturePanel } from "../../components/FeaturePanel";
-import { MouseLayoutArt } from "../../components/MouseLayoutArt";
 import {
   actionCommands,
   commandSections,
@@ -54,11 +53,11 @@ const tabs: { id: CommandTab; label: string }[] = [
 ];
 
 const descriptions: Record<CommandTab, string> = {
-  commands: "Drag a command onto a target to assign it to this device.",
+  commands: "Pick a command, then click a detected control — or drag it onto one.",
   keys: "Pick a key or press a shortcut, then choose a mouse button.",
   actions: "Assign DPI, profiles, media and mouse actions to any button.",
-  macros: "Drag a macro onto a target to assign it to this device.",
-  scripts: "Run a bundled-Python script from a mouse button.",
+  macros: "Pick a macro, then click a detected control — or drag it onto one.",
+  scripts: "Assign a script to a mouse button.",
   system: "Assign a system action, launch an app, or insert text.",
 };
 
@@ -117,7 +116,6 @@ export function AssignmentsPage() {
   const createScript = useAppStore((state) => state.createScript);
   const deleteScript = useAppStore((state) => state.deleteScript);
   const navigate = useAppStore((state) => state.navigate);
-  const setAppearanceOpen = useAppStore((state) => state.setAppearanceOpen);
   const notify = useAppStore((state) => state.notify);
   const [search, setSearch] = useState("");
   const [capturing, setCapturing] = useState(false);
@@ -219,7 +217,7 @@ export function AssignmentsPage() {
     const next: Record<string, string> = {};
     for (const control of device.controls) {
       const action = layerMap[control.id];
-      next[control.id] = action ? actionLabel(action, config) : control.label;
+      next[control.id] = action ? actionLabel(action, config) : "Default";
     }
     return next;
   }, [device, layerMap, config]);
@@ -747,7 +745,7 @@ export function AssignmentsPage() {
             <span>
               Assigning <strong>{pendingLabel}</strong>
             </span>
-            <span className="canvas-hint-sub">Click a button on the mouse</span>
+            <span className="canvas-hint-sub">Click a detected control below</span>
             <button aria-label="Cancel" onClick={cancelPending}>
               <X size={14} />
             </button>
@@ -755,16 +753,13 @@ export function AssignmentsPage() {
         ) : null}
 
         <div className="mouse-stage">
-          <MouseLayoutArt
-            layout={config.settings.mouse_layout}
-            finish={config.settings.mouse_finish}
-            primary={profile.lighting.zones.primary}
-            logo={profile.lighting.zones.logo}
+          <DeviceControlMap
+            deviceName={device.name}
+            vendor={device.vendor}
             controls={device.controls}
-            interactive
-            pending={Boolean(pendingAction)}
-            selectedId={selectedControl}
             labels={labels}
+            selectedId={selectedControl}
+            pending={Boolean(pendingAction)}
             onSelect={(controlId) => {
               if (pendingAction) assignToControl(controlId);
               else selectControl(controlId);
@@ -795,13 +790,6 @@ export function AssignmentsPage() {
               Tip: assign DPI Shift to a button to switch sensitivity instantly.
             </span>
           )}
-          <button
-            className="appearance-edit-button"
-            onClick={() => setAppearanceOpen(true)}
-            title="Edit mouse appearance"
-          >
-            <Palette size={13} /> Edit shell
-          </button>
         </div>
 
         {selectedControlDescriptor && !pendingAction ? (
@@ -825,7 +813,7 @@ export function AssignmentsPage() {
               </button>
             </div>
             <div className="button-inspector-hint">
-              Pick a command to assign, or drag one onto this button.
+              Pick a command to assign, or drag one onto this control.
             </div>
             {selectedAction?.type === "key" ? (
               <div className="button-inspector-shortcut">
