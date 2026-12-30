@@ -6,10 +6,10 @@ This branch is the from-scratch rebuild of the macro unit on top of the OpenMous
 
 ## Decisions
 
-- **Architecture:** Rust native resident driver + on-demand Tauri 2 / React / Nori UI config window. See `vault/Architecture-Decision.md`.
+- **Architecture:** Rust native resident driver + on-demand Tauri 2 / React config window whose UI is the copied UniHub UI. See `vault/Architecture-Decision.md`.
 - **Stability:** sub-1 ms hook callback, watchdog, zero focus theft, < 10 MB idle driver RAM. See `vault/Stability-Contract.md`.
-- **Auto-detection:** 810 valid HID filters / 58 vendors generated from `@openmouse/protocol@0.95.0` into `driver/registry/devices.toml` (26 invalid upstream `NaN` entries skipped). No manual device picker, no mouse illustrations, no drag-and-drop button layout.
-- **UI:** `Astra123489/nori-ui` v0.4.0 (80 components; all 25 gaps resolved locally in `G:/nori-ui`, pending push to GitHub). Config window is **destroyed on close** — WebView2 is never resident during gameplay, giving ~3–8 MB closed-window RAM.
+- **Auto-detection:** 836 valid HID filters / 65 vendors generated from `@openmouse/protocol@0.95.0` into `driver/registry/devices.toml` (filters without a `pid` are vendor-wide wildcards, e.g. Logitech HID++), embedded into the driver at compile time. No manual device picker, no mouse illustrations, no drag-and-drop button layout.
+- **UI:** the complete previous UniHub UI (`src/`) copied as the base, then upgraded: `lib/backend.ts`, `lib/hardware.ts`, `lib/hid.ts` and `lib/driver.ts` speak the driver's named-pipe IPC; `DeviceGlyph` and `DeviceControlMap` replace the removed mouse artwork. Nori UI stays vendored in `vendor/nori-ui` (80 components). Config window is **destroyed on close** — WebView2 is never resident during gameplay.
 
 ## Current foundation
 

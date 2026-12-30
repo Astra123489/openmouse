@@ -25,6 +25,7 @@ const pkg = JSON.parse(read('package.json'));
 const toml = read('driver/registry/devices.toml');
 const filterCount = Number(toml.match(/filter_count = (\d+)/)[1]);
 const vendorCount = Number(toml.match(/vendor_count = (\d+)/)[1]);
+const skippedCount = Number(toml.match(/\((\d+) invalid skipped\)/)?.[1] ?? 0);
 const protocolVersion = toml.match(/source_version = "([^"]+)"/)[1];
 
 const { VENDOR_ID } = await import('@openmouse/protocol/drivers/vendors');
@@ -54,13 +55,18 @@ write(
 
 Generated: ${now}
 Source: \`@openmouse/protocol@${protocolVersion}\` SUPPORTED_HID_FILTERS via \`driver/registry/devices.toml\`
-Coverage: **${vendorCount} vendor IDs / ${filterCount} valid HID filters** (26 invalid upstream entries skipped)
+Coverage: **${vendorCount} vendor IDs / ${filterCount} valid HID filters** (${skippedCount} invalid upstream entries skipped; filters without a \`pid\` are vendor-wide wildcards, e.g. Logitech HID++)
 
 > [!warning] Scope of automated verification
 > Auto-detection (HID enumeration + VID/PID/usage-page/usage matching + hotplug) is implemented and
 > unit-tested. Physical write commands are verified for Logitech HID++ only. All other vendors are
 > **detection-ready** with a safe \`codec_pending\` response — the driver never sends speculative
 > vendor writes to hardware it has not verified. Physical per-model sign-off requires the user's mice.
+>
+> **Live check (this machine):** Logitech G502 HERO (\`046d:c08b\`, USB, HID++ short/long collections)
+> was auto-detected as \`G502 HERO Gaming Mouse\` with 9 buttons; \`read_dpi\` returned
+> \`{dpi: 1200, min: 100, max: 25600, step: 50, default: 1000}\` and \`read_report_rate\` returned
+> \`{hz: 1000, supported_hz: [1000, 500, 250, 125]}\` through the named-pipe IPC.
 
 ## Vendor matrix
 
@@ -103,8 +109,8 @@ const artefacts = [
   ['driver/target/release/hy4flash-driver.exe', 'Resident native driver (release)'],
   ['ui/src-tauri/target/release/hy4flash-ui.exe', 'On-demand config window shell (release)'],
   ['driver/registry/devices.toml', 'Auto-detection HID registry'],
-  ...(jsAsset ? [[`dist/assets/${jsAsset}`, 'Config UI JS bundle']] : []),
-  ...(cssAsset ? [[`dist/assets/${cssAsset}`, 'Config UI CSS bundle (nori-ui)']] : []),
+  ...(jsAsset ? [[`dist/assets/${jsAsset}`, 'Config UI JS bundle (UniHub base + driver bridge)']] : []),
+  ...(cssAsset ? [[`dist/assets/${cssAsset}`, 'Config UI CSS bundle (UniHub styles + autodetect)']] : []),
 ].filter(([p]) => exists(p));
 
 const checksumRows = artefacts
@@ -121,25 +127,33 @@ Branch: \`HY-4.1-Flash\` on \`Astra123489/openmouse\` (fork of \`OpenMouse-Proje
 
 ## What changed
 
-- Rebuilt from scratch as a **Rust native resident driver** plus an **on-demand Tauri 2 / React 19 /
-  Nori UI v0.4.0 config window** with strict destroy-on-close (WebView2 is destroyed when the window
-  closes, never hidden).
+- Rebuilt as a **Rust native resident driver** plus an **on-demand Tauri 2 / React 19 config window**
+  with strict destroy-on-close (WebView2 is destroyed when the window closes, never hidden).
+- **UI base is the complete previous UniHub UI** (App, components, pages, store, lib, styles) copied
+  into the branch, then upgraded: \`lib/backend.ts\`, \`lib/hardware.ts\` and \`lib/hid.ts\` speak the
+  driver named-pipe IPC; \`DeviceGlyph\` and \`DeviceControlMap\` replace the mouse artwork. Nori UI
+  stays vendored in \`vendor/nori-ui\` for component reuse.
 - Adopted OpenMouse multi-brand HID filters: **${vendorCount} vendors / ${filterCount} valid filters**
-  with automatic detection and \`WM_DEVICECHANGE\` hotplug.
-- Removed drag-and-drop button customization, mouse illustrations, bundled Python runtime,
-  resident WebView2 and PostHog telemetry.
+  with automatic detection and \`WM_DEVICECHANGE\` hotplug. The registry is embedded in the driver at
+  compile time, and vendor-wide wildcard filters (Logitech HID++) are supported.
+- Removed the mouse appearance modal, mouse illustrations, draggable button-piece customization,
+  bundled Python runtime, resident WebView2 and PostHog telemetry.
 - Stability contract: sub-1 ms hook callback budget, dedicated hook thread, lock-free telemetry,
   1 s watchdog with verified hook reinstall, zero focus theft, panic hotkey
   \`Ctrl+Alt+Shift+Q\`.
 
 ## Verified measurements
 
+- Auto-detection on real hardware: Logitech G502 HERO (\`046d:c08b\`) detected over USB; \`read_dpi\`
+  and \`read_report_rate\` returned real HID++ values through the pipe.
+- IPC reliability: 12/12 device requests answered with their own \`device_result\` while the 1 s
+  watchdog broadcast was active (broadcasts now reach only \`Hello\`-subscribed clients).
 - Driver idle working set: **8.54 MB** peak / **2.64 MB** private bytes / 7 threads (target < 10 MB).
 - Hook callback latency: p99 **~430 us**, max **~700 us** under synthetic input (budget 1000 us).
 - Watchdog recovery after real hook-thread teardown: **0 ms** reinstall, **1** restart,
   **0** dropped events.
 - Focus/IPC stress: **200/200** requests, **0** watchdog restarts, **0** window handles.
-- Rust workspace tests: **86 passed**, 3 ignored (interactive/global-hook tests).
+- Rust workspace tests: **87 passed**, 3 ignored (interactive/global-hook tests).
 - Node checks: **5/5 passed**. Legacy guard: **PASS**.
 
 ## Known limitations

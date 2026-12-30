@@ -37,7 +37,7 @@
         { "id": "2.5", "title": "Profile engine (foreground/game auto-switch, lock, onboard slots)", "status": "done" },
         { "id": "2.6", "title": "Macro engine (record, sequence, repeat, cancel-on-release)", "status": "done" },
         { "id": "2.7", "title": "Focusless radial wheel overlay (WS_EX_NOACTIVATE)", "status": "done" },
-        { "id": "2.8", "title": "Hardware protocol backends (HID++ verified + registry detection for 58 vendors)", "status": "done" }
+        { "id": "2.8", "title": "Hardware protocol backends (HID++ verified + registry detection for 65 vendors, embedded at compile time)", "status": "done" }
       ]
     },
     {
@@ -79,7 +79,7 @@
       "id": "6",
       "title": "Release Readiness (merge gate)",
       "steps": [
-        { "id": "6.1", "title": "Hardware verification matrix per vendor (58 VIDs) + physical model checklist", "status": "done" },
+        { "id": "6.1", "title": "Hardware verification matrix per vendor (65 VIDs) + physical model checklist", "status": "done" },
         { "id": "6.2", "title": "Release notes and artefact SHA-256 checksums", "status": "done" },
         { "id": "6.3", "title": "Final branch handed off for user sign-off; main untouched", "status": "done" }
       ]
@@ -87,7 +87,9 @@
   ],
   "notes": [
     "UI migration: the complete previous UniHub UI (App, components, pages, store, lib, styles) was copied into the branch as the base, then upgraded: backend/hardware/hid bridges now speak the driver named-pipe IPC, mouse appearance/illustration UI was removed, and DeviceGlyph + DeviceControlMap replace the artwork.",
-    "Live verification: config window + resident driver exchanged get_state/get_config/update_config over the named pipe; UI reload reflected driver-persisted profile names; auto-detection showed 'No mouse detected' on a machine with no registry-matched mouse.",
+    "Detection fix: the registry generator skipped product-less filters, which dropped Logitech's vendor-wide HID++ filters (0xFF00/0xFF43) — the G502 HERO showed 'No mouse detected'. Registry now supports wildcard PIDs (836 filters / 65 vendors), is embedded at compile time, and the driver detects the G502 HERO with read_dpi/read_report_rate returning real values.",
+    "IPC fix: the 1 s watchdog HookHealth broadcast could be read as the reply to a short-lived UI request; broadcasts now go only to Hello-subscribed clients (12/12 device requests returned their own device_result during broadcasts).",
+    "Live verification: installed config window + resident driver exchanged get_state/get_config/update_config/device_command over the named pipe; home page shows the auto-detected G502 HERO and its 9 controls.",
     "Automated build, Rust/Node tests, RAM benchmark, focus/IPC stress and watchdog recovery harness all PASS.",
     "Physical hardware verification of your specific mice and the manual in-game focus stress remain in vault/Hardware-Verification.md and vault/Focus-Stress-Plan.md.",
     "NO MERGE TO MAIN: awaiting your review and explicit sign-off on HY-4.1-Flash."

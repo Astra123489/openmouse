@@ -19,8 +19,16 @@ use crate::ipc::{ClientMessage, PIPE_NAME, PROTOCOL_VERSION, ServerMessage, deco
 
 type ClientWriter = Arc<Mutex<BufWriter<File>>>;
 
+struct Client {
+    writer: ClientWriter,
+    /// Only clients that sent `Hello` receive broadcast messages. Short-lived
+    /// request/response connections (one pipe per UI request) must never see a
+    /// broadcast line ahead of their own reply.
+    subscribed: Arc<AtomicBool>,
+}
+
 pub struct IpcServer {
-    clients: Arc<Mutex<Vec<ClientWriter>>>,
+    clients: Arc<Mutex<Vec<Client>>>,
     stop: Arc<AtomicBool>,
     handler: Arc<dyn Fn(ClientMessage) -> ServerMessage + Send + Sync>,
 }
@@ -67,8 +75,12 @@ impl IpcServer {
                     let owned = unsafe { OwnedHandle::from_raw_handle(handle.0 as *mut std::ffi::c_void) };
                     let file = File::from(owned);
                     let writer = Arc::new(Mutex::new(BufWriter::new(file)));
+                    let subscribed = Arc::new(AtomicBool::new(false));
                     if let Ok(mut clients) = server.clients.lock() {
-                        clients.push(writer.clone());
+                        clients.push(Client {
+                            writer: writer.clone(),
+                            subscribed: subscribed.clone(),
+                        });
                     }
                     let client_handler = server.handler.clone();
                     let client_clients = server.clients.clone();
@@ -86,6 +98,7 @@ impl IpcServer {
                                 let response = match decode_client(&line) {
                                     Ok(ClientMessage::Hello { protocol_version }) => {
                                         if protocol_version == PROTOCOL_VERSION {
+                                            subscribed.store(true, Ordering::Relaxed);
                                             client_handler(ClientMessage::Hello { protocol_version })
                                         } else {
                                             ServerMessage::Error {
@@ -108,7 +121,7 @@ impl IpcServer {
                                 }
                             }
                             if let Ok(mut clients) = client_clients.lock() {
-                                clients.retain(|c| !Arc::ptr_eq(c, &writer));
+                                clients.retain(|c| !Arc::ptr_eq(&c.writer, &writer));
                             }
                         });
                 }
@@ -119,8 +132,11 @@ impl IpcServer {
     pub fn broadcast(&self, message: &ServerMessage) {
         let Ok(mut clients) = self.clients.lock() else { return };
         let line = encode(message).unwrap_or_default();
-        clients.retain(|writer| {
-            if let Ok(mut out) = writer.lock() {
+        clients.retain(|client| {
+            if !client.subscribed.load(Ordering::Relaxed) {
+                return true;
+            }
+            if let Ok(mut out) = client.writer.lock() {
                 out.write_all(line.as_bytes()).is_ok() && out.flush().is_ok()
             } else {
                 false

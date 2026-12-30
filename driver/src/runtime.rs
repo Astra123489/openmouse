@@ -81,9 +81,10 @@ fn driver_rss_kb() -> Option<u64> {
 
 impl DriverRuntime {
     pub fn start() -> anyhow::Result<Arc<Self>> {
-        let registry = Arc::new(Registry::load(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/registry/devices.toml"
+        // Embed the registry at compile time so the installed driver never
+        // depends on a build-machine path.
+        let registry = Arc::new(Registry::from_toml_str(include_str!(
+            "../registry/devices.toml"
         ))?);
         let config = load_config();
         let active_profile_id = config

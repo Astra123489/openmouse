@@ -21,7 +21,10 @@ const isId = (n) => Number.isInteger(n) && n >= 0 && n <= 0xffff;
 const byVendor = new Map();
 let skipped = 0;
 for (const f of SUPPORTED_HID_FILTERS) {
-  if (!isId(f.vendorId) || !isId(f.productId)) {
+  // Some vendors (Logitech HID++) are matched by vendor + usage page/usage
+  // only, with no productId. Those are wildcard-PID filters, not invalid rows.
+  const hasPid = f.productId !== undefined && f.productId !== null;
+  if (!isId(f.vendorId) || (hasPid && !isId(f.productId))) {
     skipped++;
     continue;
   }
@@ -51,7 +54,8 @@ for (const [vid, filters] of [...byVendor.entries()].sort()) {
   lines.push('products = [');
   const seen = new Set();
   for (const f of filters) {
-    const line = `  { pid = ${hex(f.productId)}, usage_page = ${hex(f.usagePage ?? 0)}, usage = ${hex(f.usage ?? 0)} },`;
+    const pidPart = isId(f.productId) ? `pid = ${hex(f.productId)}, ` : '';
+    const line = `  { ${pidPart}usage_page = ${hex(f.usagePage ?? 0)}, usage = ${hex(f.usage ?? 0)} },`;
     if (!seen.has(line)) {
       seen.add(line);
       lines.push(line);
