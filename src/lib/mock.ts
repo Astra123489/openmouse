@@ -14,7 +14,7 @@ const controls: ControlDescriptor[] = [
   { id: "mouse.forward", label: "Forward", group: "side" },
   { id: "wheel.left", label: "Scroll Left", group: "wheel" },
   { id: "wheel.right", label: "Scroll Right", group: "wheel" },
-  { id: "mouse.sniper", label: "Sniper / DPI Shift", group: "dpi" },
+  { id: "mouse.sniper", label: "DPI Shift", group: "dpi" },
   { id: "mouse.dpi_up", label: "DPI Up", group: "dpi" },
   { id: "mouse.dpi_down", label: "DPI Down", group: "dpi" },
   { id: "mouse.profile", label: "Onboard Profile Cycle", group: "custom" },

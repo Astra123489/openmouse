@@ -2,11 +2,12 @@
 
 use serde_json::json;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, RwLock};
+use std::sync::{Arc, Mutex, RwLock};
 use std::time::{Duration, Instant};
 
 use unihub_core::Config;
 use unihub_engine::{Engine, foreground};
+use unihub_hidpp::Mouse;
 use windows::Win32::System::ProcessStatus::{GetProcessMemoryInfo, PROCESS_MEMORY_COUNTERS};
 use windows::Win32::System::Threading::{
     GetCurrentProcess, GetExitCodeThread, OpenThread, THREAD_QUERY_INFORMATION,
@@ -34,6 +35,9 @@ pub struct DriverRuntime {
     started_at: Instant,
     ipc: RwLock<Arc<IpcServer>>,
     stop: Arc<AtomicBool>,
+    /// Single shared HID++ handle. The button-spy thread and device commands
+    /// take turns so HID++ responses are never consumed by the wrong reader.
+    pub(crate) mouse: Mutex<Option<Mouse>>,
 }
 
 fn config_path() -> Option<std::path::PathBuf> {
@@ -108,6 +112,7 @@ impl DriverRuntime {
             started_at: Instant::now(),
             ipc: RwLock::new(IpcServer::start(Arc::new(|_| ServerMessage::Pong))),
             stop: Arc::new(AtomicBool::new(false)),
+            mouse: Mutex::new(None),
         });
 
         // Replace the placeholder handler with one bound to this runtime.
@@ -186,6 +191,9 @@ impl DriverRuntime {
                 }
             });
 
+        // HID++ button spy for the G502 HERO's firmware-only buttons.
+        crate::spy::spawn(&runtime);
+
         eprintln!(
             "[hy4flash] driver ready | pipe={PIPE_NAME} | registry={} vendors / {} filters | {} devices",
             runtime.registry.vendor_count(),
@@ -201,6 +209,16 @@ impl DriverRuntime {
             .ok()
             .map(|g| g.clone())
             .unwrap_or_else(|| IpcServer::start(Arc::new(|_| ServerMessage::Pong)))
+    }
+
+    /// The engine currently owning the hooks, if any (the watchdog replaces it
+    /// when the hook thread is lost).
+    pub(crate) fn current_engine(&self) -> Option<Arc<Engine>> {
+        self.engine.read().ok().and_then(|engine| engine.clone())
+    }
+
+    pub(crate) fn stopping(&self) -> bool {
+        self.stop.load(Ordering::Relaxed)
     }
 
     pub fn refresh_devices(&self) {
@@ -368,10 +386,12 @@ impl DriverRuntime {
                     .ok()
                     .and_then(|devices| devices.iter().find(|d| d.id.0 == device_id).cloned());
                 let data = match device {
-                    Some(device) => match crate::backends::execute(&device, &command, &value) {
-                        Ok(data) => data,
-                        Err(error) => json!({ "error": error }),
-                    },
+                    Some(device) => {
+                        match crate::backends::execute(&device, &command, &value, &self.mouse) {
+                            Ok(data) => data,
+                            Err(error) => json!({ "error": error }),
+                        }
+                    }
                     None => json!({ "error": "device_not_found" }),
                 };
                 ServerMessage::DeviceResult {

@@ -28,7 +28,7 @@ Audited from `G:/macro uni` (UniHub 0.10.0, Tauri 2 + React 19 + Rust crates) an
 | Button remapping (key, mouse, media, macro, script, profile, scroll, text, launch) | `src/lib/actions.ts`, `src/components/ActionPicker` equivalent | `ButtonMapGrid` + `ActionPicker` |
 | Lighting / RGB | `src/pages/device/LightsyncPage.tsx` | `LightingEffectEditor` |
 | Radial wheel menu + focusless overlay | `src/pages/WheelOverlay.tsx`, `crates/unihub-engine/src/wheel.rs`, `raw_capture.rs` | `OverlaySurface` + `WheelMenuEditor` |
-| Onboard profile slots, spy-bit host mode, factory reset | `src/components/OnboardSlotModal.tsx`, `src-tauri/src/lib.rs`, `crates/unihub-hidpp` | Rust device backends |
+| Onboard profile slots, spy-bit host mode, factory reset | `src/components/OnboardSlotModal.tsx`, `src-tauri/src/lib.rs`, `crates/unihub-hidpp` | Rust device backends + `driver/src/spy.rs` (host mode, MouseButtonSpy 0x8110 listener for DPI Shift / DPI Up / DPI Down / Onboard Profile Cycle / Scroll Left-Right) |
 | Input lab / hardware diagnostics | `src/components/InputLabModal.tsx`, `crates/unihub-probe` | Diagnostics page + `KeyValueGrid` |
 | Optional Python scripts (editor, package list, run/stop) | `src/pages/ScriptsPage.tsx`, `crates/unihub-engine/src/scripts.rs` | `CodeEditor` + `LogConsole`; no bundled Python |
 | Tray mode, start with Windows, notifications, close-to-tray | `src/components/AppSettingsModal.tsx`, `src-tauri/src/lib.rs` | Rust tray + `TrayMenuDescriptor` |

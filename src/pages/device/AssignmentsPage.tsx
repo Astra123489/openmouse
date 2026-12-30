@@ -24,6 +24,7 @@ import {
   type CommandTab,
 } from "../../lib/commands";
 import { actionLabel, actionsEqual, chordLabel } from "../../lib/actions";
+import { defaultProfile } from "../../lib/defaults";
 import { macroStepCount } from "../../lib/macros";
 import { scriptLineCount } from "../../lib/pythonScripts";
 import {
@@ -129,6 +130,7 @@ export function AssignmentsPage() {
   const [engineChecked, setEngineChecked] = useState(false);
   const [lastScript, setLastScript] = useState<string | null>(null);
   const [testValue, setTestValue] = useState("");
+  const [viewIndex, setViewIndex] = useState(0);
   const dragPayload = useRef<Action | null>(null);
 
   const startDrag = (event: DragEvent<HTMLElement>, action: Action, label: string) => {
@@ -141,6 +143,10 @@ export function AssignmentsPage() {
   const profile = config.profiles.find((entry) => entry.id === activeProfileId) ?? config.profiles[0];
   const layerMap = layer === "shift" ? profile.assignments.shift_layer : profile.assignments.default_layer;
   const query = search.trim().toLowerCase();
+
+  useEffect(() => {
+    setViewIndex(0);
+  }, [device?.id]);
 
   useEffect(() => {
     if (!capturing) return;
@@ -215,13 +221,19 @@ export function AssignmentsPage() {
 
   const labels = useMemo(() => {
     if (!device) return {};
+    const defaults = defaultProfile().assignments.default_layer;
     const next: Record<string, string> = {};
     for (const control of device.controls) {
       const action = layerMap[control.id];
-      next[control.id] = action ? actionLabel(action, config) : control.label;
+      const fallback = layer === "shift" ? undefined : defaults[control.id];
+      // A default binding keeps the G HUB button name ("DPI Up", "Onboard
+      // Profile Cycle", ...); anything the user changes shows its command.
+      const isDefault = Boolean(action && fallback && actionsEqual(action, fallback));
+      next[control.id] =
+        action && !isDefault ? actionLabel(action, config) : control.label;
     }
     return next;
-  }, [device, layerMap, config]);
+  }, [device, layerMap, layer, config]);
 
   if (!device) return null;
 
@@ -764,6 +776,7 @@ export function AssignmentsPage() {
             pending={Boolean(pendingAction)}
             selectedId={selectedControl}
             labels={labels}
+            view={viewIndex}
             onSelect={(controlId) => {
               if (pendingAction) assignToControl(controlId);
               else selectControl(controlId);
@@ -777,6 +790,21 @@ export function AssignmentsPage() {
         </div>
 
         <div className="canvas-bottom">
+          {art && art.views.length > 1 ? (
+            <div className="mouse-view-switch" role="tablist" aria-label="Mouse view">
+              {art.views.map((entry, index) => (
+                <button
+                  key={entry.id}
+                  role="tab"
+                  aria-selected={index === viewIndex}
+                  className={index === viewIndex ? "active" : ""}
+                  onClick={() => setViewIndex(index)}
+                >
+                  {entry.label}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div className="layer-switch">
             <span className={layer === "default" ? "active" : ""}>DEFAULT</span>
             <button

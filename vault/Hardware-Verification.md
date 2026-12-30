@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Hardware Verification Matrix
 
-Generated: 2026-12-30T17:11:53.521Z
+Generated: 2026-12-30T17:31:17.458Z
 Source: `@openmouse/protocol@0.95.0` SUPPORTED_HID_FILTERS via `driver/registry/devices.toml`
 Coverage: **65 vendor IDs / 836 valid HID filters** (0 invalid upstream entries skipped; filters without a `pid` are vendor-wide wildcards, e.g. Logitech HID++)
 
@@ -11,12 +11,17 @@ Coverage: **65 vendor IDs / 836 valid HID filters** (0 invalid upstream entries 
 > vendor writes to hardware it has not verified. Physical per-model sign-off requires the user's mice.
 >
 > **Live check (this machine):** Logitech G502 HERO (`046d:c08b`, USB, HID++ short/long collections)
-> was auto-detected as `G502 HERO Gaming Mouse` with 9 buttons; `read_dpi` returned
+> was auto-detected as `G502 HERO Gaming Mouse` with 11 buttons (G HUB's set: Primary Click,
+> Secondary Click, Middle Click, Back, Forward, DPI Shift, DPI Down, DPI Up, Onboard Profile Cycle,
+> Scroll Left, Scroll Right); `read_dpi` returned
 > `{dpi: 1200, min: 100, max: 25600, step: 50, default: 1000}` and `read_report_rate` returned
 > `{hz: 1000, supported_hz: [1000, 500, 250, 125]}` through the named-pipe IPC. The installed
-> build shows the G HUB G502 HERO product render on the Devices card and, on Assignments, the same
-> picture with 9 callout lines (Left, Right, Middle, Back, Forward, Wheel up, Wheel down, Tilt left,
-> Tilt right) wired to the detected controls.
+> build shows the G HUB G502 HERO product renders on the Devices card and, on Assignments, the same
+> picture with G HUB's callout layout (top view: Primary Click, DPI Up, Scroll Left, Scroll Right,
+> DPI Down on the left; Secondary Click and Onboard Profile Cycle on the right; Middle Click centered
+> above the wheel with a vertical leader; VIEW 2 side view: DPI Shift, Forward, Back). The HID++
+> button spy is armed by the driver (`spy: armed buttons=11 mode=0`) so the firmware-only buttons
+> reach the engine.
 
 ## Vendor matrix
 

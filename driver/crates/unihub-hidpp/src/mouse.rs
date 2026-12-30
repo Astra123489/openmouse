@@ -681,7 +681,7 @@ fn g502_controls() -> Vec<ControlDescriptor> {
         ControlDescriptor::new("mouse.forward", "Forward", Side),
         ControlDescriptor::new("wheel.left", "Scroll Left", Wheel),
         ControlDescriptor::new("wheel.right", "Scroll Right", Wheel),
-        ControlDescriptor::new("mouse.sniper", "Sniper / DPI Shift", Dpi),
+        ControlDescriptor::new("mouse.sniper", "DPI Shift", Dpi),
         ControlDescriptor::new("mouse.dpi_up", "DPI Up", Dpi),
         ControlDescriptor::new("mouse.dpi_down", "DPI Down", Dpi),
         ControlDescriptor::new("mouse.profile", "Onboard Profile Cycle", Custom),

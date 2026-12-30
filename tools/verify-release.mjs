@@ -64,12 +64,17 @@ Coverage: **${vendorCount} vendor IDs / ${filterCount} valid HID filters** (${sk
 > vendor writes to hardware it has not verified. Physical per-model sign-off requires the user's mice.
 >
 > **Live check (this machine):** Logitech G502 HERO (\`046d:c08b\`, USB, HID++ short/long collections)
-> was auto-detected as \`G502 HERO Gaming Mouse\` with 9 buttons; \`read_dpi\` returned
+> was auto-detected as \`G502 HERO Gaming Mouse\` with 11 buttons (G HUB's set: Primary Click,
+> Secondary Click, Middle Click, Back, Forward, DPI Shift, DPI Down, DPI Up, Onboard Profile Cycle,
+> Scroll Left, Scroll Right); \`read_dpi\` returned
 > \`{dpi: 1200, min: 100, max: 25600, step: 50, default: 1000}\` and \`read_report_rate\` returned
 > \`{hz: 1000, supported_hz: [1000, 500, 250, 125]}\` through the named-pipe IPC. The installed
-> build shows the G HUB G502 HERO product render on the Devices card and, on Assignments, the same
-> picture with 9 callout lines (Left, Right, Middle, Back, Forward, Wheel up, Wheel down, Tilt left,
-> Tilt right) wired to the detected controls.
+> build shows the G HUB G502 HERO product renders on the Devices card and, on Assignments, the same
+> picture with G HUB's callout layout (top view: Primary Click, DPI Up, Scroll Left, Scroll Right,
+> DPI Down on the left; Secondary Click and Onboard Profile Cycle on the right; Middle Click centered
+> above the wheel with a vertical leader; VIEW 2 side view: DPI Shift, Forward, Back). The HID++
+> button spy is armed by the driver (\`spy: armed buttons=11 mode=0\`) so the firmware-only buttons
+> reach the engine.
 
 ## Vendor matrix
 
@@ -137,10 +142,17 @@ Branch: \`HY-4.1-Flash\` on \`Astra123489/openmouse\` (fork of \`OpenMouse-Proje
   into the branch, then upgraded: \`lib/backend.ts\`, \`lib/hardware.ts\` and \`lib/hid.ts\` speak the
   driver named-pipe IPC. Nori UI stays vendored in \`vendor/nori-ui\` for component reuse.
 - **Detected mouse picture**: the Devices card, Assignments, LIGHTSYNC and Device Settings show the
-  connected mouse with its real product render (\`DeviceMouseArt\` + \`lib/deviceArt.ts\`, e.g. the
-  G HUB G502 HERO front render for \`046d-c08b\`). Assignments draws callout lines from each detected
-  button to its current action and accepts click/drop assignment on the picture; devices without a
-  registered picture fall back to the vector \`MouseLayoutArt\` illustration.
+  connected mouse with its real product renders (\`DeviceMouseArt\` + \`lib/deviceArt.ts\`: the G HUB
+  G502 HERO front and side renders for \`046d-c08b\`, with button markers taken from G HUB metadata).
+  Assignments uses G HUB's callout layout — labels beside each button, Middle Click centered above
+  the wheel with a vertical leader, and a \`VIEW 1 / VIEW 2\` switch between the top and side
+  pictures (side view: DPI Shift, Forward, Back) — and accepts click/drop assignment on the picture;
+  devices without a registered picture fall back to the vector \`MouseLayoutArt\` illustration.
+- **G502 HERO button set and HID++ button spy**: detection reports the mouse's real 11 buttons
+  (including DPI Shift and Onboard Profile Cycle). \`driver/src/spy.rs\` claims host mode, arms
+  MouseButtonSpy (0x8110) and injects the firmware-only buttons (DPI Shift, DPI Down, DPI Up,
+  Onboard Profile Cycle, Scroll Left/Right) into the engine, sharing one HID++ handle with device
+  commands.
 - Adopted OpenMouse multi-brand HID filters: **${vendorCount} vendors / ${filterCount} valid filters**
   with automatic detection and \`WM_DEVICECHANGE\` hotplug. The registry is embedded in the driver at
   compile time, and vendor-wide wildcard filters (Logitech HID++) are supported.
@@ -156,12 +168,13 @@ Branch: \`HY-4.1-Flash\` on \`Astra123489/openmouse\` (fork of \`OpenMouse-Proje
   and \`read_report_rate\` returned real HID++ values through the pipe.
 - IPC reliability: 12/12 device requests answered with their own \`device_result\` while the 1 s
   watchdog broadcast was active (broadcasts now reach only \`Hello\`-subscribed clients).
-- Driver idle working set: **8.54 MB** peak / **2.64 MB** private bytes / 7 threads (target < 10 MB).
+- Driver idle working set: **8.86 MB** peak / **2.83 MB** private bytes / 8 threads (target < 10 MB),
+  including the HID++ button-spy thread.
 - Hook callback latency: p99 **~430 us**, max **~700 us** under synthetic input (budget 1000 us).
 - Watchdog recovery after real hook-thread teardown: **0 ms** reinstall, **1** restart,
   **0** dropped events.
 - Focus/IPC stress: **200/200** requests, **0** watchdog restarts, **0** window handles.
-- Rust workspace tests: **87 passed**, 3 ignored (interactive/global-hook tests).
+- Rust workspace tests: **91 passed**, 3 ignored (interactive/global-hook tests).
 - Node checks: **5/5 passed**. Legacy guard: **PASS**.
 
 ## Known limitations

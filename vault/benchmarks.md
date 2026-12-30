@@ -1,21 +1,22 @@
 # HY 4.1 Flash - Measured benchmarks
 
-Generated: 2026-12-30T16:08:30.998Z
+Generated: 2026-12-30T17:30:50.645Z
 
 ## Resident driver (release, idle, no UI connected)
 
 | Sample | Working set | Private bytes | Threads | Handles |
 | --- | ---: | ---: | ---: | ---: |
-| t+2.5 s | 8.52 MB | 2.71 MB | 7 | 97 |
-| t+7.5 s | 8.52 MB | 2.71 MB | 7 | 97 |
+| t+2.5 s | 8.1 MB | 2.38 MB | 3 | 91 |
+| t+7.5 s | 8.86 MB | 2.83 MB | 8 | 102 |
 
 Target: < 10 MB working set. Result: **PASS**
 
 ## Startup log
 
 ```text
-[hy4flash] driver ready | pipe=\\.\pipe\hy4flash | registry=58 vendors / 810 filters | 0 devices
+[hy4flash] driver ready | pipe=\\.\pipe\hy4flash | registry=65 vendors / 836 filters | 1 devices
 [hy4flash] running; terminate the process to stop
+[hy4flash] spy: armed buttons=11 mode=0
 ```
 
 ## Bundles

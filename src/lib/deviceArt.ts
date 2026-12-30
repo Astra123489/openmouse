@@ -3,20 +3,23 @@ import type { DeviceDescriptor, MouseFinish } from "./types";
 /** Illustration canvas used when a real product picture is shown. */
 export const PHOTO_ART_WIDTH = 900;
 export const PHOTO_ART_HEIGHT = 1000;
+/** Empty strip above the picture reserved for the top-centered callout. */
+export const PHOTO_ART_TOP = 64;
+
+export type MarkerSide = "left" | "right" | "top";
 
 export interface PhotoMarker {
   /** Pixel position on the source picture. */
   x: number;
   y: number;
-  /** Side of the picture the callout label is aligned to. */
-  side: "left" | "right";
+  /** Where the callout label sits: beside the picture or centered above it. */
+  side: MarkerSide;
 }
 
-export interface DeviceArt {
-  /** "<vendor>-<product>" in lowercase hex, e.g. "046d-c08b". */
-  key: string;
+export interface DeviceArtView {
+  id: string;
+  /** Tab label, e.g. "VIEW 1". */
   label: string;
-  finish: MouseFinish;
   /** Bundled picture URL. */
   image: string;
   /** Natural size of the source picture. */
@@ -27,18 +30,35 @@ export interface DeviceArt {
   markers: Record<string, PhotoMarker>;
 }
 
-interface DeviceArtSpec {
+export interface DeviceArt {
+  /** "<vendor>-<product>" in lowercase hex, e.g. "046d-c08b". */
+  key: string;
   label: string;
   finish: MouseFinish;
+  /** Pictures of the same mouse from different angles (top, side, ...). */
+  views: DeviceArtView[];
+}
+
+interface DeviceArtViewSpec {
+  id: string;
+  label: string;
+  /** File stem in src/assets/mice. */
+  picture: string;
   source: { width: number; height: number };
-  frame: { x: number; y: number; width: number; height: number };
   markers: Record<string, PhotoMarker>;
 }
 
-/* Product pictures live in src/assets/mice/<vendor>-<product>.webp and are
- * picked up automatically at build time. The markers below are the button
- * positions from Logitech G HUB's device metadata (marker x/y of the matching
- * slot) mapped onto the driver's control ids. */
+interface DeviceArtSpec {
+  label: string;
+  finish: MouseFinish;
+  views: DeviceArtViewSpec[];
+}
+
+/* Product pictures live in src/assets/mice/ and are picked up automatically at
+ * build time. The markers below are the button positions from Logitech G HUB's
+ * device metadata (marker x/y of the matching slot) mapped onto the driver's
+ * control ids: top view holds g1, g2, g3, g7, g8, g9, g10, g11 and the side
+ * view holds g4 (Back), g5 (Forward), g6 (DPI Shift). */
 const pictures = import.meta.glob("../assets/mice/*.{png,webp,jpg,jpeg}", {
   eager: true,
   query: "?url",
@@ -53,79 +73,120 @@ export function deviceArtKey(vendorId: number, productId: number): string {
   return `${hex4(vendorId)}-${hex4(productId)}`;
 }
 
-function pictureFor(key: string): string | null {
+function pictureFor(stem: string): string | null {
   for (const [path, url] of Object.entries(pictures)) {
     const file = path.split("/").pop() ?? "";
-    if (file.replace(/\.(png|webp|jpe?g)$/i, "").toLowerCase() === key) return url;
+    if (file.replace(/\.(png|webp|jpe?g)$/i, "").toLowerCase() === stem.toLowerCase()) {
+      return url;
+    }
   }
   return null;
 }
 
+/** Fits a source picture into the canvas below the top callout strip. */
+function frameFor(source: { width: number; height: number }): DeviceArtView["frame"] {
+  const height = PHOTO_ART_HEIGHT - PHOTO_ART_TOP;
+  const width = (source.width / source.height) * height;
+  return {
+    x: (PHOTO_ART_WIDTH - width) / 2,
+    y: PHOTO_ART_TOP,
+    width,
+    height,
+  };
+}
+
 const ART_SPECS: Record<string, DeviceArtSpec> = {
-  // Logitech G502 HERO Gaming Mouse. Picture: G HUB g502_hero front render.
+  // Logitech G502 HERO Gaming Mouse. Pictures: G HUB g502_hero front and side
+  // renders.
   "046d-c08b": {
     label: "Logitech G502 HERO",
     finish: "graphite",
-    source: { width: 1391, height: 2700 },
-    frame: { x: 192, y: 0, width: 516, height: 1000 },
-    markers: {
-      "mouse.left": { x: 538, y: 614, side: "left" }, // g1
-      "mouse.right": { x: 1110, y: 614, side: "right" }, // g2
-      "mouse.middle": { x: 800, y: 869, side: "right" }, // g3
-      "wheel.left": { x: 700, y: 869, side: "left" }, // g11
-      "wheel.right": { x: 900, y: 869, side: "right" }, // g10
-      "wheel.up": { x: 800, y: 770, side: "right" }, // upper half of the wheel
-      "wheel.down": { x: 800, y: 980, side: "right" }, // lower half of the wheel
-      "mouse.forward": { x: 140, y: 1450, side: "left" }, // thumb buttons, left flank
-      "mouse.back": { x: 140, y: 1700, side: "left" },
-      "mouse.dpi_up": { x: 320, y: 760, side: "left" }, // g8
-      "mouse.dpi_down": { x: 315, y: 989, side: "left" }, // g7
-      "mouse.profile": { x: 835, y: 1387, side: "right" }, // g9
-      "mouse.sniper": { x: 96, y: 1880, side: "left" }, // sniper paddle, lower left flank
-    },
+    views: [
+      {
+        id: "top",
+        label: "VIEW 1",
+        picture: "046d-c08b",
+        source: { width: 1391, height: 2700 },
+        markers: {
+          "mouse.left": { x: 538, y: 614, side: "left" }, // g1
+          "mouse.right": { x: 1110, y: 614, side: "right" }, // g2
+          "mouse.middle": { x: 800, y: 869, side: "top" }, // g3
+          "mouse.dpi_up": { x: 320, y: 760, side: "left" }, // g8
+          "mouse.dpi_down": { x: 315, y: 989, side: "left" }, // g7
+          "wheel.right": { x: 900, y: 869, side: "left" }, // g10
+          "wheel.left": { x: 700, y: 869, side: "left" }, // g11
+          "mouse.profile": { x: 835, y: 1387, side: "right" }, // g9
+        },
+      },
+      {
+        id: "side",
+        label: "VIEW 2",
+        picture: "046d-c08b-side",
+        source: { width: 936, height: 2700 },
+        markers: {
+          "mouse.sniper": { x: 270, y: 1250, side: "left" }, // g6 DPI Shift paddle
+          "mouse.forward": { x: 500, y: 1400, side: "left" }, // g5
+          "mouse.back": { x: 580, y: 1800, side: "left" }, // g4
+        },
+      },
+    ],
   },
 };
 
-export function deviceArtFor(device: Pick<DeviceDescriptor, "vendor_id" | "product_id">): DeviceArt | null {
+export function deviceArtFor(
+  device: Pick<DeviceDescriptor, "vendor_id" | "product_id">,
+): DeviceArt | null {
   const key = deviceArtKey(device.vendor_id, device.product_id);
   const spec = ART_SPECS[key];
   if (!spec) return null;
-  const image = pictureFor(key);
-  if (!image) return null;
-  return { key, image, ...spec };
+  const views: DeviceArtView[] = [];
+  for (const view of spec.views) {
+    const image = pictureFor(view.picture);
+    if (!image) return null;
+    views.push({
+      id: view.id,
+      label: view.label,
+      image,
+      source: view.source,
+      frame: frameFor(view.source),
+      markers: view.markers,
+    });
+  }
+  if (views.length === 0) return null;
+  return { key, label: spec.label, finish: spec.finish, views };
 }
 
 export interface ArtHotspot {
   controlId: string;
   x: number;
   y: number;
-  side: "left" | "right";
+  side: MarkerSide;
 }
 
-/** Resolves the detected controls to positions on the picture. Controls the
- * picture has no marker for are stacked at the bottom of the left flank so
- * they stay clickable. */
-export function artHotspots(art: DeviceArt, controlIds: string[]): ArtHotspot[] {
+/** Resolves the detected controls the view has a marker for to positions on
+ * the picture. Controls of other views are simply not part of this view. */
+export function artHotspots(view: DeviceArtView, controlIds: string[]): ArtHotspot[] {
   const spots: ArtHotspot[] = [];
-  let overflow = 0;
   for (const controlId of controlIds) {
-    const marker = art.markers[controlId];
-    if (marker) {
-      spots.push({
-        controlId,
-        x: art.frame.x + (marker.x / art.source.width) * art.frame.width,
-        y: art.frame.y + (marker.y / art.source.height) * art.frame.height,
-        side: marker.side,
-      });
-    } else {
-      overflow += 1;
-      spots.push({
-        controlId,
-        x: art.frame.x + 120,
-        y: art.frame.y + art.frame.height - 40 - overflow * 28,
-        side: "left",
-      });
-    }
+    const marker = view.markers[controlId];
+    if (!marker) continue;
+    spots.push({
+      controlId,
+      x: view.frame.x + (marker.x / view.source.width) * view.frame.width,
+      y: view.frame.y + (marker.y / view.source.height) * view.frame.height,
+      side: marker.side,
+    });
   }
   return spots;
+}
+
+/** Controls no view of the picture has a marker for; they are stacked at the
+ * bottom of the left flank so they stay clickable. */
+export function overflowSpots(view: DeviceArtView, controlIds: string[]): ArtHotspot[] {
+  return controlIds.map((controlId, index) => ({
+    controlId,
+    x: view.frame.x + 120,
+    y: view.frame.y + view.frame.height - 40 - (index + 1) * 28,
+    side: "left" as const,
+  }));
 }
