@@ -1,0 +1,17 @@
+- 2026-12-30 20:23:50 | 8% | Phase 0 / Step 0.3 | vault docs + auto-refresher fixed
+- 2026-12-30 20:24:08 | 17% | Phase 1 / Step 1.3 | vault/plan.json
+- 2026-12-30 20:26:01 | 17% | Phase 1 / Step 1.3 | tools, tools/sync-registry.mjs
+- 2026-12-30 20:26:04 | 17% | Phase 1 / Step 1.3 | driver, driver/registry, driver/registry/devices.toml
+- 2026-12-30 20:26:19 | 17% | Phase 1 / Step 1.3 | driver, driver/Cargo.toml
+- 2026-12-30 20:26:25 | 17% | Phase 1 / Step 1.3 | driver, driver/src, driver/src/lib.rs
+- 2026-12-30 20:26:32 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/registry.rs
+- 2026-12-30 20:26:38 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/ipc.rs
+- 2026-12-30 20:26:42 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/health.rs
+- 2026-12-30 20:26:46 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/main.rs
+- 2026-12-30 20:26:53 | 17% | Phase 1 / Step 1.3 | driver/Cargo.toml
+- 2026-12-30 20:26:56 | 17% | Phase 1 / Step 1.3 | driver, driver/Cargo.lock
+- 2026-12-30 20:26:57 | 17% | Phase 1 / Step 1.3 | driver, driver/targetVcrlve, driver/targetVcrlve/CACHEDIR.TAG
+- 2026-12-30 20:27:22 | 17% | Phase 1 / Step 1.3 | package.json
+- 2026-12-30 20:27:34 | 17% | Phase 1 / Step 1.3 | .gitignore
+- 2026-12-30 20:27:38 | 17% | Phase 1 / Step 1.3 | HY-4.1-FLASH.md
+- 2026-12-30 20:27:43 | 25% | Phase 2 / Step 2.1 | vault/plan.json

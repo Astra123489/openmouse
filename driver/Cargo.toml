@@ -1,0 +1,21 @@
+[package]
+name = "hy4flash-driver"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+description = "HY 4.1 Flash resident native mouse driver (no WebView, no Python)"
+
+[lib]
+name = "hy4flash_driver"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hy4flash-driver"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"

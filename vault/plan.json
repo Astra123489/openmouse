@@ -1,0 +1,94 @@
+{
+  "project": "HY 4.1 Flash",
+  "branch": "HY-4.1-Flash",
+  "upstream": "OpenMouse-Project/openmouse",
+  "fork": "Astra123489/openmouse",
+  "merge_policy": "NO MERGE TO MAIN until Phase 6 sign-off",
+  "updated": "2026-12-30",
+  "phases": [
+    {
+      "id": "0",
+      "title": "Branch, Vault & Audit Setup",
+      "steps": [
+        { "id": "0.1", "title": "Fork OpenMouse-Project/openmouse into Astra123489/openmouse", "status": "done" },
+        { "id": "0.2", "title": "Create isolated HY-4.1-Flash branch and local checkout (main untouched)", "status": "done" },
+        { "id": "0.3", "title": "Create Obsidian vault, progress.md and auto-refresher", "status": "done" },
+        { "id": "0.4", "title": "Audit UniHub features (keep/remove) and Nori UI component gaps", "status": "done" }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Architecture & Stability Contract",
+      "steps": [
+        { "id": "1.1", "title": "Choose framework/language for zero focus loss and low RAM", "status": "done" },
+        { "id": "1.2", "title": "Write Stability-Contract.md (hook budget, watchdog, RAM budget)", "status": "done" },
+        { "id": "1.3", "title": "Define driver-to-UI IPC protocol", "status": "done" },
+        { "id": "1.4", "title": "Define auto-detection spec and OpenMouse protocol adoption plan", "status": "done" }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Native Rust Driver Core",
+      "steps": [
+        { "id": "2.1", "title": "Split resident driver binary from on-demand UI (no WebView or Python in driver)", "status": "in_progress" },
+        { "id": "2.2", "title": "Dedicated hook thread with sub-1ms callback budget and watchdog", "status": "pending" },
+        { "id": "2.3", "title": "HID enumeration and hotplug auto-detection via WM_DEVICECHANGE", "status": "pending" },
+        { "id": "2.4", "title": "Port OpenMouse VID/PID device registry to Rust", "status": "done" },
+        { "id": "2.5", "title": "Profile engine (foreground/game auto-switch, lock, onboard slots)", "status": "pending" },
+        { "id": "2.6", "title": "Macro engine (record, sequence, repeat, cancel-on-release)", "status": "pending" },
+        { "id": "2.7", "title": "Focusless radial wheel overlay (WS_EX_NOACTIVATE)", "status": "pending" },
+        { "id": "2.8", "title": "Hardware protocol backends (HID++, Razer, SteelSeries, ATK/VXE/Lamzu, ...)", "status": "pending" }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Nori UI Updates & Config Shell",
+      "steps": [
+        { "id": "3.1", "title": "Implement missing components in Astra123489/nori-ui from gap analysis", "status": "pending" },
+        { "id": "3.2", "title": "Wire nori-ui into the branch", "status": "pending" },
+        { "id": "3.3", "title": "Build on-demand Tauri 2 + React + Nori UI config window", "status": "pending" }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Feature Migration (no drag-drop, no illustrations)",
+      "steps": [
+        { "id": "4.1", "title": "Auto-detected device home and status", "status": "pending" },
+        { "id": "4.2", "title": "DPI stages, polling rate and sensor tuning", "status": "pending" },
+        { "id": "4.3", "title": "Button map (auto-detected, read-only layout + ActionPicker)", "status": "pending" },
+        { "id": "4.4", "title": "Macro editor", "status": "pending" },
+        { "id": "4.5", "title": "Profiles, per-app/game bindings and import/export", "status": "pending" },
+        { "id": "4.6", "title": "Lighting / RGB controls", "status": "pending" },
+        { "id": "4.7", "title": "Wheel menu editor and overlay", "status": "pending" },
+        { "id": "4.8", "title": "Optional on-demand scripts (no bundled Python runtime)", "status": "pending" },
+        { "id": "4.9", "title": "Diagnostics and hardware test", "status": "pending" }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Hardening & Verification",
+      "steps": [
+        { "id": "5.1", "title": "RAM and hook-latency benchmarks (driver idle target < 10 MB)", "status": "pending" },
+        { "id": "5.2", "title": "Focus-stress test in games (alt-tab, fullscreen, high polling)", "status": "pending" },
+        { "id": "5.3", "title": "Hook timeout and watchdog recovery test", "status": "pending" },
+        { "id": "5.4", "title": "Remove legacy drag-drop customization, mouse illustrations, bundled Python and telemetry", "status": "pending" },
+        { "id": "5.5", "title": "Full build, tests and bundle checks pass on branch", "status": "pending" }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Release Readiness (merge gate)",
+      "steps": [
+        { "id": "6.1", "title": "Hardware verification reports per brand/model", "status": "pending" },
+        { "id": "6.2", "title": "Release notes and installer checksums", "status": "pending" },
+        { "id": "6.3", "title": "User sign-off before any merge to main", "status": "pending" }
+      ]
+    }
+  ],
+  "removed_scope": [
+    "Drag-and-drop button customization UI",
+    "Selectable mouse illustration variants / MouseAppearanceModal / MouseLayoutArt",
+    "Resident WebView2 and bundled Python runtime in the driver",
+    "PostHog telemetry from the OpenMouse fork"
+  ]
+}

@@ -1,0 +1,72 @@
+//! Line-delimited JSON IPC between the resident driver and the on-demand UI.
+//!
+//! Transport: Windows named pipe `\\.\pipe\hy4flash` (implemented in Phase 2).
+//! The driver never depends on the UI being connected; the UI is a subscriber
+//! that connects only while the user has the config window open.
+
+use serde::{Deserialize, Serialize};
+use crate::{DetectedDevice, health::HookHealth};
+
+pub const PIPE_NAME: &str = r"\\.\pipe\hy4flash";
+pub const PROTOCOL_VERSION: u32 = 1;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum ClientMessage {
+    Hello { protocol_version: u32 },
+    GetState,
+    SelectProfile { device_id: String, profile_id: String },
+    SetSuspended { suspended: bool },
+    Ping,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum ServerMessage {
+    Hello {
+        protocol_version: u32,
+        driver_version: String,
+        registry_version: String,
+    },
+    State {
+        devices: Vec<DetectedDevice>,
+        active_profile_id: Option<String>,
+        health: HookHealth,
+    },
+    DevicesChanged {
+        devices: Vec<DetectedDevice>,
+    },
+    HookHealth {
+        health: HookHealth,
+    },
+    Pong,
+    Error {
+        code: String,
+        message: String,
+    },
+}
+
+pub fn encode<T: Serialize>(message: &T) -> Result<String, serde_json::Error> {
+    let mut line = serde_json::to_string(message)?;
+    line.push('\n');
+    Ok(line)
+}
+
+pub fn decode_client(line: &str) -> Result<ClientMessage, serde_json::Error> {
+    serde_json::from_str(line.trim_end_matches('\n'))
+}
+
+pub fn decode_server(line: &str) -> Result<ServerMessage, serde_json::Error> {
+    serde_json::from_str(line.trim_end_matches('\n'))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn roundtrip_client_message() {
+        let line = encode(&ClientMessage::GetState).unwrap();
+        assert!(matches!(decode_client(&line).unwrap(), ClientMessage::GetState));
+    }
+}

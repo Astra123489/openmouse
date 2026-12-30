@@ -1,5 +1,6 @@
 node_modules/
 dist/
+driver/target/
 /preview/
 CHANGELOG.md
 .DS_Store

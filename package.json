@@ -11,6 +11,10 @@
     "test:harpe": "node --test \"test/harpe-*.test.ts\"",
     "size": "node build/check-bundle-size.ts",
     "sync:devices": "node scripts/sync-supported-devices.mjs",
+    "sync:registry": "node tools/sync-registry.mjs",
+    "progress:refresh": "node tools/refresh-progress.mjs",
+    "progress:watch": "node tools/watch-progress.mjs",
+    "driver:test": "cargo test --manifest-path driver/Cargo.toml",
     "check": "npm run build && npm run size && npm test",
     "preview": "vite preview"
   },
