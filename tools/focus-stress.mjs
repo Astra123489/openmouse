@@ -17,7 +17,7 @@ const exe = join(root, 'driver', 'target', 'release', 'hy4flash-driver.exe');
 const child = spawn(exe, [], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
 
 const ps = `
-$p = Get-Process hy4flash-driver -ErrorAction SilentlyContinue
+$p = Get-Process hy4flash-driver -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $p) { Write-Output 'MISSING'; exit 1 }
 $pipe = New-Object System.IO.Pipes.NamedPipeClientStream('.', 'hy4flash', [System.IO.Pipes.PipeDirection]::InOut)
 $pipe.Connect(5000)

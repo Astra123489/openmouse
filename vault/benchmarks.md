@@ -1,13 +1,13 @@
 # HY 4.1 Flash - Measured benchmarks
 
-Generated: 2026-12-30T15:44:47.791Z
+Generated: 2026-12-30T16:08:30.998Z
 
 ## Resident driver (release, idle, no UI connected)
 
 | Sample | Working set | Private bytes | Threads | Handles |
 | --- | ---: | ---: | ---: | ---: |
-| t+2.5 s | 8.6 MB | 2.84 MB | 7 | 97 |
-| t+7.5 s | 8.6 MB | 2.84 MB | 7 | 97 |
+| t+2.5 s | 8.52 MB | 2.71 MB | 7 | 97 |
+| t+7.5 s | 8.52 MB | 2.71 MB | 7 | 97 |
 
 Target: < 10 MB working set. Result: **PASS**
 

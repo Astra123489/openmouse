@@ -3,9 +3,9 @@ import { Card, OverlaySurface, WheelMenuEditor, type WheelSegment } from "nori-u
 import { useApp } from "../lib/context";
 
 const INITIAL: WheelSegment[] = [
-  { id: "1", label: "Profile", action: null, color: "#6da34d" },
-  { id: "2", label: "DPI", action: null, color: "#578c32" },
-  { id: "3", label: "Macro", action: null, color: "#3f6c11" },
+  { id: "1", label: "Profile", action: null, color: "#00b8fc" },
+  { id: "2", label: "DPI", action: null, color: "#29c6ff" },
+  { id: "3", label: "Macro", action: null, color: "#009fd8" },
   { id: "4", label: "Disable", action: null, color: "#c93b44" },
 ];
 

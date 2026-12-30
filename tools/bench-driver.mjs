@@ -13,7 +13,7 @@ const exe = join(root, 'driver', 'target', 'release', 'hy4flash-driver.exe');
 
 function sample() {
   const ps = `
-    $p = Get-Process hy4flash-driver -ErrorAction SilentlyContinue
+    $p = Get-Process hy4flash-driver -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($p) {
       [pscustomobject]@{
         ws_mb = [math]::Round($p.WorkingSet64 / 1MB, 2)

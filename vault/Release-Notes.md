@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2026-12-30T15:50:46.120Z
+Generated: 2026-12-30T16:07:12.936Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
@@ -38,9 +38,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 2513.8 KB | `2a32bdc691d6cf02440fef6e494cc6aff14e1f1c5bd5c7795923c2c8dd5c22e7` |
+| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 2521.4 KB | `f56f9415663066d1fe5ab5b02fb0b5683d7b04a74f9aa6d34efc834ad19262f5` |
 | `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2133.0 KB | `c1256dac3bdd021fe340528b4b5fda5432469a33b31be94e022736d38c76f1d8` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 8707.0 KB | `ddfe20f584c04f3879f4daf4c64fecde0f39decb4fc31f570bb966784d707fe1` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 8713.0 KB | `3ec5c136ae423a8bfdd0859e72236d64290d45848aeafc57ef053374e36950aa` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 48.3 KB | `3a70c837f5e6fa9e87f45bf6cd14abc9eb5c584ed64a6253f3fb0b7ac437ad8e` |
-| `dist/assets/index-OCR0PTUc.js` | Config UI JS bundle | 344.6 KB | `96a5aeede509b03d79f61277596663961f52cc139a83924f162733c7460af08e` |
-| `dist/assets/index-BrKpoKMb.css` | Config UI CSS bundle (nori-ui) | 145.4 KB | `1954cdb955d36820aee9d8e5aa29a7e352a8058c5f478155942c40d264a0c3a6` |
+| `dist/assets/index-CXCUxCGX.js` | Config UI JS bundle | 362.8 KB | `94f0c7acace3709aa8e20fb064f25737b789bec64628da7801782df5af3023b7` |
+| `dist/assets/index-DBz4S3TE.css` | Config UI CSS bundle (nori-ui) | 158.1 KB | `388cca0c7dbb642b2a69b967182b74c39e7ee3388674f4c6e0b97c9f7179bfeb` |
