@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2026-12-30T17:31:17.458Z
+Generated: 2026-12-30T18:16:04.657Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
@@ -58,9 +58,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 2949.3 KB | `8126983efe513d0d4839047258cb7b49a5e855aa98f433cf9140ef3800581318` |
-| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2209.0 KB | `371f28db376bace85caa855c5ebf6b280cbf9a67c2883b57f70e68f398622bcb` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9473.0 KB | `7968c4f1373514fff978e2353b6505ce91bbcc1005d041fab0cc81f4d4ba00f1` |
+| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3011.6 KB | `b7f1986452fa8ab3f06161dd9c4183b1c6c591bbbbeb56d060cba8ad4bd75249` |
+| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2213.5 KB | `57689b3d9d57bdf27a583e73a1b236b6a42ae4a32146f73cecce3b5774544e2b` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9552.0 KB | `b6f3a6f54169b2a65d2a55d51440356a004620a9e15ba994ac7ee6ab16418770` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 49.8 KB | `fb7aeab601eb7e3ce3898c113aa6752b2d41b72b54be6e6a309b322ac2e68539` |
-| `dist/assets/index-Da6Wqrop.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 458.9 KB | `adc60190043fbb73a746e9b583c73bbcc494be2145cc9ce9698e344653433128` |
-| `dist/assets/index-DG1AwuPI.css` | Config UI CSS bundle (UniHub styles + mouse art) | 107.4 KB | `49d293c723477510fefcbc2c488c23e0e653adfb335237180e01ea2e9cf66d03` |
+| `dist/assets/index-BqXsQUlj.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 484.0 KB | `cd26c00bb5b07bb4167f7e38d4178ccc47ddf95eb5e5aa97a6913401fed2141c` |
+| `dist/assets/index-DoG6Hwth.css` | Config UI CSS bundle (UniHub styles + mouse art) | 264.8 KB | `702c7b9f628190ad5ea0d3e98c4096ded7c5c259f7dd9364a113673b7804fa75` |

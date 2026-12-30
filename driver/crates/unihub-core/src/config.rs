@@ -31,10 +31,17 @@ pub struct AppSettings {
     /// Optional user-selected python.exe for scripts; None uses the bundled runtime.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub script_python_path: Option<String>,
+    /// Config window visual skin: "unihub" (classic dark/cyan) or "nori" (matte dark/leaf green).
+    #[serde(default = "default_ui_skin")]
+    pub ui_skin: String,
 }
 
 fn default_true() -> bool {
     true
+}
+
+fn default_ui_skin() -> String {
+    "unihub".to_string()
 }
 
 impl Default for AppSettings {
@@ -45,6 +52,7 @@ impl Default for AppSettings {
             close_to_tray: true,
             show_notifications: true,
             script_python_path: None,
+            ui_skin: default_ui_skin(),
         }
     }
 }

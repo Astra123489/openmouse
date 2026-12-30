@@ -39,8 +39,8 @@ html.wheel-overlay-root #root {
 
 .wheel-overlay-slice.selected {
   fill: url(#overlay-selected);
-  stroke: #8feaff;
-  filter: drop-shadow(0 0 12px #00b8fc99);
+  stroke: var(--accent-soft);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 60%, transparent));
 }
 
 .wheel-overlay-slice.empty.selected {
@@ -57,7 +57,7 @@ html.wheel-overlay-root #root {
 
 .wheel-overlay-wing.active {
   fill: #17618cf5;
-  stroke: #8feaff;
+  stroke: var(--accent-soft);
   filter: drop-shadow(0 0 12px #38bdf8cc);
 }
 

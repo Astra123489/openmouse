@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Plus, Trash2, TriangleAlert } from "lucide-react";
+import { Button, Chip, IconButton, PollingRateSelector } from "nori-ui";
 import { DpiSlider } from "../../components/DpiSlider";
 import { FeaturePanel } from "../../components/FeaturePanel";
 import { useAppStore } from "../../store/useAppStore";
@@ -87,12 +88,22 @@ export function DpiPage() {
           <div className="panel-section-label">
             DPI SPEEDS
             <div className="section-tools">
-              <button aria-label="Remove active DPI level" onClick={() => removeDpiLevel(dpi.active)}>
+              <IconButton
+                variant="danger"
+                size="sm"
+                aria-label="Remove active DPI level"
+                onClick={() => removeDpiLevel(dpi.active)}
+              >
                 <Trash2 size={13} />
-              </button>
-              <button aria-label="Add DPI level" onClick={addLevel}>
+              </IconButton>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Add DPI level"
+                onClick={addLevel}
+              >
                 <Plus size={14} />
-              </button>
+              </IconButton>
             </div>
           </div>
 
@@ -112,14 +123,15 @@ export function DpiPage() {
                     }}
                   />
                 ) : (
-                  <button
+                  <Chip
                     className={`dpi-chip${index === dpi.active ? " active" : ""}`}
-                    onClick={() => setDpiActive(index)}
+                    selected={index === dpi.active}
+                    onSelect={() => setDpiActive(index)}
                     onDoubleClick={() => beginEdit(index)}
                     title="Click to select, double-click to edit"
                   >
                     {level}
-                  </button>
+                  </Chip>
                 )}
               </div>
             ))}
@@ -135,30 +147,36 @@ export function DpiPage() {
                 {dpi.levels[dpi.shift]} DPI while the shift button is held
               </div>
             </div>
-            <button className="secondary-button compact-button" onClick={assignShift}>
-              <Plus size={13} />
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={<Plus size={13} />}
+              onClick={assignShift}
+            >
               Assign
-            </button>
+            </Button>
           </div>
 
           <div className="panel-section-label report-rate-label">REPORT RATE (PER SECOND)</div>
           <p className="panel-caption">Choose how often the mouse reports information to your computer.</p>
           <div className="report-rate-row">
-            {rates.map((rate) => (
-              <button
-                key={rate}
-                className={`report-rate${profile.report_rate === rate ? " active" : ""}`}
-                onClick={() => setReportRate(rate)}
-              >
-                <span className="radio-dot" />
-                <span>{rate}</span>
-              </button>
-            ))}
+            <PollingRateSelector
+              supportedHz={rates}
+              value={profile.report_rate}
+              onChange={setReportRate}
+              label="Report rate"
+            />
           </div>
 
-          <button className="restore-button" onClick={restoreDefaults}>
+          <Button
+            variant="secondary"
+            size="sm"
+            fullWidth
+            className="restore-button"
+            onClick={restoreDefaults}
+          >
             RESTORE DEFAULT SETTINGS
-          </button>
+          </Button>
         </div>
       </FeaturePanel>
 

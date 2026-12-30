@@ -1,0 +1,428 @@
+/*
+ * HY 4.1 Flash — skin bridge between the UniHub palette and Nori UI.
+ *
+ * Two switchable skins, applied as <html data-skin="…"> by App.tsx from settings.ui_skin:
+ *   unihub — classic UniHub dark / cyan / Inter. Nori components are re-tokenised to match.
+ *   nori   — Nori native matte dark / leaf green / Nunito / squircle. App tokens point at Nori.
+ *
+ * Loaded after every app stylesheet and after nori-ui/styles.css so these values win.
+ */
+
+/* ── Skin: unihub (default) — Nori tokens mapped onto the classic UniHub palette ───────── */
+html[data-skin="unihub"] {
+  --nori-bg: #08090a;
+  --nori-surface: #0d0e10;
+  --nori-panel: #17181b;
+  --nori-card: #202125;
+  --nori-popover: #1c1d20;
+  --nori-field: #191a1d;
+  --nori-raised: #2a2b2f;
+  --nori-raised-hover: #303136;
+  --nori-raised-press: #36373d;
+  --nori-track: #26272c;
+  --nori-inset: #141518;
+
+  --nori-border-subtle: #ffffff0d;
+  --nori-border: #ffffff1a;
+  --nori-border-strong: #ffffff33;
+  --nori-matte-edge: rgba(255, 255, 255, 0.08);
+  --nori-matte-edge-strong: rgba(255, 255, 255, 0.14);
+  --nori-field-focus: #00b8fc;
+  --nori-track-ring: #4a4d54;
+
+  --nori-text-strong: #ffffff;
+  --nori-text: #f4f5f6;
+  --nori-text-label: #dcdde0;
+  --nori-text-secondary: #a0a2a8;
+  --nori-text-muted: #85878d;
+  --nori-text-placeholder: #6f7177;
+  --nori-text-faint: #595b61;
+
+  --nori-accent: #00b8fc;
+  --nori-accent-bright: #29c6ff;
+  --nori-accent-hover: #009fd8;
+  --nori-accent-deep: #0079a8;
+  --nori-accent-soft: #82e0ff;
+  --nori-accent-tint: #00b8fc26;
+  --nori-accent-tint-deep: #102027;
+  --nori-on-accent: #061419;
+
+  --nori-danger: #ff4f5e;
+  --nori-danger-bright: #ff7a86;
+  --nori-danger-dark: #c92f3d;
+  --nori-danger-text: #ff9ba3;
+  --nori-danger-tint: #ff4f5e1f;
+  --nori-danger-tint-deep: #2a1417;
+  --nori-danger-border: #ff4f5e4d;
+  --nori-on-danger: #220206;
+
+  --nori-info: #8fd0cf;
+  --nori-blue: #7fb4d6;
+  --nori-gold: #ffd54a;
+  --nori-gold-dark: #a88716;
+
+  --nori-font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+  --nori-font-mono: "Cascadia Mono", "Consolas", monospace;
+
+  --nori-radius-xs: 4px;
+  --nori-radius-sm: 6px;
+  --nori-radius-md: 8px;
+  --nori-radius-lg: 8px;
+  --nori-radius-xl: 10px;
+  --nori-radius-2xl: 12px;
+  --nori-radius-popup: 12px;
+  --nori-radius-dialog: 12px;
+  --nori-corner-shape: round;
+  --nori-shadow-menu: 0 16px 40px #00000073;
+  --nori-shadow-dialog: 0 24px 64px #00000059;
+}
+
+/* ── Skin: nori — Nori native matte dark, leaf green, Nunito, squircle corners ─────────── */
+html[data-skin="nori"] {
+  --bg: var(--nori-bg);
+  --bg-raised: var(--nori-surface);
+  --surface: var(--nori-card);
+  --surface-low: var(--nori-surface);
+  --surface-high: var(--nori-raised);
+  --surface-hover: var(--nori-raised-hover);
+
+  --text: var(--nori-text);
+  --text-secondary: var(--nori-text-secondary);
+  --text-tertiary: var(--nori-text-muted);
+  --text-disabled: var(--nori-text-faint);
+  --outline: var(--nori-border);
+  --outline-soft: var(--nori-border-subtle);
+  --outline-strong: var(--nori-border-strong);
+
+  --accent: var(--nori-accent);
+  --accent-hover: var(--nori-accent-hover);
+  --accent-press: var(--nori-accent-deep);
+  --accent-dim: var(--nori-accent-tint);
+  --accent-glow: color-mix(in srgb, var(--nori-accent) 40%, transparent);
+  --accent-soft: var(--nori-accent-soft);
+  --accent-pale: #d9e8cf;
+
+  --yellow: var(--nori-gold);
+  --red: var(--nori-danger);
+  --red-dim: var(--nori-danger-tint);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --font: var(--nori-font-sans);
+  --mono: var(--nori-font-mono);
+  --shadow-panel: var(--nori-shadow-dialog);
+  --shadow-menu: var(--nori-shadow-menu);
+}
+
+/* Window controls follow the active skin's palette. */
+html[data-skin="nori"] .window-control {
+  color: var(--nori-text-muted);
+}
+
+html[data-skin="nori"] .window-control:hover {
+  background: var(--nori-raised);
+  color: var(--nori-text-strong);
+}
+
+html[data-skin="nori"] .window-control-close:hover {
+  background: var(--nori-danger);
+  color: var(--nori-on-danger);
+}
+
+/* Nori settings rows inside the settings dialog: hairline separators, no trailing rule. */
+.settings-modal-section {
+  padding: 14px 0 4px;
+  border-bottom: 1px solid var(--nori-border-subtle);
+}
+
+.settings-modal-section:last-child {
+  border-bottom: 0;
+}
+
+.settings-modal-section > .nori-settingsrow:last-child,
+.settings-modal-section > .nori-switch-row:last-child {
+  border-bottom: 0;
+}
+
+.settings-modal-eyebrow {
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--nori-text-muted);
+}
+
+.settings-modal-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--nori-text-secondary);
+}
+
+.settings-modal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 0 4px;
+}
+
+.settings-modal-kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border: 1px solid var(--nori-border-strong);
+  border-radius: 4px;
+  background: var(--nori-raised);
+  color: var(--nori-text-label);
+  font-family: var(--nori-font-mono);
+  font-size: 11px;
+}
+
+.settings-modal-about {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nori-border-subtle);
+  color: var(--nori-text-muted);
+  font-size: 11.5px;
+}
+
+.settings-modal-reset {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+
+/* Selects inside the existing field rows should fill the row like the old dark-select did. */
+.field-group .nori-select-wrap,
+.nori-select-wrap {
+  min-width: 0;
+}
+
+.nori-select-wrap .nori-select {
+  width: 100%;
+}
+
+/* Nori SettingsRow / KeyValueGrid inside the device settings page. */
+.settings-info-grid {
+  margin-top: 14px;
+}
+
+.settings-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-rows .nori-settingsrow:last-child {
+  border-bottom: 0;
+}
+
+/* PollingRateSelector replaces the old radio row; keep it full-width inside the panel. */
+.report-rate-row .nori-polling {
+  width: 100%;
+  min-width: 0;
+}
+
+.report-rate-row .nori-polling__fieldset {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.report-rate-row .nori-segmented {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: visible;
+  justify-content: space-between;
+}
+
+.report-rate-row .nori-segmented__option {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  padding-left: 4px;
+  padding-right: 4px;
+  font-size: 11px;
+}
+
+/* The narrow DPI panel only has room for the rates this mouse actually supports. */
+.report-rate-row .nori-segmented__option:disabled {
+  display: none;
+}
+
+/* Nori dialogs that replace the old wide overlays keep their original widths and chrome. */
+.nori-dialog:has(.input-lab-body) {
+  max-width: min(860px, calc(100vw - 48px));
+  max-height: min(780px, calc(100vh - 48px));
+}
+
+.nori-dialog:has(.input-lab-body) .nori-dialog__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nori-dialog:has(.input-lab-body) .nori-dialog__footer {
+  padding: 0;
+}
+
+.input-lab-toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--nori-border-subtle);
+}
+
+.input-lab-foot {
+  width: 100%;
+}
+
+.nori-dialog:has(.packages-list) {
+  max-width: min(560px, calc(100vw - 48px));
+}
+
+.nori-dialog:has(.packages-list) .packages-path {
+  padding: 0 0 10px;
+}
+
+.nori-dialog:has(.packages-list) .packages-list {
+  padding: 6px 0;
+}
+
+.nori-dialog:has(.packages-list) .nori-dialog__footer {
+  padding: 0;
+}
+
+.nori-dialog:has(.packages-list) .packages-footer {
+  width: 100%;
+}
+
+.packages-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.packages-error-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Let Nori fields keep their own styling: the legacy element rules
+ * (`input:not([type])` in global.css) outrank Nori's single-class selectors. */
+input.nori-input {
+  background: var(--nori-field);
+  border: 1px solid var(--nori-matte-edge);
+  border-radius: var(--nori-radius-lg);
+  color: var(--nori-text);
+  font-family: var(--nori-font-sans);
+  font-size: 12.5px;
+  font-weight: var(--nori-weight-regular);
+  height: 34px;
+  padding: 7px 10px;
+}
+
+input.nori-input.nori-input--has-left {
+  padding-left: 32px;
+}
+
+input.nori-input.nori-input--has-right {
+  padding-right: 34px;
+}
+
+input.nori-input::placeholder {
+  color: var(--nori-text-placeholder);
+}
+
+input.nori-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--nori-matte-edge-strong);
+}
+
+input.nori-input:focus {
+  border-color: var(--nori-field-focus);
+  outline: none;
+}
+
+/* Tabs inside the narrow feature panel: keep all labels on one line. */
+.library-tabs .nori-tabs {
+  width: 100%;
+  justify-content: space-between;
+  gap: 0;
+}
+
+.library-tabs .nori-tabs__tab {
+  padding: 7px 6px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.library-tabs .nori-tabs__tab[aria-selected="true"]:after {
+  left: 4px;
+  right: 4px;
+}
+
+.mouse-view-switch .nori-tabs {
+  border-bottom: 0;
+  gap: 10px;
+}
+
+.mouse-view-switch .nori-tabs__tab {
+  padding: 4px 6px 6px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+}
+
+/* Primary top-nav tabs: sit on the nav's bottom edge like the old items. */
+.primary-nav .nori-tabs {
+  height: 100%;
+  gap: 22px;
+  border-bottom: 0;
+}
+
+.primary-nav .nori-tabs__tab {
+  height: 100%;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: 0.005em;
+  color: #a0a2a8;
+}
+
+.primary-nav .nori-tabs__tab:hover:not(:disabled) {
+  color: #f0f1f3;
+}
+
+.primary-nav .nori-tabs__tab[aria-selected="true"] {
+  color: #fff;
+}
+
+.primary-nav .nori-tabs__tab[aria-selected="true"]:after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+
+.home-toolbar .nori-segmented {
+  width: auto;
+}
+
+.home-toolbar .nori-segmented__option {
+  white-space: nowrap;
+}

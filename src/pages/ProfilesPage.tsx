@@ -15,6 +15,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { Button, IconButton, Input } from "nori-ui";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { TopNav } from "../components/TopNav";
 import {
@@ -316,22 +317,14 @@ export function ProfilesPage() {
           <section className="profiles-list-panel">
             <div className="panel-eyebrow">APPLICATIONS</div>
             <div className="application-search">
-              <Search size={14} className="application-search-icon" />
-              <input
+              <Input
+                aria-label="Search applications"
+                leftIcon={<Search size={14} />}
+                clearable
                 value={appSearch}
                 onChange={(event) => setAppSearch(event.target.value)}
                 placeholder="Search applications"
-                aria-label="Search applications"
               />
-              {appSearch ? (
-                <button
-                  className="application-search-clear"
-                  onClick={() => setAppSearch("")}
-                  aria-label="Clear application search"
-                >
-                  <X size={12} />
-                </button>
-              ) : null}
             </div>
             <div className="profiles-list applications-list">
               {applications.length === 0 ? (
@@ -374,13 +367,15 @@ export function ProfilesPage() {
 
             {addingApp ? (
               <div className="application-add-form">
-                <input
+                <Input
+                  aria-label="Display name"
                   value={appName}
                   onChange={(event) => setAppName(event.target.value)}
                   placeholder="Display name (optional)"
                 />
                 <div className="application-process-input">
-                  <input
+                  <Input
+                    aria-label="Executable"
                     autoFocus
                     value={appProcess}
                     onChange={(event) => setAppProcess(event.target.value)}
@@ -389,10 +384,13 @@ export function ProfilesPage() {
                       if (event.key === "Enter") submitApplication();
                     }}
                   />
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     className="browse-action"
                     title="Browse for an executable"
                     aria-label="Browse for an executable"
+                    leftIcon={<FolderOpen size={13} />}
                     onClick={() =>
                       void pickExecutable((path) => {
                         setAppProcess(path);
@@ -400,15 +398,16 @@ export function ProfilesPage() {
                       })
                     }
                   >
-                    <FolderOpen size={13} />
-                    <span>Browse</span>
-                  </button>
+                    Browse
+                  </Button>
                   <div className="app-picker" ref={pickerRef}>
-                    <button
-                      className="mini-action"
+                    <IconButton
+                      variant="ghost"
+                      size="sm"
                       onClick={() => void togglePicker()}
                       aria-haspopup="menu"
                       aria-expanded={pickerOpen}
+                      aria-label="Choose an open app"
                       title="Choose an open app"
                     >
                       <Crosshair size={14} />
@@ -416,7 +415,7 @@ export function ProfilesPage() {
                         size={11}
                         className={`app-picker-chevron${pickerOpen ? " is-open" : ""}`}
                       />
-                    </button>
+                    </IconButton>
                     {pickerOpen ? (
                       <div className="app-picker-menu application-picker-menu" role="menu">
                         {lastFocused ? (
@@ -440,18 +439,24 @@ export function ProfilesPage() {
                     ) : null}
                   </div>
                 </div>
-                <input
+                <Input
+                  aria-label="Window title filter"
                   value={titleFilter}
                   onChange={(event) => setTitleFilter(event.target.value)}
                   placeholder="Window title filter (optional)"
                 />
                 <div className="application-add-actions">
-                  <button className="primary-button compact-button" onClick={submitApplication}>
-                    <Check size={13} />
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    leftIcon={<Check size={13} />}
+                    onClick={submitApplication}
+                  >
                     Add application
-                  </button>
-                  <button
-                    className="secondary-button compact-button"
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     onClick={() => {
                       setAddingApp(false);
                       setAppProcess("");
@@ -460,14 +465,20 @@ export function ProfilesPage() {
                     }}
                   >
                     Cancel
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : (
-              <button className="profile-add-button" onClick={() => setAddingApp(true)}>
-                <Plus size={15} />
+              <Button
+                variant="secondary"
+                size="md"
+                fullWidth
+                leftIcon={<Plus size={15} />}
+                className="profile-add-button"
+                onClick={() => setAddingApp(true)}
+              >
                 Add application
-              </button>
+              </Button>
             )}
           </section>
 
@@ -517,7 +528,8 @@ export function ProfilesPage() {
                 <div className="profile-section-actions">
                   {creatingProfile ? (
                     <div className="profile-create-form profile-create-inline">
-                      <input
+                      <Input
+                        aria-label="Profile name"
                         autoFocus
                         value={newProfileName}
                         onChange={(event) => setNewProfileName(event.target.value)}
@@ -530,11 +542,17 @@ export function ProfilesPage() {
                           }
                         }}
                       />
-                      <button className="mini-action" onClick={submitProfile} aria-label="Create profile">
+                      <IconButton
+                        variant="ghost"
+                        size="sm"
+                        onClick={submitProfile}
+                        aria-label="Create profile"
+                      >
                         <Check size={14} />
-                      </button>
-                      <button
-                        className="mini-action"
+                      </IconButton>
+                      <IconButton
+                        variant="ghost"
+                        size="sm"
                         onClick={() => {
                           setCreatingProfile(false);
                           setNewProfileName("");
@@ -542,16 +560,17 @@ export function ProfilesPage() {
                         aria-label="Cancel"
                       >
                         <X size={14} />
-                      </button>
+                      </IconButton>
                     </div>
                   ) : (
-                    <button
-                      className="secondary-button compact-button"
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      leftIcon={<Plus size={13} />}
                       onClick={() => setCreatingProfile(true)}
                     >
-                      <Plus size={13} />
                       Add profile
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -611,33 +630,37 @@ export function ProfilesPage() {
                       )}
 
                       <div className="application-profile-actions">
-                        <button
-                          className="mini-action"
+                        <IconButton
+                          variant="ghost"
+                          size="sm"
                           onClick={() => duplicateProfile(profile.id)}
                           title="Duplicate profile"
                           aria-label={`Duplicate ${profile.name}`}
                         >
                           <Copy size={14} />
-                        </button>
-                        <button
-                          className="mini-action"
+                        </IconButton>
+                        <IconButton
+                          variant="ghost"
+                          size="sm"
                           onClick={() => makeDefaultProfile(profile.id)}
                           disabled={isDefault}
                           title={isDefault ? "Already the default" : "Make default"}
                           aria-label={`Make ${profile.name} default`}
                         >
                           <Star size={14} />
-                        </button>
-                        <button
-                          className="mini-action"
+                        </IconButton>
+                        <IconButton
+                          variant="ghost"
+                          size="sm"
                           onClick={() => startRename(profile.id, profile.name)}
                           title="Rename profile"
                           aria-label={`Rename ${profile.name}`}
                         >
                           <Pencil size={14} />
-                        </button>
-                        <button
-                          className="mini-action danger-icon"
+                        </IconButton>
+                        <IconButton
+                          variant="danger"
+                          size="sm"
                           onClick={() => handleDeleteProfile(profile.id)}
                           disabled={isDefault || appProfiles.length <= 1}
                           title={
@@ -650,7 +673,7 @@ export function ProfilesPage() {
                           aria-label={`Delete ${profile.name}`}
                         >
                           <Trash2 size={14} />
-                        </button>
+                        </IconButton>
                       </div>
                     </article>
                   );
@@ -671,60 +694,64 @@ export function ProfilesPage() {
               </div>
 
               <div className="application-settings-grid">
-                <label className="application-field">
-                  <span>DISPLAY NAME</span>
-                  <input value={draftName} onChange={(event) => setDraftName(event.target.value)} />
-                </label>
+                <div className="application-field">
+                  <Input
+                    label="DISPLAY NAME"
+                    value={draftName}
+                    onChange={(event) => setDraftName(event.target.value)}
+                  />
+                </div>
                 {!isDesktop ? (
                   <>
                     <div className="application-field">
-                      <span>EXECUTABLE</span>
-                      <div className="application-input-row">
-                        <input
-                          value={draftProcess}
-                          onChange={(event) => setDraftProcess(event.target.value)}
-                          placeholder="game.exe or full path"
-                        />
-                        <button
-                          className="browse-action application-input-action"
-                          title="Browse for an executable"
-                          aria-label="Browse for an executable"
-                          onClick={() =>
-                            void pickExecutable((path) => {
-                              setDraftProcess(path);
-                              if (!draftName.trim()) setDraftName(applicationNameFromProcess(path));
-                            })
-                          }
-                        >
-                          <FolderOpen size={13} />
-                          <span>Browse</span>
-                        </button>
-                      </div>
+                      <Input
+                        label="EXECUTABLE"
+                        value={draftProcess}
+                        onChange={(event) => setDraftProcess(event.target.value)}
+                        placeholder="game.exe or full path"
+                      />
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        className="browse-action application-input-action"
+                        title="Browse for an executable"
+                        aria-label="Browse for an executable"
+                        leftIcon={<FolderOpen size={13} />}
+                        onClick={() =>
+                          void pickExecutable((path) => {
+                            setDraftProcess(path);
+                            if (!draftName.trim()) setDraftName(applicationNameFromProcess(path));
+                          })
+                        }
+                      >
+                        Browse
+                      </Button>
                     </div>
-                    <label className="application-field">
-                      <span>WINDOW TITLE CONTAINS</span>
-                      <input
+                    <div className="application-field">
+                      <Input
+                        label="WINDOW TITLE CONTAINS"
                         value={draftTitle}
                         onChange={(event) => setDraftTitle(event.target.value)}
                         placeholder="Optional"
                       />
-                    </label>
+                    </div>
                   </>
                 ) : null}
               </div>
 
               <div className="application-settings-footer">
-                <button className="secondary-button compact-button" onClick={saveApplication}>
+                <Button variant="secondary" size="sm" onClick={saveApplication}>
                   Save changes
-                </button>
+                </Button>
                 {!isDesktop ? (
-                  <button
-                    className="danger-button"
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    leftIcon={<Trash2 size={14} />}
                     onClick={handleDeleteApplication}
                   >
-                    <Trash2 size={14} />
                     Delete application
-                  </button>
+                  </Button>
                 ) : null}
               </div>
             </div>

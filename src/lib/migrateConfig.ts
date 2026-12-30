@@ -22,6 +22,7 @@ import {
   MAX_WHEEL_SLICES,
   MIN_WHEEL_SLICES,
   DESKTOP_APPLICATION_ID,
+  normalizeSkin,
 } from "./defaults";
 import { applicationNameFromProcess, normalizeTitleFilter } from "./profiles";
 
@@ -155,6 +156,7 @@ export function normalizeConfig(config: Config): Config {
     settings: {
       ...defaultSettings(),
       ...savedSettings,
+      ui_skin: normalizeSkin(savedSettings.ui_skin),
       script_python_path: savedSettings.script_python_path ?? null,
     },
     profiles: config.profiles.map((profile) => ({
@@ -319,6 +321,6 @@ export function migrateConfigV1(legacy: LegacyConfig): Config {
     profiles,
     macros: (legacy.macros ?? []).map((macro) => normalizeMacro(macro as LegacyMacro)),
     scripts: [],
-    settings: { ...defaultSettings(), ...legacy.settings },
+    settings: { ...defaultSettings(), ...legacy.settings, ui_skin: normalizeSkin(legacy.settings?.ui_skin) },
   });
 }

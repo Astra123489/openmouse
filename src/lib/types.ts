@@ -218,12 +218,16 @@ export interface Profile {
   report_rate: number | null;
 }
 
+export type UiSkin = "unihub" | "nori";
+
 export interface AppSettings {
   start_with_windows: boolean;
   start_minimized: boolean;
   close_to_tray: boolean;
   show_notifications: boolean;
   script_python_path: string | null;
+  /** Config window visual skin: classic UniHub dark/cyan or Nori native matte dark/leaf green. */
+  ui_skin: UiSkin;
 }
 
 export interface Config {

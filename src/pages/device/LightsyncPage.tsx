@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Layers3 } from "lucide-react";
+import { Button, ColorPicker, Slider, Tabs } from "nori-ui";
 import { FeaturePanel } from "../../components/FeaturePanel";
 import { DeviceMouseArt } from "../../components/DeviceMouseArt";
 import { Select } from "../../components/Select";
@@ -53,17 +54,12 @@ export function LightsyncPage() {
     <>
       <FeaturePanel title="LIGHTSYNC">
         <div className="simple-panel lighting-panel">
-          <div className="zone-tabs">
-            {zones.map((entry) => (
-              <button
-                key={entry.id}
-                className={entry.id === zoneId ? "active" : ""}
-                onClick={() => selectZone(entry.id)}
-              >
-                {entry.label.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          <Tabs
+            aria-label="Lighting zone"
+            value={zoneId}
+            onValueChange={(id) => selectZone(id)}
+            items={zones.map((entry) => ({ value: entry.id, label: entry.label.toUpperCase() }))}
+          />
 
           <div className="lighting-controls">
             <div className="field-group">
@@ -79,17 +75,10 @@ export function LightsyncPage() {
             {showColor ? (
               <div className="field-group">
                 <span className="panel-section-label">COLOR</span>
-                <label className="color-picker">
-                  <span className="color-picker-swatch" style={{ background: colorHex }} />
-                  <span className="color-picker-hex">{colorHex.toUpperCase()}</span>
-                  <input
-                    type="color"
-                    value={colorHex}
-                    onChange={(event) =>
-                      updateZone(zoneId, { color: hexToRgb(event.target.value) })
-                    }
-                  />
-                </label>
+                <ColorPicker
+                  value={colorHex}
+                  onChange={(hex) => updateZone(zoneId, { color: hexToRgb(hex) })}
+                />
               </div>
             ) : zone.effect === "color_cycle" ? (
               <div className="field-group">
@@ -100,13 +89,10 @@ export function LightsyncPage() {
 
             {showRate ? (
               <div className="field-group">
-                <div className="slider-label-row">
-                  <span className="panel-section-label">EFFECT RATE</span>
-                  <span className="slider-value">{zone.rate_ms}ms</span>
-                </div>
-                <input
-                  className="range-input"
-                  type="range"
+                <Slider
+                  label="EFFECT RATE"
+                  showValue
+                  formatValue={(value) => `${value}ms`}
                   min={500}
                   max={20000}
                   step={500}
@@ -120,13 +106,10 @@ export function LightsyncPage() {
 
             {showBrightness ? (
               <div className="field-group">
-                <div className="slider-label-row">
-                  <span className="panel-section-label">EFFECT BRIGHTNESS</span>
-                  <span className="slider-value">{zone.brightness}%</span>
-                </div>
-                <input
-                  className="range-input"
-                  type="range"
+                <Slider
+                  label="EFFECT BRIGHTNESS"
+                  showValue
+                  formatValue={(value) => `${value}%`}
                   min={0}
                   max={100}
                   value={zone.brightness}
@@ -138,10 +121,15 @@ export function LightsyncPage() {
             ) : null}
           </div>
 
-          <button className="restore-button sync-zones-button" onClick={syncZones}>
-            <Layers3 size={14} />
+          <Button
+            variant="secondary"
+            size="sm"
+            fullWidth
+            leftIcon={<Layers3 size={14} />}
+            onClick={syncZones}
+          >
             SYNC LIGHTING ZONES
-          </button>
+          </Button>
 
           <div className="lighting-summary">
             <span>Current effect</span>

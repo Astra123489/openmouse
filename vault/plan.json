@@ -10,79 +10,232 @@
       "id": "0",
       "title": "Branch, Vault & Audit Setup",
       "steps": [
-        { "id": "0.1", "title": "Fork OpenMouse-Project/openmouse into Astra123489/openmouse", "status": "done" },
-        { "id": "0.2", "title": "Create isolated HY-4.1-Flash branch and local checkout (main untouched)", "status": "done" },
-        { "id": "0.3", "title": "Create Obsidian vault, progress.md and auto-refresher", "status": "done" },
-        { "id": "0.4", "title": "Audit UniHub features (keep/remove) and Nori UI component gaps", "status": "done" }
+        {
+          "id": "0.1",
+          "title": "Fork OpenMouse-Project/openmouse into Astra123489/openmouse",
+          "status": "done"
+        },
+        {
+          "id": "0.2",
+          "title": "Create isolated HY-4.1-Flash branch and local checkout (main untouched)",
+          "status": "done"
+        },
+        {
+          "id": "0.3",
+          "title": "Create Obsidian vault, progress.md and auto-refresher",
+          "status": "done"
+        },
+        {
+          "id": "0.4",
+          "title": "Audit UniHub features (keep/remove) and Nori UI component gaps",
+          "status": "done"
+        }
       ]
     },
     {
       "id": "1",
       "title": "Architecture & Stability Contract",
       "steps": [
-        { "id": "1.1", "title": "Choose framework/language for zero focus loss and low RAM", "status": "done" },
-        { "id": "1.2", "title": "Write Stability-Contract.md (hook budget, watchdog, RAM budget)", "status": "done" },
-        { "id": "1.3", "title": "Define driver-to-UI IPC protocol", "status": "done" },
-        { "id": "1.4", "title": "Define auto-detection spec and OpenMouse protocol adoption plan", "status": "done" }
+        {
+          "id": "1.1",
+          "title": "Choose framework/language for zero focus loss and low RAM",
+          "status": "done"
+        },
+        {
+          "id": "1.2",
+          "title": "Write Stability-Contract.md (hook budget, watchdog, RAM budget)",
+          "status": "done"
+        },
+        {
+          "id": "1.3",
+          "title": "Define driver-to-UI IPC protocol",
+          "status": "done"
+        },
+        {
+          "id": "1.4",
+          "title": "Define auto-detection spec and OpenMouse protocol adoption plan",
+          "status": "done"
+        }
       ]
     },
     {
       "id": "2",
       "title": "Native Rust Driver Core",
       "steps": [
-        { "id": "2.1", "title": "Split resident driver binary from on-demand UI (no WebView or Python in driver)", "status": "done" },
-        { "id": "2.2", "title": "Dedicated hook thread with sub-1ms callback budget and watchdog", "status": "done" },
-        { "id": "2.3", "title": "HID enumeration and hotplug auto-detection via WM_DEVICECHANGE", "status": "done" },
-        { "id": "2.4", "title": "Port OpenMouse VID/PID device registry to Rust", "status": "done" },
-        { "id": "2.5", "title": "Profile engine (foreground/game auto-switch, lock, onboard slots)", "status": "done" },
-        { "id": "2.6", "title": "Macro engine (record, sequence, repeat, cancel-on-release)", "status": "done" },
-        { "id": "2.7", "title": "Focusless radial wheel overlay (WS_EX_NOACTIVATE)", "status": "done" },
-        { "id": "2.8", "title": "Hardware protocol backends (HID++ verified + registry detection for 65 vendors, embedded at compile time)", "status": "done" }
+        {
+          "id": "2.1",
+          "title": "Split resident driver binary from on-demand UI (no WebView or Python in driver)",
+          "status": "done"
+        },
+        {
+          "id": "2.2",
+          "title": "Dedicated hook thread with sub-1ms callback budget and watchdog",
+          "status": "done"
+        },
+        {
+          "id": "2.3",
+          "title": "HID enumeration and hotplug auto-detection via WM_DEVICECHANGE",
+          "status": "done"
+        },
+        {
+          "id": "2.4",
+          "title": "Port OpenMouse VID/PID device registry to Rust",
+          "status": "done"
+        },
+        {
+          "id": "2.5",
+          "title": "Profile engine (foreground/game auto-switch, lock, onboard slots)",
+          "status": "done"
+        },
+        {
+          "id": "2.6",
+          "title": "Macro engine (record, sequence, repeat, cancel-on-release)",
+          "status": "done"
+        },
+        {
+          "id": "2.7",
+          "title": "Focusless radial wheel overlay (WS_EX_NOACTIVATE)",
+          "status": "done"
+        },
+        {
+          "id": "2.8",
+          "title": "Hardware protocol backends (HID++ verified + registry detection for 65 vendors, embedded at compile time)",
+          "status": "done"
+        }
       ]
     },
     {
       "id": "3",
       "title": "UI Base & Config Shell",
       "steps": [
-        { "id": "3.1", "title": "Implement missing components in Astra123489/nori-ui from gap analysis", "status": "done" },
-        { "id": "3.2", "title": "Vendor nori-ui into the branch (kept available for component reuse)", "status": "done" },
-        { "id": "3.3", "title": "Copy the complete UniHub UI into the branch and wire it to the driver IPC (Tauri 2 + React config window)", "status": "done" }
+        {
+          "id": "3.1",
+          "title": "Implement missing components in Astra123489/nori-ui from gap analysis",
+          "status": "done"
+        },
+        {
+          "id": "3.2",
+          "title": "Vendor nori-ui into the branch (kept available for component reuse)",
+          "status": "done"
+        },
+        {
+          "id": "3.3",
+          "title": "Copy the complete UniHub UI into the branch and wire it to the driver IPC (Tauri 2 + React config window)",
+          "status": "done"
+        }
       ]
     },
     {
       "id": "4",
       "title": "Feature Migration (auto-detected buttons, no customizer)",
       "steps": [
-        { "id": "4.1", "title": "Auto-detected device home and status", "status": "done" },
-        { "id": "4.2", "title": "DPI stages, polling rate and sensor tuning", "status": "done" },
-        { "id": "4.3", "title": "Detected mouse picture with callout lines to every button (click a button or drop a command onto it)", "status": "done" },
-        { "id": "4.4", "title": "Macro editor", "status": "done" },
-        { "id": "4.5", "title": "Profiles, per-app/game bindings and import/export", "status": "done" },
-        { "id": "4.6", "title": "Lighting / RGB controls", "status": "done" },
-        { "id": "4.7", "title": "Wheel menu editor and overlay", "status": "done" },
-        { "id": "4.8", "title": "Optional on-demand scripts (no bundled Python runtime)", "status": "done" },
-        { "id": "4.9", "title": "Diagnostics and hardware test", "status": "done" },
-        { "id": "4.10", "title": "G HUB-style mouse picture: VIEW 1 top + VIEW 2 side renders, callouts beside each button (Middle Click centered above the wheel with a vertical leader) and the G502 HERO's real 11 buttons (DPI Shift, Onboard Profile Cycle) fed by the HID++ button spy", "status": "done" }
+        {
+          "id": "4.1",
+          "title": "Auto-detected device home and status",
+          "status": "done"
+        },
+        {
+          "id": "4.2",
+          "title": "DPI stages, polling rate and sensor tuning",
+          "status": "done"
+        },
+        {
+          "id": "4.3",
+          "title": "Detected mouse picture with callout lines to every button (click a button or drop a command onto it)",
+          "status": "done"
+        },
+        {
+          "id": "4.4",
+          "title": "Macro editor",
+          "status": "done"
+        },
+        {
+          "id": "4.5",
+          "title": "Profiles, per-app/game bindings and import/export",
+          "status": "done"
+        },
+        {
+          "id": "4.6",
+          "title": "Lighting / RGB controls",
+          "status": "done"
+        },
+        {
+          "id": "4.7",
+          "title": "Wheel menu editor and overlay",
+          "status": "done"
+        },
+        {
+          "id": "4.8",
+          "title": "Optional on-demand scripts (no bundled Python runtime)",
+          "status": "done"
+        },
+        {
+          "id": "4.9",
+          "title": "Diagnostics and hardware test",
+          "status": "done"
+        },
+        {
+          "id": "4.10",
+          "title": "G HUB-style mouse picture: VIEW 1 top + VIEW 2 side renders, callouts beside each button (Middle Click centered above the wheel with a vertical leader) and the G502 HERO's real 11 buttons (DPI Shift, Onboard Profile Cycle) fed by the HID++ button spy",
+          "status": "done"
+        },
+        {
+          "id": "4.11",
+          "status": "done",
+          "title": "Nori UI implemented end to end: app primitives backed by Nori components (Switch, Select, Modal, ConfirmDialog, ToastProvider/Toast, SettingsRow, KeyValueGrid, PollingRateSelector, Alert, Button, Badge, SegmentedControl, Checkbox, Spinner, EmptyState, ErrorBoundary); persisted settings.ui_skin (unihub | nori) switches the whole config window between the UniHub classic dark/cyan skin and the Nori native matte dark / leaf green / Nunito / squircle skin from the Settings modal; custom title bar (minimize, maximize/restore, close, drag) enabled by Tauri window permissions; Assignments uses G HUB-style two-column callouts (underlined labels with diagonal leaders) and a smaller mouse picture on a dedicated 1000x700 stage"
+        }
       ]
     },
     {
       "id": "5",
       "title": "Hardening & Verification",
       "steps": [
-        { "id": "5.1", "title": "RAM and hook-latency benchmarks (driver idle target < 10 MB)", "status": "done" },
-        { "id": "5.2", "title": "Focus-stress automated harness + manual game checklist", "status": "done" },
-        { "id": "5.3", "title": "Hook timeout and watchdog recovery test (real thread teardown, 0 ms reinstall)", "status": "done" },
-        { "id": "5.4", "title": "Remove MouseAppearanceModal and drag-to-move pieces from the copied UI; keep a read-only mouse picture (G HUB render for known devices, vector fallback otherwise)", "status": "done" },
-        { "id": "5.5", "title": "Full build, tests and bundle checks pass on branch", "status": "done" }
+        {
+          "id": "5.1",
+          "title": "RAM and hook-latency benchmarks (driver idle target < 10 MB)",
+          "status": "done"
+        },
+        {
+          "id": "5.2",
+          "title": "Focus-stress automated harness + manual game checklist",
+          "status": "done"
+        },
+        {
+          "id": "5.3",
+          "title": "Hook timeout and watchdog recovery test (real thread teardown, 0 ms reinstall)",
+          "status": "done"
+        },
+        {
+          "id": "5.4",
+          "title": "Remove MouseAppearanceModal and drag-to-move pieces from the copied UI; keep a read-only mouse picture (G HUB render for known devices, vector fallback otherwise)",
+          "status": "done"
+        },
+        {
+          "id": "5.5",
+          "title": "Full build, tests and bundle checks pass on branch",
+          "status": "done"
+        }
       ]
     },
     {
       "id": "6",
       "title": "Release Readiness (merge gate)",
       "steps": [
-        { "id": "6.1", "title": "Hardware verification matrix per vendor (65 VIDs) + physical model checklist", "status": "done" },
-        { "id": "6.2", "title": "Release notes and artefact SHA-256 checksums", "status": "done" },
-        { "id": "6.3", "title": "Final branch handed off for user sign-off; main untouched", "status": "done" }
+        {
+          "id": "6.1",
+          "title": "Hardware verification matrix per vendor (65 VIDs) + physical model checklist",
+          "status": "done"
+        },
+        {
+          "id": "6.2",
+          "title": "Release notes and artefact SHA-256 checksums",
+          "status": "done"
+        },
+        {
+          "id": "6.3",
+          "title": "Final branch handed off for user sign-off; main untouched",
+          "status": "done"
+        }
       ]
     }
   ],
@@ -95,7 +248,11 @@
     "Live verification: installed config window + resident driver exchanged get_state/get_config/update_config/device_command over the named pipe; home page shows the auto-detected G502 HERO and its 11 controls; Assignments shows VIEW 1 (8 top buttons) and VIEW 2 (DPI Shift, Forward, Back) and the DPI page reads live values while the button spy is armed.",
     "Automated build, Rust/Node tests, RAM benchmark, focus/IPC stress and watchdog recovery harness all PASS.",
     "Physical hardware verification of your specific mice and the manual in-game focus stress remain in vault/Hardware-Verification.md and vault/Focus-Stress-Plan.md.",
-    "NO MERGE TO MAIN: awaiting your review and explicit sign-off on HY-4.1-Flash."
+    "NO MERGE TO MAIN: awaiting your review and explicit sign-off on HY-4.1-Flash.",
+    "Nori UI: nori-ui/styles.css is loaded and Nori components now back the config window — Toggle uses Switch, Select uses the portaled Select, toasts go through ToastProvider/useToast, confirmations use ConfirmDialog, the settings/onboard/input-lab/packages dialogs use Modal, device info uses KeyValueGrid, settings lists use SettingsRow, report rate uses PollingRateSelector, plus Alert, Button, Badge, SegmentedControl, Checkbox, Spinner, EmptyState and ErrorBoundary. A new persisted AppSettings.ui_skin (Rust + TS, serde default \"unihub\") is exposed as Settings -> Appearance -> Interface skin (UniHub classic | Nori native). src/styles/nori-skin.css maps --nori-* tokens onto the UniHub palette for the classic skin and points the app tokens at Nori tokens for the native skin; hardcoded cyan/red/yellow/surface colours in the app CSS were tokenized so both skins recolour cleanly.",
+    "Title bar: the custom minimise / maximise-restore / close buttons were inert because ui/src-tauri/capabilities/default.json only granted core:default (read-only window ops). Added core:window:allow-minimize, allow-toggle-maximize, allow-maximize, allow-unmaximize, allow-close, allow-destroy, allow-start-dragging and allow-set-fullscreen; WindowChrome logs failures. Verified on the installed build over CDP: maximise -> is_maximized true, restore -> false, minimise -> is_minimized true, close destroys the window.",
+    "Assignments artwork: photo callouts copied 1:1 from G HUB's G502 HERO screens (779x590 top, 397x514 side) onto a 1000x700 stage: picture box 274.7x448.5 at (355.6, 215.9), label columns at x 77 and x 917.8, rules at G HUB's measured rows with a tick at the outer end, diagonal leaders from the picture edge to 14.4 px dots, Middle Click centred above the wheel, and a side view at x 634.4 with rows 351 / 426.9 / 501.6. Markers were re-derived from the reference dots so every dot sits where G HUB puts it.",
+    "Nori UI pass 2: converted the remaining custom controls to Nori components — Tabs for the assignment library, top-nav, LIGHTSYNC zones and VIEW 1/VIEW 2; SegmentedControl for the layer switch, Macro Wheel placement/classification and Home layout; Slider for effect rate/brightness and wheel size; ColorPicker for LIGHTSYNC colour; Input for all search/text fields; Chip for modifier chips and DPI levels; Button/IconButton across Assignments, Profiles, Scripts, Macro editor, Macro Wheel, DPI, device header/rail/settings and FeaturePanel; macro discard prompt now a Nori ConfirmDialog; DPI stage thumbs restyled as Nori squircle thumbs. nori-skin.css keeps Nori inputs and tabs intact against the legacy element rules."
   ],
   "removed_scope": [
     "Drag-and-drop button customization UI",

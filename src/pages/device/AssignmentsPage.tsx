@@ -10,6 +10,14 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import {
+  Button,
+  Chip,
+  IconButton,
+  Input,
+  SegmentedControl,
+  Tabs,
+} from "nori-ui";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { DeviceMouseArt } from "../../components/DeviceMouseArt";
 import { FeaturePanel } from "../../components/FeaturePanel";
@@ -369,52 +377,46 @@ export function AssignmentsPage() {
       <FeaturePanel title="Assignments">
         <div className="assignments-panel">
           <div className="library-tabs">
-            {tabs.slice(0, 3).map((tab) => (
-              <button
-                key={tab.id}
-                className={assignmentTab === tab.id ? "active" : ""}
-                onClick={() => setAssignmentTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
+            <Tabs
+              aria-label="Assignment categories"
+              value={tabs.slice(0, 3).some((tab) => tab.id === assignmentTab) ? assignmentTab : ("" as CommandTab)}
+              onValueChange={(id) => setAssignmentTab(id as CommandTab)}
+              items={tabs.slice(0, 3).map((tab) => ({ value: tab.id, label: tab.label }))}
+            />
           </div>
           <div className="library-tabs library-tabs-second">
-            {tabs.slice(3).map((tab) => (
-              <button
-                key={tab.id}
-                className={assignmentTab === tab.id ? "active" : ""}
-                onClick={() => setAssignmentTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
+            <Tabs
+              aria-label="Assignment library"
+              value={tabs.slice(3).some((tab) => tab.id === assignmentTab) ? assignmentTab : ("" as CommandTab)}
+              onValueChange={(id) => setAssignmentTab(id as CommandTab)}
+              items={tabs.slice(3).map((tab) => ({ value: tab.id, label: tab.label }))}
+            />
           </div>
 
           <p className="panel-description">{descriptions[assignmentTab]}</p>
 
-          <label className="search-field">
-            <Search size={14} />
-            <input
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder={placeholders[assignmentTab]}
-            />
-            {search ? (
-              <button aria-label="Clear search" onClick={() => setSearch("")}>
-                <X size={13} />
-              </button>
-            ) : null}
-          </label>
+          <Input
+            aria-label={placeholders[assignmentTab]}
+            leftIcon={<Search size={14} />}
+            clearable
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={placeholders[assignmentTab]}
+          />
 
           {pendingAction ? (
             <div className="pending-assignment">
               <span>
                 Choose a button for <strong>{pendingLabel}</strong>
               </span>
-              <button aria-label="Cancel assignment" onClick={cancelPending}>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Cancel assignment"
+                onClick={cancelPending}
+              >
                 <X size={14} />
-              </button>
+              </IconButton>
             </div>
           ) : null}
 
@@ -438,23 +440,26 @@ export function AssignmentsPage() {
                   <span className="library-section-title">MODIFIERS</span>
                   <div className="modifier-chips">
                     {modifiers.map((modifier) => (
-                      <button
+                      <Chip
                         key={modifier.id}
-                        className={activeModifiers.includes(modifier.id) ? "active" : ""}
-                        onClick={() => toggleModifier(modifier.id)}
+                        selected={activeModifiers.includes(modifier.id)}
+                        onSelect={() => toggleModifier(modifier.id)}
                       >
                         {modifier.label}
-                      </button>
+                      </Chip>
                     ))}
                   </div>
                 </div>
-                <button
+                <Button
+                  variant={capturing ? "primary" : "secondary"}
+                  size="md"
+                  fullWidth
+                  leftIcon={<Keyboard size={16} />}
                   className={`key-capture${capturing ? " capturing" : ""}`}
                   onClick={() => setCapturing((value) => !value)}
                 >
-                  <Keyboard size={16} />
                   {capturing ? "Press any key or shortcut…" : "Record a key combination"}
-                </button>
+                </Button>
                 {filteredKeyGroups.map((group) => (
                   <div className="library-section" key={group.title}>
                     <div className="library-section-title">{group.title}</div>
@@ -496,16 +501,19 @@ export function AssignmentsPage() {
 
             {assignmentTab === "macros" ? (
               <>
-                <button
+                <Button
+                  variant="primary"
+                  size="md"
+                  fullWidth
+                  leftIcon={<Plus size={15} />}
                   className="create-macro-button"
                   onClick={() => {
                     const id = createMacro("New Macro");
                     navigate({ name: "macro", macroId: id });
                   }}
                 >
-                  <Plus size={15} />
                   CREATE NEW MACRO
-                </button>
+                </Button>
                 <div className="macro-list">
                   {filteredMacros.length === 0 ? (
                     <div className="library-empty">
@@ -543,21 +551,23 @@ export function AssignmentsPage() {
                             </span>
                             <span className="command-assigned">{renderAssigned(action)}</span>
                           </button>
-                          <button
-                            className="mini-action"
+                          <IconButton
+                            variant="ghost"
+                            size="sm"
                             aria-label={`Edit ${macro.name}`}
                             onClick={() => navigate({ name: "macro", macroId: macro.id })}
                           >
                             <Pencil size={13} />
-                          </button>
-                          <button
-                            className="mini-action danger-icon"
+                          </IconButton>
+                          <IconButton
+                            variant="danger"
+                            size="sm"
                             aria-label={`Delete ${macro.name}`}
                             title="Delete macro"
                             onClick={() => setMacroToDelete(macro)}
                           >
                             <Trash2 size={13} />
-                          </button>
+                          </IconButton>
                         </div>
                       );
                     })
@@ -568,16 +578,19 @@ export function AssignmentsPage() {
 
             {assignmentTab === "scripts" ? (
               <>
-                <button
+                <Button
+                  variant="primary"
+                  size="md"
+                  fullWidth
+                  leftIcon={<Plus size={15} />}
                   className="create-macro-button"
                   onClick={() => {
                     const id = createScript("New Script");
                     navigate({ name: "scripts", scriptId: id });
                   }}
                 >
-                  <Plus size={15} />
                   CREATE NEW SCRIPT
-                </button>
+                </Button>
                 <div className="macro-list">
                   {filteredScripts.length === 0 ? (
                     <div className="library-empty">
@@ -618,23 +631,25 @@ export function AssignmentsPage() {
                             </span>
                             <span className="command-assigned">{renderAssigned(action)}</span>
                           </button>
-                          <button
-                            className="mini-action"
+                          <IconButton
+                            variant="ghost"
+                            size="sm"
                             aria-label={`Edit ${script.name}`}
                             onClick={() =>
                               navigate({ name: "scripts", scriptId: script.id })
                             }
                           >
                             <Pencil size={13} />
-                          </button>
-                          <button
-                            className="mini-action danger-icon"
+                          </IconButton>
+                          <IconButton
+                            variant="danger"
+                            size="sm"
                             aria-label={`Delete ${script.name}`}
                             title="Delete script"
                             onClick={() => setScriptToDelete(script)}
                           >
                             <Trash2 size={13} />
-                          </button>
+                          </IconButton>
                         </div>
                       );
                     })
@@ -658,12 +673,15 @@ export function AssignmentsPage() {
                 <div className="inline-form">
                   <div className="library-section-title">LAUNCH APPLICATION</div>
                   <div className="inline-form-row">
-                    <input
+                    <Input
+                      aria-label="Application path"
                       value={launchPath}
                       onChange={(event) => setLaunchPath(event.target.value)}
                       placeholder="C:\Games\App.exe"
                     />
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         if (!launchPath.trim()) {
                           notify("Choose an application path first", "error");
@@ -676,18 +694,21 @@ export function AssignmentsPage() {
                       }}
                     >
                       USE
-                    </button>
+                    </Button>
                   </div>
                 </div>
                 <div className="inline-form">
                   <div className="library-section-title">TYPE TEXT</div>
                   <div className="inline-form-row">
-                    <input
+                    <Input
+                      aria-label="Text to type"
                       value={textValue}
                       onChange={(event) => setTextValue(event.target.value)}
                       placeholder="Text to type"
                     />
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         if (!textValue.trim()) {
                           notify("Enter some text first", "error");
@@ -700,7 +721,7 @@ export function AssignmentsPage() {
                       }}
                     >
                       USE
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </>
@@ -760,9 +781,9 @@ export function AssignmentsPage() {
               Assigning <strong>{pendingLabel}</strong>
             </span>
             <span className="canvas-hint-sub">Click a button on the mouse</span>
-            <button aria-label="Cancel" onClick={cancelPending}>
+            <IconButton variant="ghost" size="sm" aria-label="Cancel" onClick={cancelPending}>
               <X size={14} />
-            </button>
+            </IconButton>
           </div>
         ) : null}
 
@@ -791,32 +812,28 @@ export function AssignmentsPage() {
 
         <div className="canvas-bottom">
           {art && art.views.length > 1 ? (
-            <div className="mouse-view-switch" role="tablist" aria-label="Mouse view">
-              {art.views.map((entry, index) => (
-                <button
-                  key={entry.id}
-                  role="tab"
-                  aria-selected={index === viewIndex}
-                  className={index === viewIndex ? "active" : ""}
-                  onClick={() => setViewIndex(index)}
-                >
-                  {entry.label}
-                </button>
-              ))}
+            <div className="mouse-view-switch">
+              <Tabs
+                aria-label="Mouse view"
+                value={art.views[viewIndex]?.id ?? art.views[0].id}
+                onValueChange={(id) => {
+                  const index = art.views.findIndex((entry) => entry.id === id);
+                  if (index >= 0) setViewIndex(index);
+                }}
+                items={art.views.map((entry) => ({ value: entry.id, label: entry.label }))}
+              />
             </div>
           ) : null}
-          <div className="layer-switch">
-            <span className={layer === "default" ? "active" : ""}>DEFAULT</span>
-            <button
-              role="switch"
-              aria-checked={layer === "shift"}
-              aria-label="G-Shift layer"
-              onClick={() => setLayer(layer === "shift" ? "default" : "shift")}
-            >
-              <span className="layer-switch-knob" />
-            </button>
-            <span className={layer === "shift" ? "active" : ""}>G-SHIFT</span>
-          </div>
+          <SegmentedControl<"default" | "shift">
+            aria-label="G-Shift layer"
+            size="sm"
+            value={layer}
+            onChange={setLayer}
+            options={[
+              { value: "default", label: "DEFAULT" },
+              { value: "shift", label: "G-SHIFT" },
+            ]}
+          />
           {dpiShiftAssigned ? null : (
             <span className="canvas-note">
               Tip: assign DPI Shift to a button to switch sensitivity instantly.
@@ -828,21 +845,28 @@ export function AssignmentsPage() {
           <div className="button-inspector">
             <div className="button-inspector-heading">
               <span>{selectedControlDescriptor.label}</span>
-              <button aria-label="Close" onClick={() => selectControl(null)}>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Close"
+                onClick={() => selectControl(null)}
+              >
                 <X size={13} />
-              </button>
+              </IconButton>
             </div>
             <div className="button-inspector-binding">
               {selectedAction ? actionLabel(selectedAction, config) : "Default / unassigned"}
             </div>
             <div className="button-inspector-actions">
-              <button
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<RotateCcw size={13} />}
                 onClick={() => resetControl(selectedControlDescriptor.id)}
                 disabled={!selectedAction}
               >
-                <RotateCcw size={13} />
                 Restore default
-              </button>
+              </Button>
             </div>
             <div className="button-inspector-hint">
               Pick a command to assign, or drag one onto this control.

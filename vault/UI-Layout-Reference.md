@@ -22,6 +22,9 @@ matched closely enough. The strategy is now simpler and exact:
 | `lib/hid.ts` | HID inventory is built from the driver's auto-detection registry instead of a separate WebView scan |
 | Removed | `MouseAppearanceModal`, `styles/mouse.css`, all appearance triggers ("Mouse appearance", "Edit shell"), `mouse_layout` / `mouse_finish` config fields, the finish picker and drag-to-move pieces |
 | Added | `components/DeviceMouseArt.tsx` + `lib/deviceArt.ts`: real product pictures per VID:PID (`src/assets/mice/<vid>-<pid>.webp`, plus `-side` for the side view) with G HUB-style callout placement and a `VIEW 1 / VIEW 2` switch; falls back to the restored read-only `MouseLayoutArt` vector illustration built from `layoutForControls(device.controls)` |
+| Nori UI | `nori-ui/styles.css` loaded; primitives backed by Nori: `Toggle`→`Switch`, `Select`→portaled `Select`, `ToastViewport`→`ToastProvider`/`useToast`, `ConfirmDialog`→Nori `ConfirmDialog`, settings/onboard/input-lab/packages dialogs→`Modal`, device info→`KeyValueGrid`, settings rows→`SettingsRow`, report rate→`PollingRateSelector`, plus `Alert`, `Button`, `Badge`, `SegmentedControl`, `Checkbox`, `Spinner`, `EmptyState`, `ErrorBoundary`. `styles/nori-skin.css` bridges the two skins and the app CSS cyan/red/yellow/surface literals were tokenized |
+| Skins | `settings.ui_skin` (`unihub` default, `nori`) applied as `<html data-skin>`; `Settings → Appearance → Interface skin` switches live. UniHub classic = dark/cyan/Inter with Nori tokens mapped onto the UniHub palette; Nori native = matte dark, leaf green `#6da34d`, Nunito, squircle corners, larger radii |
+| Title bar | `ui/src-tauri/capabilities/default.json` grants `core:window:allow-minimize`, `allow-toggle-maximize`, `allow-maximize`, `allow-unmaximize`, `allow-close`, `allow-destroy`, `allow-start-dragging`, `allow-set-fullscreen` so the frameless `− □ ×` controls and drag regions work; `WindowChrome.tsx` logs any failure |
 | Tauri shell | `tauri-plugin-dialog` registered so the copied UI's file pickers work; `dialog:default` capability added |
 
 ## Layout (unchanged from UniHub)
@@ -34,14 +37,38 @@ matched closely enough. The strategy is now simpler and exact:
 - Device page: top bar hidden; back arrow + uppercase device name; 76 px icon rail
   (Sensitivity, Assignments, LIGHTSYNC, Macro Wheel, Device Settings); 310 px feature panel with
   lock button, tabs and `TEST INPUT`; main stage.
-- Assignments stage: the mouse picture with G HUB's callout layout — labels beside each button at its
-  own height (VIEW 1 top: Primary Click, DPI Up, Scroll Left, Scroll Right, DPI Down on the left;
-  Secondary Click and Onboard Profile Cycle on the right; Middle Click centered above the wheel with
-  a vertical leader) and a `VIEW 1 / VIEW 2` tab strip above the layer switch for the side picture
-  (DPI Shift, Forward, Back). Default bindings show the G HUB button name, custom assignments show
-  the command. Buttons are fixed targets — click a hotspot or label to assign or inspect, or drop a
-  command/macro row onto it. No drag-to-move pieces.
-- Profiles, Scripts, Macro editor, Macro Wheel editor, Settings modal: identical to UniHub.
+- Assignments stage: the mouse picture with G HUB's callout layout copied 1:1 from G HUB's own
+  G502 HERO screens (779×590 top view, 397×514 side view) onto a 1000×700 stage. Top view: picture
+  box x 355.6–630.3, y 215.9–664.4 (274.7×448.5, the same stretch G HUB uses); label columns end at
+  x 77 (left) and x 917.8 (right); rules at y 200.5 / 263.4 / 329.2 / 396.9 on the left (Primary
+  Click, DPI Up, Scroll Left, DPI Down) and y 200.5 / 329.2 / 423.6 on the right (Secondary Click,
+  Scroll Right, Onboard Profile Cycle). Left labels are left-aligned 4 px right of a 6.5 px tick at
+  the column end, sit 5.3 px above their rule, which runs to the picture edge (x 355.6) and bends
+  into a diagonal leader to the dot; right labels are right-aligned and mirrored (rule from x 630.3
+  to the outer tick). Scroll Left / Scroll Right / Onboard Profile rows are collinear with their
+  dots, so they read as one straight line. Middle Click is centred over the wheel dot (x ≈ 513.7,
+  baseline 110.5) with a vertical leader from y 118.6. Dots are 14.4 px white circles with a soft
+  glow (selected: 16 px + 28 px accent ring + accent label). Text: Inter 700, 17 px, 1.1 px tracking.
+  Side view (VIEW 2): picture 171.2×448.5 at x 634.4, rules at y 351 / 426.9 / 501.6 from x 77
+  (DPI Shift, Forward, Back). A `VIEW 1 / VIEW 2` Nori `Tabs` strip above a DEFAULT / G-SHIFT Nori
+  `SegmentedControl` swaps the picture. Default bindings show the G HUB button name, custom
+  assignments show the command. Buttons are fixed targets — click a hotspot or label to assign or
+  inspect, or drop a command/macro row onto it. No drag-to-move pieces.
+- Nori controls across the app: feature-panel tabs (`COMMANDS/KEYS/ACTIONS`, `MACROS/SCRIPTS/SYSTEM`),
+  top-nav (`Devices / Profiles / Scripts`), LIGHTSYNC zones and `VIEW 1 / VIEW 2` use Nori `Tabs`;
+  layer switch, Macro Wheel placement/classification, Home grid/list use Nori `SegmentedControl`;
+  LIGHTSYNC effect rate/brightness and Macro Wheel size use Nori `Slider`; LIGHTSYNC colour uses Nori
+  `ColorPicker`; search fields use Nori `Input`; modifier chips and DPI levels use Nori `Chip`; action
+  buttons and icon buttons across Assignments, Profiles, Scripts, Macro editor, Macro Wheel, DPI and
+  device settings use Nori `Button` / `IconButton`; the macro discard prompt is a Nori `ConfirmDialog`.
+  Remaining custom widgets are list rows, the non-linear DPI stage track (Nori has no non-linear
+  slider; its thumbs are restyled to Nori's squircle thumb) and the circular add-step button.
+- Settings modal: Nori `Modal` with `SettingsRow` sections — Appearance (Interface skin segmented
+  control), Startup & Behaviour, Hardware (StatusDot + Badge + Reconnect), Input Safety (Nori `Alert`s),
+  Local Data (Reset). All other dialogs (ConfirmDialog, Onboard memory, Input Lab, Python packages) are
+  Nori `Modal`s too.
+- Profiles, Scripts, Macro editor, Macro Wheel editor: identical layout to UniHub, now themed by the
+  active skin and using Nori buttons, inputs, tabs, sliders and chips.
 
 ## Visual verification
 

@@ -2,7 +2,7 @@
 title: HY 4.1 Flash Progress
 project: HY 4.1 Flash
 branch: HY-4.1-Flash
-updated: 2026-12-30 23:31:18
+updated: 2026-12-31 00:16:06
 percent: 100
 tags: [progress, hy-4.1-flash]
 ---
@@ -15,14 +15,14 @@ tags: [progress, hy-4.1-flash]
 ## Progress bar
 
 ```text
-[██████████████████████████████] 100%  (37/37 steps)
+[██████████████████████████████] 100%  (38/38 steps)
 ```
 
 ## Where I am right now
 
 - **Phase:** All phases complete
 - **Step:** None - all steps complete
-- **Last refresh:** 2026-12-30 23:31:18
+- **Last refresh:** 2026-12-31 00:16:06
 - **Last edit:** no file list supplied (manual refresh)
 
 ## Phase status
@@ -33,7 +33,7 @@ tags: [progress, hy-4.1-flash]
 | 1 | Architecture & Stability Contract | 4 | 4 | ██████████ 100% |
 | 2 | Native Rust Driver Core | 8 | 8 | ██████████ 100% |
 | 3 | UI Base & Config Shell | 3 | 3 | ██████████ 100% |
-| 4 | Feature Migration (auto-detected buttons, no customizer) | 10 | 10 | ██████████ 100% |
+| 4 | Feature Migration (auto-detected buttons, no customizer) | 11 | 11 | ██████████ 100% |
 | 5 | Hardening & Verification | 5 | 5 | ██████████ 100% |
 | 6 | Release Readiness (merge gate) | 3 | 3 | ██████████ 100% |
 
@@ -68,6 +68,7 @@ tags: [progress, hy-4.1-flash]
 - [x] **4.8** Optional on-demand scripts (no bundled Python runtime) _(Phase 4)_
 - [x] **4.9** Diagnostics and hardware test _(Phase 4)_
 - [x] **4.10** G HUB-style mouse picture: VIEW 1 top + VIEW 2 side renders, callouts beside each button (Middle Click centered above the wheel with a vertical leader) and the G502 HERO's real 11 buttons (DPI Shift, Onboard Profile Cycle) fed by the HID++ button spy _(Phase 4)_
+- [x] **4.11** Nori UI implemented end to end: app primitives backed by Nori components (Switch, Select, Modal, ConfirmDialog, ToastProvider/Toast, SettingsRow, KeyValueGrid, PollingRateSelector, Alert, Button, Badge, SegmentedControl, Checkbox, Spinner, EmptyState, ErrorBoundary); persisted settings.ui_skin (unihub | nori) switches the whole config window between the UniHub classic dark/cyan skin and the Nori native matte dark / leaf green / Nunito / squircle skin from the Settings modal; custom title bar (minimize, maximize/restore, close, drag) enabled by Tauri window permissions; Assignments uses G HUB-style two-column callouts (underlined labels with diagonal leaders) and a smaller mouse picture on a dedicated 1000x700 stage _(Phase 4)_
 - [x] **5.1** RAM and hook-latency benchmarks (driver idle target < 10 MB) _(Phase 5)_
 - [x] **5.2** Focus-stress automated harness + manual game checklist _(Phase 5)_
 - [x] **5.3** Hook timeout and watchdog recovery test (real thread teardown, 0 ms reinstall) _(Phase 5)_
@@ -99,9 +100,15 @@ _All steps complete._
 - Automated build, Rust/Node tests, RAM benchmark, focus/IPC stress and watchdog recovery harness all PASS.
 - Physical hardware verification of your specific mice and the manual in-game focus stress remain in vault/Hardware-Verification.md and vault/Focus-Stress-Plan.md.
 - NO MERGE TO MAIN: awaiting your review and explicit sign-off on HY-4.1-Flash.
+- Nori UI: nori-ui/styles.css is loaded and Nori components now back the config window — Toggle uses Switch, Select uses the portaled Select, toasts go through ToastProvider/useToast, confirmations use ConfirmDialog, the settings/onboard/input-lab/packages dialogs use Modal, device info uses KeyValueGrid, settings lists use SettingsRow, report rate uses PollingRateSelector, plus Alert, Button, Badge, SegmentedControl, Checkbox, Spinner, EmptyState and ErrorBoundary. A new persisted AppSettings.ui_skin (Rust + TS, serde default "unihub") is exposed as Settings -> Appearance -> Interface skin (UniHub classic | Nori native). src/styles/nori-skin.css maps --nori-* tokens onto the UniHub palette for the classic skin and points the app tokens at Nori tokens for the native skin; hardcoded cyan/red/yellow/surface colours in the app CSS were tokenized so both skins recolour cleanly.
+- Title bar: the custom minimise / maximise-restore / close buttons were inert because ui/src-tauri/capabilities/default.json only granted core:default (read-only window ops). Added core:window:allow-minimize, allow-toggle-maximize, allow-maximize, allow-unmaximize, allow-close, allow-destroy, allow-start-dragging and allow-set-fullscreen; WindowChrome logs failures. Verified on the installed build over CDP: maximise -> is_maximized true, restore -> false, minimise -> is_minimized true, close destroys the window.
+- Assignments artwork: photo callouts copied 1:1 from G HUB's G502 HERO screens (779x590 top, 397x514 side) onto a 1000x700 stage: picture box 274.7x448.5 at (355.6, 215.9), label columns at x 77 and x 917.8, rules at G HUB's measured rows with a tick at the outer end, diagonal leaders from the picture edge to 14.4 px dots, Middle Click centred above the wheel, and a side view at x 634.4 with rows 351 / 426.9 / 501.6. Markers were re-derived from the reference dots so every dot sits where G HUB puts it.
+- Nori UI pass 2: converted the remaining custom controls to Nori components — Tabs for the assignment library, top-nav, LIGHTSYNC zones and VIEW 1/VIEW 2; SegmentedControl for the layer switch, Macro Wheel placement/classification and Home layout; Slider for effect rate/brightness and wheel size; ColorPicker for LIGHTSYNC colour; Input for all search/text fields; Chip for modifier chips and DPI levels; Button/IconButton across Assignments, Profiles, Scripts, Macro editor, Macro Wheel, DPI, device header/rail/settings and FeaturePanel; macro discard prompt now a Nori ConfirmDialog; DPI stage thumbs restyled as Nori squircle thumbs. nori-skin.css keeps Nori inputs and tabs intact against the legacy element rules.
 
 ## Recent activity
 
+- 2026-12-30 23:53:46 | 100% | Complete | manual refresh
+- 2026-12-30 23:31:18 | 100% | Complete | manual refresh
 - 2026-12-30 23:11:55 | 100% | Complete | manual refresh
 - 2026-12-30 22:49:54 | 100% | Complete | manual refresh
 - 2026-12-30 22:39:50 | 100% | Complete | manual refresh
@@ -112,8 +119,6 @@ _All steps complete._
 - 2026-12-30 21:56:24 | 100% | Complete | src/pages/DeviceSettingsPage.tsx
 - 2026-12-30 21:56:19 | 100% | Complete | src/pages/DevicesPage.tsx
 - 2026-12-30 21:56:08 | 100% | Complete | src/App.tsx
-- 2026-12-30 21:56:04 | 100% | Complete | src/App.tsx
-- 2026-12-30 21:55:36 | 100% | Complete | src, src/components, src/components/Icons.tsx
 
 ---
 Auto-generated by `tools/refresh-progress.mjs` from `vault/plan.json`. Do not hand-edit `progress.md`; edit `plan.json` or let the watcher update it.

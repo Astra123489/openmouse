@@ -6,6 +6,30 @@ export const PHOTO_ART_HEIGHT = 1000;
 /** Empty strip above the picture reserved for the top-centered callout. */
 export const PHOTO_ART_TOP = 64;
 
+/** Wider canvas used on the interactive Assignments page: the picture is drawn
+ * smaller in the middle and the callout columns sit in the side margins.
+ * Values measured from Logitech G HUB's own G502 HERO callout screen. */
+export const PHOTO_STAGE_WIDTH = 1000;
+export const PHOTO_STAGE_HEIGHT = 700;
+
+/** G HUB callout row positions (rule y, stage coordinates) for the two views.
+ * Left rows: Primary Click, DPI Up, Scroll Left, DPI Down. Right rows:
+ * Secondary Click, Scroll Right, Onboard Profile Cycle. Measured from G HUB's
+ * own G502 HERO screens (779x590 top view, 397x514 side view) and scaled to
+ * the 1000x700 stage. */
+const G502_CALLOUT_ROWS: Record<string, { left?: number[]; right?: number[] }> = {
+  top: { left: [200.5, 263.4, 329.2, 396.9], right: [200.5, 329.2, 423.6] },
+  side: { left: [351, 426.9, 501.6] },
+};
+
+/** Picture box on the stage, copied from G HUB (the render is stretched into
+ * the same box there). Top view: x 277..491, y 182..560 of 779x590. Side view:
+ * 142 px wide at 372 px tall of 397x514, sitting right of centre like G HUB. */
+const G502_STAGE_FRAMES: Record<string, { x: number; y: number; width: number; height: number }> = {
+  top: { x: 355.58, y: 215.93, width: 274.71, height: 448.47 },
+  side: { x: 634.4, y: 215.93, width: 171.2, height: 448.47 },
+};
+
 export type MarkerSide = "left" | "right" | "top";
 
 export interface PhotoMarker {
@@ -28,6 +52,10 @@ export interface DeviceArtView {
   frame: { x: number; y: number; width: number; height: number };
   /** Button positions, keyed by driver control id. */
   markers: Record<string, PhotoMarker>;
+  /** Fixed G HUB callout rows (stage y) per column; absent = derive from the markers. */
+  calloutRows?: { left?: number[]; right?: number[] };
+  /** Picture box on the 1000x700 interactive stage (G HUB geometry). */
+  stageFrame?: { x: number; y: number; width: number; height: number };
 }
 
 export interface DeviceArt {
@@ -46,6 +74,8 @@ interface DeviceArtViewSpec {
   picture: string;
   source: { width: number; height: number };
   markers: Record<string, PhotoMarker>;
+  calloutRows?: { left?: number[]; right?: number[] };
+  stageFrame?: { x: number; y: number; width: number; height: number };
 }
 
 interface DeviceArtSpec {
@@ -95,6 +125,20 @@ function frameFor(source: { width: number; height: number }): DeviceArtView["fra
   };
 }
 
+/** Picture box on the interactive stage: the G HUB box when the view has one,
+ * otherwise the source fitted by height and centred. */
+export function stageFrameFor(view: Pick<DeviceArtView, "source" | "stageFrame">): DeviceArtView["frame"] {
+  if (view.stageFrame) return view.stageFrame;
+  const height = PHOTO_STAGE_HEIGHT * 0.641;
+  const width = (view.source.width / view.source.height) * height;
+  return {
+    x: (PHOTO_STAGE_WIDTH - width) / 2,
+    y: PHOTO_STAGE_HEIGHT * 0.308,
+    width,
+    height,
+  };
+}
+
 const ART_SPECS: Record<string, DeviceArtSpec> = {
   // Logitech G502 HERO Gaming Mouse. Pictures: G HUB g502_hero front and side
   // renders.
@@ -108,15 +152,17 @@ const ART_SPECS: Record<string, DeviceArtSpec> = {
         picture: "046d-c08b",
         source: { width: 1391, height: 2700 },
         markers: {
-          "mouse.left": { x: 538, y: 614, side: "left" }, // g1
-          "mouse.right": { x: 1110, y: 614, side: "right" }, // g2
-          "mouse.middle": { x: 800, y: 869, side: "top" }, // g3
-          "mouse.dpi_up": { x: 320, y: 760, side: "left" }, // g8
-          "mouse.dpi_down": { x: 315, y: 989, side: "left" }, // g7
-          "wheel.right": { x: 900, y: 869, side: "left" }, // g10
-          "wheel.left": { x: 700, y: 869, side: "left" }, // g11
-          "mouse.profile": { x: 835, y: 1387, side: "right" }, // g9
+          "mouse.left": { x: 536, y: 400, side: "left" }, // g1
+          "mouse.right": { x: 1109, y: 400, side: "right" }, // g2
+          "mouse.middle": { x: 801, y: 682, side: "top" }, // g3
+          "mouse.dpi_up": { x: 320, y: 561, side: "left" }, // g8
+          "mouse.dpi_down": { x: 313, y: 814, side: "left" }, // g7
+          "wheel.right": { x: 897, y: 682, side: "right" }, // g10
+          "wheel.left": { x: 699, y: 682, side: "left" }, // g11
+          "mouse.profile": { x: 833, y: 1250, side: "right" }, // g9
         },
+        calloutRows: G502_CALLOUT_ROWS.top,
+        stageFrame: G502_STAGE_FRAMES.top,
       },
       {
         id: "side",
@@ -124,10 +170,12 @@ const ART_SPECS: Record<string, DeviceArtSpec> = {
         picture: "046d-c08b-side",
         source: { width: 936, height: 2700 },
         markers: {
-          "mouse.sniper": { x: 270, y: 1250, side: "left" }, // g6 DPI Shift paddle
-          "mouse.forward": { x: 500, y: 1400, side: "left" }, // g5
-          "mouse.back": { x: 580, y: 1800, side: "left" }, // g4
+          "mouse.sniper": { x: 272, y: 1103, side: "left" }, // g6 DPI Shift paddle
+          "mouse.forward": { x: 504, y: 1270, side: "left" }, // g5
+          "mouse.back": { x: 587, y: 1720, side: "left" }, // g4
         },
+        calloutRows: G502_CALLOUT_ROWS.side,
+        stageFrame: G502_STAGE_FRAMES.side,
       },
     ],
   },
@@ -150,6 +198,8 @@ export function deviceArtFor(
       source: view.source,
       frame: frameFor(view.source),
       markers: view.markers,
+      calloutRows: view.calloutRows,
+      stageFrame: view.stageFrame,
     });
   }
   if (views.length === 0) return null;
@@ -164,16 +214,22 @@ export interface ArtHotspot {
 }
 
 /** Resolves the detected controls the view has a marker for to positions on
- * the picture. Controls of other views are simply not part of this view. */
-export function artHotspots(view: DeviceArtView, controlIds: string[]): ArtHotspot[] {
+ * the picture. Controls of other views are simply not part of this view.
+ * `frame` defaults to the view's own frame; pass the stage frame on the
+ * interactive Assignments canvas. */
+export function artHotspots(
+  view: DeviceArtView,
+  controlIds: string[],
+  frame: DeviceArtView["frame"] = view.frame,
+): ArtHotspot[] {
   const spots: ArtHotspot[] = [];
   for (const controlId of controlIds) {
     const marker = view.markers[controlId];
     if (!marker) continue;
     spots.push({
       controlId,
-      x: view.frame.x + (marker.x / view.source.width) * view.frame.width,
-      y: view.frame.y + (marker.y / view.source.height) * view.frame.height,
+      x: frame.x + (marker.x / view.source.width) * frame.width,
+      y: frame.y + (marker.y / view.source.height) * frame.height,
       side: marker.side,
     });
   }
@@ -182,11 +238,15 @@ export function artHotspots(view: DeviceArtView, controlIds: string[]): ArtHotsp
 
 /** Controls no view of the picture has a marker for; they are stacked at the
  * bottom of the left flank so they stay clickable. */
-export function overflowSpots(view: DeviceArtView, controlIds: string[]): ArtHotspot[] {
+export function overflowSpots(
+  view: DeviceArtView,
+  controlIds: string[],
+  frame: DeviceArtView["frame"] = view.frame,
+): ArtHotspot[] {
   return controlIds.map((controlId, index) => ({
     controlId,
-    x: view.frame.x + 120,
-    y: view.frame.y + view.frame.height - 40 - (index + 1) * 28,
+    x: frame.x + 120,
+    y: frame.y + frame.height - 40 - (index + 1) * 28,
     side: "left" as const,
   }));
 }

@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import { IconButton } from "nori-ui";
 import { useAppStore } from "../store/useAppStore";
 import { ProfileSwitcher } from "./ProfileSwitcher";
 
@@ -19,13 +20,15 @@ export function DeviceHeader({
   return (
     <header className="device-header" data-tauri-drag-region>
       <div className="device-header-left">
-        <button
+        <IconButton
+          variant="ghost"
+          size="lg"
           className="back-button"
           aria-label={backLabel}
           onClick={onBack ?? (() => navigate({ name: "home" }))}
         >
           <ArrowLeft size={22} />
-        </button>
+        </IconButton>
         <h1 className="device-title">{title}</h1>
       </div>
       {showProfile ? (

@@ -5,7 +5,7 @@
   flex-direction: column;
   padding: 46px 56px 60px;
   background:
-    radial-gradient(circle at 14% 4%, #00b8fc07 0%, transparent 28%),
+    radial-gradient(circle at 14% 4%, color-mix(in srgb, var(--accent) 3%, transparent) 0%, transparent 28%),
     var(--bg);
 }
 
@@ -37,8 +37,8 @@
 }
 
 .runtime-pill.is-missing {
-  border-color: #ff4f5e38;
-  background: #ff4f5e0d;
+  border-color: color-mix(in srgb, var(--red) 22%, transparent);
+  background: color-mix(in srgb, var(--red) 5%, transparent);
   color: #ffb2b8;
 }
 
@@ -56,7 +56,7 @@
 
 .runtime-pill.is-missing .runtime-dot {
   background: var(--red);
-  box-shadow: 0 0 0 3px #ff4f5e17;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 9%, transparent);
 }
 
 .scripts-layout {
@@ -122,12 +122,12 @@
 }
 
 .script-list-row:hover {
-  background: #1b1c20;
+  background: var(--surface-low);
 }
 
 .script-list-row.active {
-  border-color: #00b8fc30;
-  background: linear-gradient(90deg, #00b8fc12 0%, #00b8fc05 100%);
+  border-color: color-mix(in srgb, var(--accent) 19%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 0%, color-mix(in srgb, var(--accent) 2%, transparent) 100%);
 }
 
 .script-list-icon {
@@ -143,7 +143,7 @@
 }
 
 .script-list-row.active .script-list-icon {
-  border-color: #00b8fc33;
+  border-color: color-mix(in srgb, var(--accent) 20%, transparent);
   background: #0e2630;
   color: #6edcff;
 }
@@ -189,7 +189,7 @@
   padding: 5px;
   border: 1px solid #ffffff16;
   border-radius: 8px;
-  background: #1b1c20;
+  background: var(--surface-low);
   box-shadow: var(--shadow-menu);
   animation: runtime-menu-in 120ms var(--ease);
 }
@@ -270,7 +270,7 @@
   width: 29px;
   height: 29px;
   flex-shrink: 0;
-  border: 1px solid #00b8fc26;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
   border-radius: 6px;
   background: #0e2530;
   color: #64d9ff;
@@ -341,7 +341,7 @@
 }
 
 .script-name-input:focus {
-  border-bottom-color: #00b8fc55 !important;
+  border-bottom-color: color-mix(in srgb, var(--accent) 33%, transparent) !important;
 }
 
 .script-subline {
@@ -356,9 +356,9 @@
   align-items: center;
   height: 15px;
   padding: 0 5px;
-  border: 1px solid #00b8fc30;
+  border: 1px solid color-mix(in srgb, var(--accent) 19%, transparent);
   border-radius: 3px;
-  background: #00b8fc0f;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
   color: #7adfff;
   font-size: 7.5px;
   font-weight: 800;
@@ -468,7 +468,7 @@
 }
 
 .code-surface textarea::selection {
-  background: #00b8fc2e;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .code-surface textarea::-webkit-scrollbar {
@@ -548,7 +548,7 @@
 
 .console-indicator.is-running {
   background: var(--accent);
-  box-shadow: 0 0 0 3px #00b8fc1c;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 11%, transparent);
   animation: console-pulse 1.4s ease-in-out infinite;
 }
 
@@ -579,7 +579,7 @@
 }
 
 .console-status.is-running {
-  background: #00b8fc12;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
   color: #7fe4ff;
 }
 
@@ -672,7 +672,7 @@
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  border: 1px solid #00b8fc30;
+  border: 1px solid color-mix(in srgb, var(--accent) 19%, transparent);
   border-radius: 9px;
   background: #0e2530;
   color: #66d9ff;
@@ -768,7 +768,7 @@
 }
 
 .packages-state.is-error {
-  color: #ff9ba3;
+  color: color-mix(in srgb, var(--red) 55%, white);
 }
 
 .packages-state.is-error .secondary-button {
@@ -811,7 +811,7 @@
   place-items: center;
   width: 64px;
   height: 64px;
-  border: 1px solid #00b8fc26;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
   border-radius: 14px;
   background: linear-gradient(180deg, #10232d 0%, #0b1318 100%);
   color: #6fdcff;
@@ -841,7 +841,7 @@
 }
 
 .macro-icon.script-icon {
-  border: 1px solid #00b8fc26;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
   background: #0e2732;
   color: #65d9ff;
 }

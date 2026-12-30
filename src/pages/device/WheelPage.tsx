@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { ChevronRight, GripVertical, Plus, Trash2 } from "lucide-react";
+import { Button, IconButton, Input, SegmentedControl, Slider } from "nori-ui";
 import { FeaturePanel } from "../../components/FeaturePanel";
 import { Select } from "../../components/Select";
 import { WheelActionPicker } from "../../components/WheelActionPicker";
@@ -243,38 +244,27 @@ export function WheelPage() {
 
           <section className="wheel-setting">
             <span className="library-section-title">OPEN AT</span>
-            <div className="wheel-segmented">
-              <button
-                className={wheel.placement === "pointer" ? "active" : ""}
-                onClick={() =>
-                  updateWheel((next) => {
-                    next.placement = "pointer";
-                  })
-                }
-              >
-                Pointer
-              </button>
-              <button
-                className={wheel.placement === "center" ? "active" : ""}
-                onClick={() =>
-                  updateWheel((next) => {
-                    next.placement = "center";
-                  })
-                }
-              >
-                Screen center
-              </button>
-            </div>
+            <SegmentedControl<"pointer" | "center">
+              aria-label="Open at"
+              size="sm"
+              value={wheel.placement === "center" ? "center" : "pointer"}
+              onChange={(placement) =>
+                updateWheel((next) => {
+                  next.placement = placement;
+                })
+              }
+              options={[
+                { value: "pointer", label: "Pointer" },
+                { value: "center", label: "Screen center" },
+              ]}
+            />
           </section>
 
           <section className="wheel-setting">
-            <div className="wheel-setting-row">
-              <span className="library-section-title">WHEEL SIZE</span>
-              <strong>{Math.round(wheel.scale * 100)}%</strong>
-            </div>
-            <input
-              className="wheel-scale"
-              type="range"
+            <Slider
+              label="WHEEL SIZE"
+              showValue
+              formatValue={(value) => `${value}%`}
               min={80}
               max={200}
               step={5}
@@ -284,7 +274,6 @@ export function WheelPage() {
                   next.scale = Number(event.target.value) / 100;
                 })
               }
-              aria-label="Wheel size"
             />
           </section>
 
@@ -389,14 +378,16 @@ export function WheelPage() {
                 </div>
               )}
             </div>
-            <button
-              className="wheel-assign-button"
+            <Button
+              variant="primary"
+              size="sm"
+              fullWidth
               onClick={() =>
                 queueActionOnDevice({ type: "wheel" }, "Macro Wheel", "actions")
               }
             >
               Assign wheel to a button
-            </button>
+            </Button>
           </div>
         </div>
       </FeaturePanel>
@@ -426,41 +417,30 @@ export function WheelPage() {
 
           <div className="wheel-inspector-body">
             <span className="library-section-title">CLASSIFICATION</span>
-            <div className="wheel-segmented three">
-              <button
-                className={kind.type === "empty" ? "active" : ""}
-                onClick={() => setClassification("empty")}
-              >
-                Empty
-              </button>
-              <button
-                className={kind.type === "command" ? "active" : ""}
-                onClick={() => setClassification("command")}
-              >
-                Command
-              </button>
-              <button
-                className={kind.type === "category" ? "active" : ""}
-                onClick={() => setClassification("category")}
-              >
-                Category
-              </button>
-            </div>
+            <SegmentedControl<WheelSliceKind["type"]>
+              aria-label="Slice classification"
+              size="sm"
+              value={kind.type}
+              onChange={setClassification}
+              options={[
+                { value: "empty", label: "Empty" },
+                { value: "command", label: "Command" },
+                { value: "category", label: "Category" },
+              ]}
+            />
 
             {kind.type !== "empty" ? (
               <>
-                <label className="wheel-field">
-                  <span className="library-section-title">DISPLAY LABEL</span>
-                  <input
-                    value={selected.label}
-                    placeholder={kind.type === "category" ? "Category name" : "Action name"}
-                    onChange={(event) =>
-                      updateSelected((slice) => {
-                        slice.label = event.target.value;
-                      })
-                    }
-                  />
-                </label>
+                <Input
+                  label="DISPLAY LABEL"
+                  value={selected.label}
+                  placeholder={kind.type === "category" ? "Category name" : "Action name"}
+                  onChange={(event) =>
+                    updateSelected((slice) => {
+                      slice.label = event.target.value;
+                    })
+                  }
+                />
 
                 {kind.type === "command" ? (
                   <div className="wheel-command">
@@ -482,13 +462,15 @@ export function WheelPage() {
                       <span className="library-section-title">
                         FAN COMMANDS · {kind.commands.length}/16
                       </span>
-                      <button
-                        className="wheel-add-wing"
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        leftIcon={<Plus size={13} />}
                         onClick={addWing}
                         disabled={kind.commands.length >= 16}
                       >
-                        <Plus size={13} /> Add
-                      </button>
+                        Add
+                      </Button>
                     </div>
                     <div className="wheel-wing-list">
                       {kind.commands.map((wing, index) => (
@@ -539,7 +521,9 @@ export function WheelPage() {
                                 })
                               }
                             />
-                            <button
+                            <Button
+                              variant="ghost"
+                              size="sm"
                               className="wheel-wing-action"
                               onClick={() => setPicker({ type: "wing", index })}
                             >
@@ -547,9 +531,11 @@ export function WheelPage() {
                               wing.label.trim() !== actionLabel(wing.action, config)
                                 ? actionLabel(wing.action, config)
                                 : "Change action"}
-                            </button>
+                            </Button>
                           </div>
-                          <button
+                          <IconButton
+                            variant="danger"
+                            size="sm"
                             className="wheel-wing-remove"
                             aria-label={`Remove command ${index + 1}`}
                             title={
@@ -560,7 +546,7 @@ export function WheelPage() {
                             onClick={() => removeWing(index)}
                           >
                             <Trash2 size={13} />
-                          </button>
+                          </IconButton>
                         </div>
                       ))}
                     </div>
@@ -574,20 +560,21 @@ export function WheelPage() {
             ) : (
               <div className="wheel-empty-state">
                 <p>This sector is reserved and empty.</p>
-                <button onClick={() => setClassification("command")}>
+                <Button variant="primary" size="sm" onClick={() => setClassification("command")}>
                   Add a command
-                </button>
+                </Button>
               </div>
             )}
           </div>
 
           {kind.type !== "empty" ? (
             <footer className="wheel-inspector-footer">
-              <button className="wheel-clear" onClick={clearSlice}>
+              <Button variant="secondary" size="sm" onClick={clearSlice}>
                 {kind.type === "command" ? "Clear action" : "Clear category"}
-              </button>
-              <button
-                className="wheel-duplicate"
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
                 onClick={() => {
                   updateWheel((next) => {
                     const source = next.slices[selectedIndex];
@@ -605,7 +592,7 @@ export function WheelPage() {
                 }}
               >
                 Copy to empty slice
-              </button>
+              </Button>
             </footer>
           ) : null}
         </aside>

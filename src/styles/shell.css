@@ -42,7 +42,7 @@
   justify-content: space-between;
   height: var(--topnav-height);
   padding: 0 calc(var(--window-controls-width) + 22px) 0 27px;
-  background: #08090a;
+  background: var(--bg);
   border-bottom: 1px solid #ffffff08;
   flex-shrink: 0;
 }
@@ -137,7 +137,7 @@
   padding: 0 11px 0 13px;
   border: 1px solid #ffffff0a;
   border-radius: 5px;
-  background: #191a1d;
+  background: var(--surface-low);
   color: #d9dadd;
   font-size: 12px;
   font-weight: 600;
@@ -172,10 +172,10 @@
   align-items: center;
   height: 16px;
   padding: 0 5px;
-  border: 1px solid #00b8fc45;
+  border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent);
   border-radius: 3px;
-  background: #00b8fc18;
-  color: #82e0ff;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent-soft);
   font-size: 8px;
   font-weight: 800;
   letter-spacing: 0.09em;
@@ -312,7 +312,7 @@
   overflow: auto;
   padding: 62px 140px 60px 60px;
   background:
-    radial-gradient(circle at 50% 24%, #00b8fc08 0%, transparent 32%),
+    radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--accent) 3%, transparent) 0%, transparent 32%),
     var(--bg);
 }
 
@@ -353,7 +353,7 @@
 
 .view-toggle button.active {
   background: var(--accent);
-  color: #061419;
+  color: var(--nori-on-accent);
 }
 
 .device-collection {
@@ -372,7 +372,7 @@
   height: 492px;
   border: 1px solid #ffffff0b;
   border-radius: var(--radius);
-  background: #17181b;
+  background: var(--surface-low);
   overflow: hidden;
   transition:
     transform 180ms var(--ease),
@@ -393,7 +393,7 @@
 }
 
 .device-card-open:focus-visible {
-  outline: 2px solid #00b8fcb3;
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
   outline-offset: -4px;
   border-radius: var(--radius);
 }
@@ -408,7 +408,7 @@
 
 .device-card:hover {
   transform: translateY(-3px);
-  background: #1b1c20;
+  background: var(--surface-low);
   border-color: #ffffff1c;
 }
 
@@ -457,7 +457,7 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at 50% 48%,
-    var(--card-accent, #00b8fc) 0%,
+    var(--card-accent, var(--accent)) 0%,
     transparent 64%
   );
   opacity: 0.13;
@@ -758,7 +758,7 @@
 }
 
 .profile-name-input:focus {
-  border-bottom-color: #00b8fc66 !important;
+  border-bottom-color: color-mix(in srgb, var(--accent) 40%, transparent) !important;
 }
 
 .profile-detail-actions {
@@ -827,7 +827,7 @@
   padding: 6px;
   border: 1px solid #ffffff14;
   border-radius: 6px;
-  background: #1b1c20;
+  background: var(--surface-low);
   box-shadow: 0 18px 40px #00000080;
 }
 
@@ -928,7 +928,7 @@
   gap: 10px;
   padding: 9px 10px;
   border-radius: var(--radius-xs);
-  background: #1b1c20;
+  background: var(--surface-low);
   border: 1px solid #ffffff0a;
 }
 
@@ -1014,7 +1014,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 3px #00b8fc14;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent);
   flex-shrink: 0;
 }
 
@@ -1208,12 +1208,12 @@
   padding: 12px;
   border: 1px solid #ffffff0d;
   border-radius: var(--radius-xs);
-  background: #1b1c20;
+  background: var(--surface-low);
 }
 
 .application-profile-card.is-active {
-  border-color: #00b8fc4d;
-  background: linear-gradient(180deg, #102027 0%, #1b1c20 100%);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: linear-gradient(180deg, #102027 0%, var(--surface-low) 100%);
 }
 
 .application-profile-body {
@@ -1270,7 +1270,7 @@
 
 .profile-status-badge.is-active {
   background: var(--accent-dim);
-  color: #c8f3ff;
+  color: var(--accent-pale);
 }
 
 .profile-status-badge.is-default {
@@ -1303,8 +1303,8 @@
 }
 
 .mini-action.is-confirming {
-  background: #ff4f5e24;
-  color: #ff9ba3;
+  background: color-mix(in srgb, var(--red) 14%, transparent);
+  color: color-mix(in srgb, var(--red) 55%, white);
 }
 
 .application-profile-rename {

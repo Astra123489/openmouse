@@ -23,6 +23,7 @@ import {
   Terminal,
   Trash2,
 } from "lucide-react";
+import { Button, IconButton } from "nori-ui";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { PythonPackagesModal } from "../components/PythonPackagesModal";
 import { TopNav } from "../components/TopNav";
@@ -523,10 +524,9 @@ export function ScriptsPage() {
               pyperclip. Create a script, press Run to test it, then bind it to a
               mouse button.
             </p>
-            <button className="primary-button" onClick={createNew}>
-              <Plus size={15} />
+            <Button variant="primary" size="md" leftIcon={<Plus size={15} />} onClick={createNew}>
               New script
-            </button>
+            </Button>
             <div className="scripts-empty-note">
               {runtime?.ready
                 ? `${runtime.version} · bundled runtime ready`
@@ -545,10 +545,14 @@ export function ScriptsPage() {
                   SCRIPTS
                   <span className="section-count">{config.scripts.length}</span>
                 </span>
-                <button className="secondary-button compact-button" onClick={createNew}>
-                  <Plus size={13} />
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<Plus size={13} />}
+                  onClick={createNew}
+                >
                   New
-                </button>
+                </Button>
               </div>
               <div className="scripts-list">
                 {config.scripts.map((script) => {
@@ -590,8 +594,9 @@ export function ScriptsPage() {
                         : "Desktop app only"}
                   </span>
                 </div>
-                <button
-                  className="mini-action"
+                <IconButton
+                  variant="ghost"
+                  size="sm"
                   title="Choose Python interpreter"
                   aria-label="Choose Python interpreter"
                   aria-haspopup="menu"
@@ -604,9 +609,10 @@ export function ScriptsPage() {
                   ) : (
                     <Settings2 size={14} />
                   )}
-                </button>
-                <button
-                  className="mini-action"
+                </IconButton>
+                <IconButton
+                  variant="ghost"
+                  size="sm"
                   title="Open scripts folder"
                   aria-label="Open scripts folder"
                   disabled={!runtime?.ready}
@@ -617,7 +623,7 @@ export function ScriptsPage() {
                   }}
                 >
                   <FolderOpen size={14} />
-                </button>
+                </IconButton>
                 {runtimeMenuOpen ? (
                   <div className="python-runtime-menu" role="menu">
                     <button
@@ -705,30 +711,40 @@ export function ScriptsPage() {
                   </div>
                 </div>
                 <div className="script-actions">
-                  <button
-                    className="primary-button script-run-button"
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className="script-run-button"
+                    leftIcon={
+                      running ? <Loader2 size={14} className="spin" /> : <Play size={14} />
+                    }
                     onClick={() => void handleRun()}
                     disabled={running || !runtime?.ready}
                   >
-                    {running ? <Loader2 size={14} className="spin" /> : <Play size={14} />}
                     {running ? "Running" : "Run"}
-                  </button>
+                  </Button>
                   {running ? (
-                    <button
-                      className="icon-button"
+                    <IconButton
+                      variant="default"
+                      size="md"
                       onClick={() => void handleStop()}
                       aria-label="Stop script"
                       title="Stop script"
                     >
                       <Square size={14} />
-                    </button>
+                    </IconButton>
                   ) : null}
-                  <button className="secondary-button" onClick={handleAssign}>
-                    <MousePointerClick size={14} />
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    leftIcon={<MousePointerClick size={14} />}
+                    onClick={handleAssign}
+                  >
                     Assign to button
-                  </button>
-                  <button
-                    className="icon-button"
+                  </Button>
+                  <IconButton
+                    variant="default"
+                    size="md"
                     onClick={() => {
                       if (!draftName.trim()) {
                         notify("Name the script before saving it", "error");
@@ -741,15 +757,16 @@ export function ScriptsPage() {
                     disabled={!dirty || !draftName.trim()}
                   >
                     <Save size={15} />
-                  </button>
-                  <button
-                    className="icon-button danger-icon"
+                  </IconButton>
+                  <IconButton
+                    variant="danger"
+                    size="md"
                     onClick={() => setDeleteOpen(true)}
                     aria-label="Delete script"
                     title="Delete script"
                   >
                     <Trash2 size={15} />
-                  </button>
+                  </IconButton>
                 </div>
               </header>
 
@@ -770,7 +787,9 @@ export function ScriptsPage() {
                   {run ? (
                     <span className="console-time">{formatStartedAt(run.started_at)}</span>
                   ) : null}
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     className="console-clear"
                     disabled={!output || running}
                     onClick={() => {
@@ -779,7 +798,7 @@ export function ScriptsPage() {
                     }}
                   >
                     Clear
-                  </button>
+                  </Button>
                 </header>
                 <pre className="script-console-output" ref={consoleRef}>
                   {output ||

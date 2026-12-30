@@ -1,4 +1,5 @@
 import { Crosshair, LoaderPinwheel, MousePointerClick, Settings, Sun } from "lucide-react";
+import { IconButton } from "nori-ui";
 import type { DeviceTab } from "../lib/types";
 
 interface DeviceRailProps {
@@ -20,26 +21,30 @@ export function DeviceRail({ active, onChange }: DeviceRailProps) {
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <button
+            <IconButton
               key={item.tab}
+              variant="ghost"
+              size="lg"
               className={`rail-button${active === item.tab ? " active" : ""}`}
               aria-label={item.label}
               data-tooltip={item.label}
               onClick={() => onChange(item.tab)}
             >
               <Icon size={22} strokeWidth={1.8} />
-            </button>
+            </IconButton>
           );
         })}
       </div>
-      <button
+      <IconButton
+        variant="ghost"
+        size="lg"
         className={`rail-button rail-settings${active === "settings" ? " active" : ""}`}
         aria-label="Device Settings"
         data-tooltip="Device Settings"
         onClick={() => onChange("settings")}
       >
         <Settings size={22} strokeWidth={1.8} />
-      </button>
+      </IconButton>
     </aside>
   );
 }

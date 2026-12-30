@@ -8,6 +8,10 @@ async function currentWindow() {
   return getCurrentWindow();
 }
 
+function report(action: string, error: unknown) {
+  console.error(`[window] ${action} failed`, error);
+}
+
 export function WindowChrome() {
   const [maximized, setMaximized] = useState(false);
 
@@ -19,12 +23,16 @@ export function WindowChrome() {
       .then(async (window) => {
         const value = await window.isMaximized();
         if (mounted) setMaximized(value);
-        unlisten = await window.onResized(async () => {
-          const next = await window.isMaximized();
-          if (mounted) setMaximized(next);
+        unlisten = await window.onResized(() => {
+          void window
+            .isMaximized()
+            .then((next) => {
+              if (mounted) setMaximized(next);
+            })
+            .catch(() => {});
         });
       })
-      .catch(() => {});
+      .catch((error) => report("init", error));
 
     return () => {
       mounted = false;
@@ -34,7 +42,9 @@ export function WindowChrome() {
 
   const minimize = () => {
     if (!isTauri) return;
-    void currentWindow().then((window) => window.minimize());
+    void currentWindow()
+      .then((window) => window.minimize())
+      .catch((error) => report("minimize", error));
   };
 
   const maximize = () => {
@@ -42,30 +52,40 @@ export function WindowChrome() {
       setMaximized((value) => !value);
       return;
     }
-    void currentWindow().then(async (window) => {
-      await window.toggleMaximize();
-      setMaximized(await window.isMaximized());
-    });
+    void currentWindow()
+      .then(async (window) => {
+        await window.toggleMaximize();
+        setMaximized(await window.isMaximized());
+      })
+      .catch((error) => report("maximize", error));
   };
 
   const close = () => {
     if (!isTauri) return;
-    void currentWindow().then((window) => window.close());
+    void currentWindow()
+      .then((window) => window.close())
+      .catch((error) => report("close", error));
   };
 
   return (
     <div className="window-chrome">
-      <button className="window-control" aria-label="Minimize" onClick={minimize}>
+      <button className="window-control" aria-label="Minimize" title="Minimize" onClick={minimize}>
         <Minus size={12} strokeWidth={2} />
       </button>
       <button
         className="window-control"
         aria-label={maximized ? "Restore" : "Maximize"}
+        title={maximized ? "Restore" : "Maximize"}
         onClick={maximize}
       >
         <Square size={10} strokeWidth={2} />
       </button>
-      <button className="window-control window-control-close" aria-label="Close" onClick={close}>
+      <button
+        className="window-control window-control-close"
+        aria-label="Close"
+        title="Close"
+        onClick={close}
+      >
         <X size={13} strokeWidth={2} />
       </button>
     </div>

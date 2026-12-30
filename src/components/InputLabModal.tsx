@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
-import { MousePointer2, RefreshCw, ScanSearch, Usb, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { MousePointer2, RefreshCw, ScanSearch, Usb } from "lucide-react";
+import { Button, Modal } from "nori-ui";
 import {
   captureRawButton,
   hidUsageLabel,
@@ -38,18 +39,11 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
   const [captureOutcome, setCaptureOutcome] = useState<RawCaptureOutcome | null>(null);
   const [captureError, setCaptureError] = useState<string | null>(null);
   const engineDevice = useAppStore((state) => state.snapshot.devices[0]);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
     setCaptureOutcome(null);
     setCaptureError(null);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeRef.current();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   useEffect(() => {
@@ -100,60 +94,48 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
   const desktopOnly = Boolean(error?.includes("desktop app"));
 
   return (
-    <div className="modal-backdrop input-lab-backdrop" onMouseDown={onClose}>
-      <div
-        className="input-lab-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="input-lab-title"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        <header className="input-lab-head">
-          <div>
-            <div className="panel-eyebrow">INPUT LAB</div>
-            <h2 id="input-lab-title">What Windows can see</h2>
-            <p>
-              Read-only HID inventory. This is the first step before any extra-button
-              remapping; nothing is captured or suppressed here.
-            </p>
-          </div>
-          <div className="input-lab-head-actions">
-            <button
-              className="secondary-button compact-button input-lab-learn-button"
-              onClick={startCapture}
-              disabled={!isTauri || capturing || loading}
-              title={
-                isTauri
-                  ? "Listen for one physical Windows-standard mouse button"
-                  : "Raw Input capture requires the desktop app"
-              }
-            >
-              {capturing ? (
-                <RefreshCw size={13} className="input-lab-spin" />
-              ) : (
-                <ScanSearch size={13} />
-              )}
-              {capturing ? "Listening…" : "Test Raw Input"}
-            </button>
-            <button
-              className="secondary-button compact-button"
-              onClick={() => setReloadKey((value) => value + 1)}
-              disabled={loading || desktopOnly}
-            >
-              <RefreshCw size={13} className={loading ? "input-lab-spin" : undefined} />
-              Scan
-            </button>
-            <button
-              className="icon-button"
-              aria-label="Close input lab"
-              onClick={onClose}
-            >
-              <X size={18} />
-            </button>
-          </div>
-        </header>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="What Windows can see"
+      description="Read-only HID inventory. This is the first step before any extra-button remapping; nothing is captured or suppressed here."
+      size="lg"
+      footer={
+        <div className="input-lab-foot">
+          <span>Raw Input diagnostic · HID++ controls are listed separately</span>
+          <span>No capture is suppressed or remapped</span>
+        </div>
+      }
+    >
+      <div className="input-lab-toolbar">
+        <Button
+          variant="secondary"
+          size="sm"
+          leftIcon={<ScanSearch size={13} />}
+          loading={capturing}
+          onClick={startCapture}
+          disabled={!isTauri || capturing || loading}
+          title={
+            isTauri
+              ? "Listen for one physical Windows-standard mouse button"
+              : "Raw Input capture requires the desktop app"
+          }
+        >
+          {capturing ? "Listening…" : "Test Raw Input"}
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
+          leftIcon={<RefreshCw size={13} />}
+          loading={loading}
+          onClick={() => setReloadKey((value) => value + 1)}
+          disabled={loading || desktopOnly}
+        >
+          Scan
+        </Button>
+      </div>
 
-        <div className="input-lab-body">
+      <div className="input-lab-body">
               {engineDevice ? (
                 <div className="input-lab-engine">
                   <div className="input-lab-engine-head">
@@ -419,13 +401,7 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
               ))}
             </>
           )}
-        </div>
-
-        <footer className="input-lab-foot">
-          <span>Raw Input diagnostic · HID++ controls are listed separately</span>
-          <span>No capture is suppressed or remapped</span>
-        </footer>
       </div>
-    </div>
+    </Modal>
   );
 }

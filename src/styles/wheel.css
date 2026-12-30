@@ -45,7 +45,7 @@
 }
 
 .wheel-setting-row strong {
-  color: #dff7ff;
+  color: var(--accent-pale);
   font-size: 10.5px;
   font-weight: 650;
 }
@@ -58,7 +58,7 @@
   padding: 2px;
   border: 1px solid #ffffff0f;
   border-radius: 6px;
-  background: #17181b;
+  background: var(--surface-low);
 }
 
 .wheel-segmented.three {
@@ -165,13 +165,13 @@
 }
 
 .wheel-slot-row.active {
-  background: #00b8fc14;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .wheel-slot-row.drag-over {
-  background: #00b8fc1f;
-  box-shadow: inset 0 0 0 1px #00b8fc66;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .wheel-slot-grip {
@@ -185,8 +185,8 @@
 }
 
 .wheel-wing.drag-over {
-  border-color: #00b8fc66;
-  background: #00b8fc12;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 
 .wheel-slot-index {
@@ -223,7 +223,7 @@
 }
 
 .wheel-slot-kind.command {
-  background: #00b8fc1a;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: #8fe4ff;
 }
 
@@ -257,8 +257,8 @@
   gap: 5px;
   padding: 4px 8px;
   border-radius: 4px;
-  background: #00b8fc1a;
-  color: #dff7ff;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent-pale);
   font-size: 10px;
   font-weight: 620;
 }
@@ -266,7 +266,7 @@
 .wheel-current-shift {
   padding: 1px 4px;
   border-radius: 3px;
-  background: #ffd54a1f;
+  background: color-mix(in srgb, var(--yellow) 12%, transparent);
   color: #ffd97a;
   font-size: 7px;
   font-weight: 750;
@@ -284,16 +284,16 @@
   width: 100%;
   height: 32px;
   margin-top: 9px;
-  border: 1px solid #00b8fc4d;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: 5px;
-  background: #00b8fc14;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   color: #bcefff;
   font-size: 10px;
   font-weight: 650;
 }
 
 .wheel-assign-button:hover {
-  background: #00b8fc26;
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
   color: #fff;
 }
 
@@ -317,8 +317,8 @@
   gap: 4px;
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 50% 46%, #10161d 0%, #0b0d10 46%, #08090a 72%),
-    #08090a;
+    radial-gradient(circle at 50% 46%, #10161d 0%, #0b0d10 46%, var(--bg) 72%),
+    var(--bg);
   overflow: hidden;
 }
 
@@ -353,16 +353,16 @@
 }
 
 .wheel-inner-slice:focus-visible {
-  stroke: #8feaff;
+  stroke: var(--accent-soft);
   stroke-width: 2;
-  filter: drop-shadow(0 0 8px #00b8fc88);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 53%, transparent));
 }
 
 .wheel-inner-slice.selected {
   fill: #0f5279;
   stroke: #7fe7ff;
   stroke-width: 1.6;
-  filter: drop-shadow(0 0 12px #00b8fc66);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 40%, transparent));
 }
 
 .wheel-inner-slice.empty {
@@ -485,14 +485,14 @@
   border: 1px solid #ffffff10;
   border-bottom-color: #ffffff24;
   border-radius: var(--radius-xs);
-  background: #17181b;
+  background: var(--surface-low);
   color: #eef0f2;
   font-size: 11.5px;
 }
 
 .wheel-field input:focus,
 .wheel-wing-fields input:focus {
-  border-color: #00b8fc66;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   outline: none;
 }
 
@@ -516,7 +516,7 @@
 }
 
 .wheel-action-card:hover {
-  border-color: #00b8fc55;
+  border-color: color-mix(in srgb, var(--accent) 33%, transparent);
   background: #111c22;
 }
 
@@ -556,8 +556,8 @@
 }
 
 .wheel-add-wing:hover:not(:disabled) {
-  background: #00b8fc22;
-  color: #dff7ff;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent-pale);
 }
 
 .wheel-add-wing:disabled {
@@ -624,8 +624,8 @@
 }
 
 .wheel-wing-remove:hover:not(:disabled) {
-  background: #ff4f5e1a;
-  color: #ff9ba3;
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: color-mix(in srgb, var(--red) 55%, white);
 }
 
 .wheel-wing-remove:disabled {
@@ -650,7 +650,7 @@
   padding: 0 10px;
   border: 0;
   border-radius: 4px;
-  background: #00b8fc;
+  background: var(--accent);
   color: #051418;
   font-size: 9px;
   font-weight: 750;
@@ -676,13 +676,13 @@
 }
 
 .wheel-clear:hover {
-  background: #ff4f5e1a;
-  color: #ff9ba3;
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  color: color-mix(in srgb, var(--red) 55%, white);
 }
 
 .wheel-duplicate:hover {
-  background: #00b8fc1f;
-  color: #dff7ff;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-pale);
 }
 
 /* Wheel action picker */
@@ -834,7 +834,7 @@
   padding: 0 11px;
   border: 0;
   border-radius: 4px;
-  background: #00b8fc;
+  background: var(--accent);
   color: #051418;
   font-size: 9px;
   font-weight: 750;

@@ -1,4 +1,4 @@
-import type { AppSettings, LightingSettings, Profile, WheelSettings, WheelSlice } from "./types";
+import type { AppSettings, LightingSettings, Profile, UiSkin, WheelSettings, WheelSlice } from "./types";
 
 export const DESKTOP_APPLICATION_ID = "desktop";
 export const MIN_WHEEL_SLICES = 3;
@@ -37,7 +37,12 @@ export function defaultSettings(): AppSettings {
     close_to_tray: true,
     show_notifications: true,
     script_python_path: null,
+    ui_skin: "unihub",
   };
+}
+
+export function normalizeSkin(value: unknown): UiSkin {
+  return value === "nori" ? "nori" : "unihub";
 }
 
 export function defaultProfile(

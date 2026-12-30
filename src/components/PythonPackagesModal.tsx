@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { AlertTriangle, Loader2, Package, Search, X } from "lucide-react";
+import { Package, Search } from "lucide-react";
+import { Alert, Button, EmptyState, Input, Modal, Spinner } from "nori-ui";
 import {
   isTauri,
   scriptPackages,
@@ -19,8 +19,6 @@ export function PythonPackagesModal({ open, onClose }: PythonPackagesModalProps)
   const [query, setQuery] = useState("");
   const [attempt, setAttempt] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
-  const closeHandler = useRef(onClose);
-  closeHandler.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -51,18 +49,6 @@ export function PythonPackagesModal({ open, onClose }: PythonPackagesModalProps)
     };
   }, [open, attempt]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeHandler.current();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [open]);
-
   const filtered = useMemo(() => {
     if (!data) return [];
     const needle = query.trim().toLowerCase();
@@ -74,109 +60,81 @@ export function PythonPackagesModal({ open, onClose }: PythonPackagesModalProps)
     );
   }, [data, query]);
 
-  if (!open) return null;
-
-  return createPortal(
-    <div
-      className="packages-overlay"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="packages-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Python packages"
-      >
-        <header className="packages-header">
-          <div className="packages-title-row">
-            <span className="packages-mark" aria-hidden="true">
-              <Package size={17} />
-            </span>
-            <div>
-              <h3>Python packages</h3>
-              <p>
-                {data
-                  ? `${data.custom ? "Custom interpreter" : "Bundled with UniHub"}${
-                      data.version ? ` · ${data.version}` : ""
-                    }`
-                  : "Reading the active interpreter"}
-              </p>
-            </div>
-          </div>
-          <button
-            className="icon-button"
-            aria-label="Close packages"
-            onClick={onClose}
-          >
-            <X size={16} />
-          </button>
-        </header>
-
-        <div className="packages-path" title={data?.interpreter}>
-          {data?.interpreter ?? " "}
-        </div>
-
-        <label className="search-field packages-search">
-          <Search size={14} />
-          <input
-            ref={searchRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search installed packages"
-            disabled={!data}
-          />
-          {query ? (
-            <button aria-label="Clear package search" onClick={() => setQuery("")}>
-              <X size={13} />
-            </button>
-          ) : null}
-        </label>
-
-        <div className="packages-list">
-          {loading ? (
-            <div className="packages-state">
-              <Loader2 size={16} className="spin" />
-              Reading installed distributions…
-            </div>
-          ) : error ? (
-            <div className="packages-state is-error">
-              <AlertTriangle size={17} />
-              <span>{error}</span>
-              {isTauri ? (
-                <button
-                  className="secondary-button compact-button"
-                  onClick={() => setAttempt((value) => value + 1)}
-                >
-                  Retry
-                </button>
-              ) : null}
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="packages-state">
-              {query ? `No packages match “${query}”.` : "No packages found."}
-            </div>
-          ) : (
-            filtered.map((entry) => (
-              <div className="package-row" key={`${entry.name}-${entry.version}`}>
-                <span className="package-name">{entry.name}</span>
-                <span className="package-version">{entry.version || "—"}</span>
-              </div>
-            ))
-          )}
-        </div>
-
-        <footer className="packages-footer">
-          <span>
-            {data ? `${data.packages.length} installed distributions` : ""}
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={
+        <span className="packages-title-row">
+          <span className="packages-mark" aria-hidden="true">
+            <Package size={17} />
           </span>
+          Python packages
+        </span>
+      }
+      description={
+        data
+          ? `${data.custom ? "Custom interpreter" : "Bundled with UniHub"}${
+              data.version ? ` · ${data.version}` : ""
+            }`
+          : "Reading the active interpreter"
+      }
+      size="md"
+      footer={
+        <div className="packages-footer">
+          <span>{data ? `${data.packages.length} installed distributions` : ""}</span>
           <span className="packages-helper-note">
             Python standard library and <code>unihub</code> helper included
           </span>
-        </footer>
+        </div>
+      }
+    >
+      <div className="packages-path" title={data?.interpreter}>
+        {data?.interpreter ?? " "}
       </div>
-    </div>,
-    document.body,
+
+      <Input
+        ref={searchRef}
+        leftIcon={<Search size={14} />}
+        clearable
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search installed packages"
+        aria-label="Search installed packages"
+        disabled={!data}
+      />
+
+      <div className="packages-list">
+        {loading ? (
+          <div className="packages-state">
+            <Spinner size="sm" label="Reading installed distributions" />
+            Reading installed distributions…
+          </div>
+        ) : error ? (
+          <Alert tone="danger" title="Could not read installed packages">
+            <div className="packages-error-row">
+              <span>{error}</span>
+              {isTauri ? (
+                <Button variant="secondary" size="sm" onClick={() => setAttempt((value) => value + 1)}>
+                  Retry
+                </Button>
+              ) : null}
+            </div>
+          </Alert>
+        ) : filtered.length === 0 ? (
+          <EmptyState
+            size="sm"
+            title={query ? `No packages match “${query}”.` : "No packages found."}
+          />
+        ) : (
+          filtered.map((entry) => (
+            <div className="package-row" key={`${entry.name}-${entry.version}`}>
+              <span className="package-name">{entry.name}</span>
+              <span className="package-version">{entry.version || "—"}</span>
+            </div>
+          ))
+        )}
+      </div>
+    </Modal>
   );
 }

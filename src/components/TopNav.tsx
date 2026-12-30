@@ -1,12 +1,17 @@
 import { Settings } from "lucide-react";
+import { IconButton, Tabs } from "nori-ui";
 import { useAppStore } from "../store/useAppStore";
 import { BrandMark } from "./BrandMark";
 import { ProfileSwitcher } from "./ProfileSwitcher";
+
+type PrimaryTab = "devices" | "profiles" | "scripts";
 
 export function TopNav() {
   const route = useAppStore((state) => state.route);
   const navigate = useAppStore((state) => state.navigate);
   const setAppSettingsOpen = useAppStore((state) => state.setAppSettingsOpen);
+  const active: PrimaryTab =
+    route.name === "profiles" ? "profiles" : route.name === "scripts" ? "scripts" : "devices";
 
   return (
     <header className="top-nav" data-tauri-drag-region>
@@ -15,35 +20,33 @@ export function TopNav() {
           <BrandMark />
         </button>
         <nav className="primary-nav" aria-label="Primary">
-          <button
-            className={`primary-nav-item${route.name === "home" || route.name === "device" ? " active" : ""}`}
-            onClick={() => navigate({ name: "home" })}
-          >
-            Devices
-          </button>
-          <button
-            className={`primary-nav-item${route.name === "profiles" ? " active" : ""}`}
-            onClick={() => navigate({ name: "profiles" })}
-          >
-            Profiles
-          </button>
-          <button
-            className={`primary-nav-item${route.name === "scripts" ? " active" : ""}`}
-            onClick={() => navigate({ name: "scripts", scriptId: null })}
-          >
-            Scripts
-          </button>
+          <Tabs<PrimaryTab>
+            aria-label="Primary"
+            value={active}
+            onValueChange={(next) => {
+              if (next === "devices") navigate({ name: "home" });
+              else if (next === "profiles") navigate({ name: "profiles" });
+              else navigate({ name: "scripts", scriptId: null });
+            }}
+            items={[
+              { value: "devices", label: "Devices" },
+              { value: "profiles", label: "Profiles" },
+              { value: "scripts", label: "Scripts" },
+            ]}
+          />
         </nav>
       </div>
       <div className="top-nav-right">
         <ProfileSwitcher />
-        <button
-          className="icon-button top-nav-settings"
+        <IconButton
+          variant="ghost"
+          size="md"
+          className="top-nav-settings"
           aria-label="Settings"
           onClick={() => setAppSettingsOpen(true)}
         >
           <Settings size={18} />
-        </button>
+        </IconButton>
       </div>
     </header>
   );

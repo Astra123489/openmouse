@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, Info, RotateCcw, ScanSearch, ShieldCheck } from "lucide-react";
+import { KeyValueGrid, SettingsRow, type KeyValueEntry } from "nori-ui";
 import { InputLabModal } from "../../components/InputLabModal";
 import { OnboardSlotModal } from "../../components/OnboardSlotModal";
 import { DeviceMouseArt } from "../../components/DeviceMouseArt";
@@ -25,6 +26,32 @@ export function DeviceSettingsPage() {
 
   const capabilities = device.capabilities;
   const dpiRange = capabilities.dpi_range;
+  const infoEntries: KeyValueEntry[] = [
+    { key: "Manufacturer", value: device.vendor },
+    { key: "Connection", value: device.transport },
+    {
+      key: "USB identifier",
+      value: `${device.vendor_id.toString(16).toUpperCase().padStart(4, "0")}:${device.product_id.toString(16).toUpperCase().padStart(4, "0")}`,
+      mono: true,
+    },
+    { key: "Protocol", value: capabilities.hidpp ? "Logitech HID++ 2.0" : "Standard HID" },
+    { key: "Buttons", value: `${device.controls.length} programmable controls` },
+  ];
+  if (dpiRange) {
+    infoEntries.push({
+      key: "DPI range",
+      value: `${dpiRange.min}–${dpiRange.max} (${dpiRange.step} DPI steps)`,
+    });
+  }
+  if (capabilities.report_rates_hz.length) {
+    infoEntries.push({ key: "Report rates", value: `${capabilities.report_rates_hz.join(" / ")} Hz` });
+  }
+  if (device.lighting_zones.length) {
+    infoEntries.push({
+      key: "Lighting zones",
+      value: device.lighting_zones.map((zone) => zone.label).join(", "),
+    });
+  }
 
   return (
     <div className="settings-full">
@@ -57,81 +84,49 @@ export function DeviceSettingsPage() {
       <div className="settings-columns">
         <section className="settings-info-block">
           <div className="panel-eyebrow">DEVICE INFORMATION</div>
-          <dl className="info-list">
-            <div>
-              <dt>Manufacturer</dt>
-              <dd>{device.vendor}</dd>
-            </div>
-            <div>
-              <dt>Connection</dt>
-              <dd>{device.transport}</dd>
-            </div>
-            <div>
-              <dt>USB identifier</dt>
-              <dd>
-                {device.vendor_id.toString(16).toUpperCase().padStart(4, "0")}:
-                {device.product_id.toString(16).toUpperCase().padStart(4, "0")}
-              </dd>
-            </div>
-            <div>
-              <dt>Protocol</dt>
-              <dd>{capabilities.hidpp ? "Logitech HID++ 2.0" : "Standard HID"}</dd>
-            </div>
-            <div>
-              <dt>Buttons</dt>
-              <dd>{device.controls.length} programmable controls</dd>
-            </div>
-            {dpiRange ? (
-              <div>
-                <dt>DPI range</dt>
-                <dd>
-                  {dpiRange.min}–{dpiRange.max} ({dpiRange.step} DPI steps)
-                </dd>
-              </div>
-            ) : null}
-            {capabilities.report_rates_hz.length ? (
-              <div>
-                <dt>Report rates</dt>
-                <dd>{capabilities.report_rates_hz.join(" / ")} Hz</dd>
-              </div>
-            ) : null}
-            {device.lighting_zones.length ? (
-              <div>
-                <dt>Lighting zones</dt>
-                <dd>{device.lighting_zones.map((zone) => zone.label).join(", ")}</dd>
-              </div>
-            ) : null}
-          </dl>
+          <div className="settings-info-grid">
+            <KeyValueGrid entries={infoEntries} aria-label="Device information" />
+          </div>
         </section>
 
         <section className="settings-info-block">
           <div className="panel-eyebrow">PROFILE BEHAVIOUR</div>
-          <div className="setting-row">
-            <div>
-              <div className="setting-title">Lock active profile</div>
-              <div className="setting-caption">Stop applications from switching profiles.</div>
-            </div>
-            <Toggle checked={profileLocked} onChange={() => toggleProfileLock()} label="Lock active profile" />
-          </div>
-          <div className="setting-row">
-            <div>
-              <div className="setting-title">Active profile</div>
-              <div className="setting-caption">{profile.name}</div>
-            </div>
-            <button className="secondary-button compact-button" onClick={() => navigate({ name: "profiles" })}>
-              Manage
-            </button>
-          </div>
-          <div className="setting-row">
-            <div>
-              <div className="setting-title">Assignments</div>
-              <div className="setting-caption">
-                {Object.keys(profile.assignments.default_layer).length} custom bindings
-              </div>
-            </div>
-            <button className="secondary-button compact-button" onClick={() => setDeviceTab("assignments")}>
-              Edit
-            </button>
+          <div className="settings-rows">
+            <SettingsRow
+              title="Lock active profile"
+              description="Stop applications from switching profiles."
+              control={
+                <Toggle
+                  checked={profileLocked}
+                  onChange={() => toggleProfileLock()}
+                  label="Lock active profile"
+                />
+              }
+            />
+            <SettingsRow
+              title="Active profile"
+              description={profile.name}
+              control={
+                <button
+                  className="secondary-button compact-button"
+                  onClick={() => navigate({ name: "profiles" })}
+                >
+                  Manage
+                </button>
+              }
+            />
+            <SettingsRow
+              title="Assignments"
+              description={`${Object.keys(profile.assignments.default_layer).length} custom bindings`}
+              control={
+                <button
+                  className="secondary-button compact-button"
+                  onClick={() => setDeviceTab("assignments")}
+                >
+                  Edit
+                </button>
+              }
+            />
           </div>
 
           <div className="panel-eyebrow settings-sub-heading">RESET</div>
@@ -141,20 +136,20 @@ export function DeviceSettingsPage() {
           </button>
 
           <div className="panel-eyebrow settings-sub-heading">ONBOARD MEMORY</div>
-          <div className="setting-row">
-            <div>
-              <div className="setting-title">Save profile to mouse</div>
-              <div className="setting-caption">
-                Store {profile.name}'s button assignments in an onboard slot.
-              </div>
-            </div>
-            <button
-              className="secondary-button compact-button"
-              onClick={() => setOnboardOpen(true)}
-              disabled={!snapshot.devices.length}
-            >
-              Choose slot
-            </button>
+          <div className="settings-rows">
+            <SettingsRow
+              title="Save profile to mouse"
+              description={`Store ${profile.name}'s button assignments in an onboard slot.`}
+              control={
+                <button
+                  className="secondary-button compact-button"
+                  onClick={() => setOnboardOpen(true)}
+                  disabled={!snapshot.devices.length}
+                >
+                  Choose slot
+                </button>
+              }
+            />
           </div>
           <div className="settings-note">
             <ShieldCheck size={13} />
@@ -163,20 +158,20 @@ export function DeviceSettingsPage() {
           </div>
 
           <div className="panel-eyebrow settings-sub-heading">INPUT LAB</div>
-          <div className="setting-row">
-            <div>
-              <div className="setting-title">Inspect HID inputs</div>
-              <div className="setting-caption">
-                Read-only inventory of what Windows and HID declare.
-              </div>
-            </div>
-            <button
-              className="secondary-button compact-button"
-              onClick={() => setInputLabOpen(true)}
-            >
-              <ScanSearch size={13} />
-              Inspect
-            </button>
+          <div className="settings-rows">
+            <SettingsRow
+              title="Inspect HID inputs"
+              description="Read-only inventory of what Windows and HID declare."
+              control={
+                <button
+                  className="secondary-button compact-button"
+                  onClick={() => setInputLabOpen(true)}
+                >
+                  <ScanSearch size={13} />
+                  Inspect
+                </button>
+              }
+            />
           </div>
           <div className="settings-note">
             <Info size={13} />

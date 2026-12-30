@@ -30,10 +30,15 @@ function App() {
   const init = useAppStore((state) => state.init);
   const ready = useAppStore((state) => state.ready);
   const route = useAppStore((state) => state.route);
+  const skin = useAppStore((state) => state.config.settings.ui_skin);
 
   useEffect(() => {
     void init();
   }, [init]);
+
+  useEffect(() => {
+    document.documentElement.dataset.skin = skin === "nori" ? "nori" : "unihub";
+  }, [skin]);
 
   useEffect(() => {
     if (!isTauri) return;

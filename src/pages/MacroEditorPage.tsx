@@ -21,6 +21,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import { Button, IconButton } from "nori-ui";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { keyFromEvent, modifierFromEvent } from "../lib/commands";
 import { isTauri } from "../lib/hardware";
@@ -440,15 +441,16 @@ export function MacroEditorPage() {
     return (
       <div className="macro-empty">
         <p>That macro no longer exists.</p>
-        <button
-          className="primary-button"
+        <Button
+          variant="primary"
+          size="md"
           onClick={() => {
             setAssignmentTab("macros");
             openDevice("assignments");
           }}
         >
           Back to macros
-        </button>
+        </Button>
       </div>
     );
   }
@@ -804,13 +806,15 @@ export function MacroEditorPage() {
         />
       ) : null}
       <header className="macro-header" data-tauri-drag-region>
-        <button
+        <IconButton
+          variant="ghost"
+          size="lg"
           className="back-button"
           aria-label="Back to assignments"
           onClick={requestLeave}
         >
           <ArrowLeft size={22} />
-        </button>
+        </IconButton>
         <input
           className="macro-title-input"
           value={draft.name}
@@ -821,13 +825,14 @@ export function MacroEditorPage() {
         />
         {dirty ? <span className="unsaved-dot" title="Unsaved changes" /> : null}
         <div className="macro-header-actions">
-          <button
-            className="icon-button danger-icon"
+          <IconButton
+            variant="danger"
+            size="md"
             aria-label="Delete macro"
             onClick={() => setDeleteConfirmOpen(true)}
           >
             <Trash2 size={16} />
-          </button>
+          </IconButton>
         </div>
       </header>
 
@@ -956,13 +961,15 @@ export function MacroEditorPage() {
 
         {recording ? (
           <div className="macro-toolbar">
-            <button
+            <Button
+              variant="danger"
+              size="sm"
               className="macro-tool macro-recording"
+              leftIcon={<span className="macro-record-dot" />}
               onClick={() => stopRecordingRef.current()}
             >
-              <span className="macro-record-dot" />
               Stop recording
-            </button>
+            </Button>
             <span className="macro-shortcut-hint">Press Esc to stop</span>
           </div>
         ) : null}
@@ -1030,9 +1037,14 @@ export function MacroEditorPage() {
           <div className="macro-inspector">
             <div className="macro-inspector-title">
               <span>{inspectorTitle(selected)}</span>
-              <button aria-label="Close inspector" onClick={() => setSelectedStep(null)}>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Close inspector"
+                onClick={() => setSelectedStep(null)}
+              >
                 <X size={14} />
-              </button>
+              </IconButton>
             </div>
 
             {selected.event.type === "mouse_move" || selected.event.type === "wheel" ? (
@@ -1093,13 +1105,15 @@ export function MacroEditorPage() {
                   }
                   placeholder="Application path"
                 />
-                <button
+                <Button
+                  variant="secondary"
+                  size="sm"
                   className="browse-action"
+                  leftIcon={<FolderOpen size={13} />}
                   onClick={() => void chooseLaunchPath(selectedStep as number)}
                 >
-                  <FolderOpen size={13} />
                   Browse
-                </button>
+                </Button>
               </div>
             ) : null}
 
@@ -1164,29 +1178,43 @@ export function MacroEditorPage() {
             </div>
 
             <div className="macro-inspector-actions">
-              <button onClick={() => moveStep(selectedStep as number, -1)} disabled={selectedStep === 0}>
-                <ArrowLeft size={14} />
+              <Button
+                variant="ghost"
+                size="sm"
+                leftIcon={<ArrowLeft size={14} />}
+                onClick={() => moveStep(selectedStep as number, -1)}
+                disabled={selectedStep === 0}
+              >
                 Move left
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                rightIcon={<ArrowRight size={14} />}
                 onClick={() => moveStep(selectedStep as number, 1)}
                 disabled={selectedStep === steps.length - 1}
               >
                 Move right
-                <ArrowRight size={14} />
-              </button>
-              <button className="danger-text" onClick={() => removeStep(selectedStep as number)}>
-                <Trash2 size={14} />
+              </Button>
+              <Button
+                variant="danger"
+                size="sm"
+                className="danger-text"
+                leftIcon={<Trash2 size={14} />}
+                onClick={() => removeStep(selectedStep as number)}
+              >
                 Delete
-              </button>
+              </Button>
             </div>
           </div>
         ) : null}
       </main>
 
       <footer className="macro-footer">
-        <button
-          className="secondary-button macro-reset"
+        <Button
+          variant="secondary"
+          size="md"
+          className="macro-reset"
           onClick={() => {
             if (!source) return;
             setDraft(structuredClone(source));
@@ -1198,11 +1226,16 @@ export function MacroEditorPage() {
           disabled={!dirty}
         >
           RESET
-        </button>
-        <button className="primary-button macro-save" onClick={save}>
-          <Save size={15} />
+        </Button>
+        <Button
+          variant="primary"
+          size="md"
+          className="macro-save"
+          leftIcon={<Save size={15} />}
+          onClick={save}
+        >
           SAVE
-        </button>
+        </Button>
       </footer>
 
       <ConfirmDialog
@@ -1224,37 +1257,22 @@ export function MacroEditorPage() {
         }}
       />
 
-      {leaveConfirmOpen ? (
-        <div
-          className="macro-confirm-overlay"
-          onClick={() => setLeaveConfirmOpen(false)}
-        >
-          <div
-            className="macro-confirm-dialog"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <h3>Discard unsaved changes?</h3>
-            <p>Your changes to “{draft.name}” will be lost.</p>
-            <div className="macro-confirm-actions">
-              <button
-                className="secondary-button compact-button"
-                onClick={() => setLeaveConfirmOpen(false)}
-              >
-                Keep editing
-              </button>
-              <button
-                className="danger-button compact-button"
-                onClick={() => {
-                  setLeaveConfirmOpen(false);
-                  leaveEditor();
-                }}
-              >
-                Discard &amp; leave
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <ConfirmDialog
+        open={leaveConfirmOpen}
+        title="Discard unsaved changes?"
+        description={
+          <>
+            Your changes to <strong>{draft.name}</strong> will be lost.
+          </>
+        }
+        confirmLabel="Discard & leave"
+        cancelLabel="Keep editing"
+        onCancel={() => setLeaveConfirmOpen(false)}
+        onConfirm={() => {
+          setLeaveConfirmOpen(false);
+          leaveEditor();
+        }}
+      />
     </div>
   );
 }

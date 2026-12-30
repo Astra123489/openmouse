@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { Cable, Grid2X2, List, MousePointer2 } from "lucide-react";
+import { SegmentedControl } from "nori-ui";
 import { DeviceMouseArt } from "../components/DeviceMouseArt";
 import { TopNav } from "../components/TopNav";
 import { deviceArtFor } from "../lib/deviceArt";
@@ -40,22 +41,16 @@ export function HomePage() {
       <TopNav />
       <main className="home-main">
         <div className="home-toolbar">
-          <div className="view-toggle" role="group" aria-label="Device layout">
-            <button
-              className={layout === "grid" ? "active" : ""}
-              aria-label="Grid view"
-              onClick={() => setLayout("grid")}
-            >
-              <Grid2X2 size={15} />
-            </button>
-            <button
-              className={layout === "list" ? "active" : ""}
-              aria-label="List view"
-              onClick={() => setLayout("list")}
-            >
-              <List size={16} />
-            </button>
-          </div>
+          <SegmentedControl<"grid" | "list">
+            aria-label="Device layout"
+            size="sm"
+            value={layout}
+            onChange={setLayout}
+            options={[
+              { value: "grid", label: "Grid", icon: <Grid2X2 size={14} /> },
+              { value: "list", label: "List", icon: <List size={14} /> },
+            ]}
+          />
         </div>
 
         <div className={`device-collection device-collection-${layout}`}>
