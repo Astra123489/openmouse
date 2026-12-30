@@ -1,0 +1,448 @@
+/* Nori UI — ScrollArea, SplitPane, Toolbar, StatusBar, TitleBar, Sidebar, FileDropzone */
+
+/* ScrollArea (hover/scroll-only overlay scrollbar) */
+.nori-scrollarea {
+  position: relative;
+  overflow: hidden;
+}
+
+.nori-scrollarea__viewport {
+  width: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.nori-scrollarea__viewport::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.nori-scrollarea__viewport:focus-visible {
+  outline: 1px solid var(--nori-field-focus);
+  outline-offset: -1px;
+}
+
+.nori-scrollarea__thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 5px;
+  border-radius: var(--nori-radius-full);
+  background: rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.nori-scrollarea__thumb[data-visible='true'] {
+  opacity: 1;
+}
+
+/* SplitPane */
+.nori-split {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+}
+
+.nori-split--horizontal { flex-direction: row; }
+.nori-split--vertical { flex-direction: column; }
+
+.nori-split__pane {
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.nori-split__pane--second {
+  flex: 1 1 auto;
+}
+
+/* SplitPane divider: clean hairline at rest; #7 recessed groove + pill knob appears only while
+   the divider is hovered, keyboard-focused or actively being dragged. */
+.nori-split__divider {
+  position: relative;
+  flex: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.nori-split--vertical .nori-split__divider {
+  cursor: row-resize;
+}
+
+.nori-split__divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--nori-border);
+  opacity: 1;
+  transition: opacity var(--nori-duration-fast) ease;
+}
+
+.nori-split__divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #070807, #101210 50%, #070807);
+  box-shadow: inset 1px 0 0 #2c302b, inset -1px 0 0 #2c302b;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--nori-duration-fast) ease;
+}
+
+.nori-split--vertical .nori-split__divider::before {
+  left: 0;
+  right: 0;
+  bottom: auto;
+  top: 50%;
+  width: auto;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.nori-split--vertical .nori-split__divider::after {
+  top: 50%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 10px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #070807, #101210 50%, #070807);
+  box-shadow: inset 0 1px 0 #2c302b, inset 0 -1px 0 #2c302b;
+}
+
+.nori-split__grip {
+  position: relative;
+  z-index: 1;
+  width: 4px;
+  height: 22px;
+  border-radius: 99px;
+  background: #acafab;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--nori-duration-fast) ease, background-color var(--nori-duration-fast) ease;
+}
+
+.nori-split--vertical .nori-split__grip {
+  width: 22px;
+  height: 4px;
+}
+
+.nori-split__divider:hover::before,
+.nori-split__divider:focus-visible::before,
+.nori-split__divider--active::before {
+  opacity: 0;
+}
+
+.nori-split__divider:hover::after,
+.nori-split__divider:focus-visible::after,
+.nori-split__divider--active::after {
+  opacity: 1;
+}
+
+.nori-split__divider:hover .nori-split__grip,
+.nori-split__divider:focus-visible .nori-split__grip,
+.nori-split__divider--active .nori-split__grip {
+  opacity: 1;
+}
+
+.nori-split__divider:hover .nori-split__grip,
+.nori-split__divider--active .nori-split__grip {
+  background: var(--nori-accent);
+}
+
+.nori-split__divider:focus-visible {
+  outline: 2px solid var(--nori-accent-soft);
+  outline-offset: -2px;
+}
+
+/* Toolbar & StatusBar */
+.nori-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--nori-panel);
+  border-bottom: 1px solid var(--nori-border-subtle);
+}
+
+.nori-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 28px;
+  padding: 0 12px;
+  background: var(--nori-bg);
+  border-top: 1px solid var(--nori-border-subtle);
+  color: var(--nori-text-muted);
+  font-family: var(--nori-font-sans);
+  font-size: 11px;
+  font-weight: var(--nori-weight-regular);
+}
+
+.nori-statusbar__side {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* TitleBar (frameless Tauri/Electron window chrome) */
+.nori-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  background: var(--nori-bg);
+  border-bottom: 1px solid var(--nori-border-subtle);
+  color: var(--nori-text);
+  font-family: var(--nori-font-sans);
+  user-select: none;
+}
+
+.nori-titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  min-width: 0;
+}
+
+.nori-titlebar__icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nori-titlebar__title {
+  font-size: 12.5px;
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text);
+  white-space: nowrap;
+}
+
+.nori-titlebar__version {
+  font-size: 11px;
+  font-weight: var(--nori-weight-regular);
+  color: var(--nori-text-muted);
+}
+
+.nori-titlebar__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.nori-titlebar__actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.nori-titlebar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nori-text-muted);
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+.nori-titlebar__btn:hover {
+  background: var(--nori-raised);
+  color: var(--nori-text-strong);
+}
+
+.nori-titlebar__btn--close:hover {
+  background: var(--nori-danger);
+  color: var(--nori-white);
+}
+
+/* Sidebar */
+.nori-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 216px;
+  background: var(--nori-surface);
+  border-right: 1px solid var(--nori-border-subtle);
+  padding: 12px 10px;
+  gap: 12px;
+  font-family: var(--nori-font-sans);
+}
+
+.nori-sidebar__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.nori-sidebar__section {
+  padding: 12px 10px 4px;
+  font-size: 10.5px;
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-muted);
+}
+
+.nori-sidebar__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--nori-text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: var(--nori-weight-regular);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--nori-duration-fast) ease, color var(--nori-duration-fast) ease;
+}
+
+.nori-sidebar__item:hover:not(:disabled) {
+  background: var(--nori-raised);
+  color: var(--nori-text-strong);
+}
+
+.nori-sidebar__item--active {
+  background: var(--nori-accent-tint);
+  color: var(--nori-accent-soft);
+  font-weight: var(--nori-weight-medium);
+}
+
+.nori-sidebar__item--active:hover:not(:disabled) {
+  background: var(--nori-accent-tint);
+  color: var(--nori-accent-soft);
+}
+
+.nori-sidebar__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nori-sidebar__item-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.nori-sidebar__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.nori-sidebar__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nori-sidebar__badge {
+  font-size: 11px;
+  color: var(--nori-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nori-sidebar__footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--nori-border-subtle);
+}
+
+/* FileDropzone */
+.nori-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  padding: 28px 20px;
+  border-radius: var(--nori-radius-2xl);
+  corner-shape: squircle;
+  border: 1.5px dashed var(--nori-border-strong);
+  background: var(--nori-panel);
+  color: var(--nori-text-muted);
+  font-family: var(--nori-font-sans);
+  cursor: pointer;
+  transition: border-color var(--nori-duration-fast) ease, background-color var(--nori-duration-fast) ease;
+}
+
+.nori-dropzone:hover:not(.nori-dropzone--disabled) {
+  border-color: var(--nori-field-focus);
+  background: color-mix(in srgb, var(--nori-white) 3%, var(--nori-panel));
+}
+
+.nori-dropzone--active {
+  border-style: solid;
+  border-color: var(--nori-accent);
+  background: color-mix(in srgb, var(--nori-accent) 10%, var(--nori-panel));
+}
+
+.nori-dropzone--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nori-dropzone:focus-visible {
+  outline: 2px solid var(--nori-accent-soft);
+  outline-offset: 3px;
+}
+
+.nori-dropzone__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  corner-shape: squircle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nori-raised);
+  color: var(--nori-accent-soft);
+  margin-bottom: 2px;
+}
+
+.nori-dropzone__label {
+  font-size: 13px;
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text);
+}
+
+.nori-dropzone__desc {
+  font-size: 11.5px;
+  color: var(--nori-text-muted);
+  max-width: 360px;
+  line-height: 1.5;
+}

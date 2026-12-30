@@ -23,6 +23,11 @@ Line-delimited JSON over a Windows named pipe. The driver is the server and stay
 | `get_state` | – | Request full snapshot: detected devices, active profile, hook health |
 | `select_profile` | `device_id`, `profile_id` | Switch active profile for a detected device |
 | `set_suspended` | `suspended: bool` | Suspend hooks and release held keys (panic/latch) |
+| `get_config` | – | Fetch full persisted configuration as JSON |
+| `set_profile_locked` | `locked: bool` | Lock active profile against foreground auto-switch |
+| `update_config` | `config` | Validate, persist and sync configuration to the engine |
+| `device_command` | `device_id`, `command`, `value` | Execute a hardware command (safe `codec_pending` when unverified) |
+| `simulate_hook_loss` | – | **Test-only**; rejected unless `HY4FLASH_TEST_HOOK_LOSS=1` was set at driver startup. Posts `WM_QUIT` to the hook thread to verify watchdog recovery |
 | `ping` | – | Liveness check |
 
 ## Server → Client
@@ -33,6 +38,8 @@ Line-delimited JSON over a Windows named pipe. The driver is the server and stay
 | `state` | `devices`, `active_profile_id`, `health` | Full snapshot |
 | `devices_changed` | `devices` | Hotplug arrival/removal or capability change |
 | `hook_health` | `health` | Periodic telemetry (1 s) and watchdog events |
+| `config` | `config` | Configuration snapshot |
+| `device_result` | `device_id`, `command`, `data` | Result of a `device_command` |
 | `pong` | – | Heartbeat reply |
 | `error` | `code`, `message` | Structured failure |
 

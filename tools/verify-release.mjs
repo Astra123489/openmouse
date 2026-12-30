@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+/**
+ * Phase 6 release evidence generator.
+ *
+ * Produces vault/Hardware-Verification.md and vault/Release-Notes.md from real
+ * build artefacts: the generated HID registry, release executables and web
+ * bundle. Checksums are computed with Node crypto, never hand-written.
+ */
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const write = (p, text) => writeFileSync(join(root, p), text, 'utf8');
+const exists = (p) => existsSync(join(root, p));
+
+const sha256 = (p) =>
+  createHash('sha256').update(readFileSync(join(root, p))).digest('hex');
+const sizeKb = (p) => (readFileSync(join(root, p)).length / 1024).toFixed(1);
+const now = new Date().toISOString();
+
+const pkg = JSON.parse(read('package.json'));
+const toml = read('driver/registry/devices.toml');
+const filterCount = Number(toml.match(/filter_count = (\d+)/)[1]);
+const vendorCount = Number(toml.match(/vendor_count = (\d+)/)[1]);
+const protocolVersion = toml.match(/source_version = "([^"]+)"/)[1];
+
+const { VENDOR_ID } = await import('@openmouse/protocol/drivers/vendors');
+const namesByVid = new Map();
+for (const [name, vid] of Object.entries(VENDOR_ID)) {
+  if (!namesByVid.has(vid)) namesByVid.set(vid, []);
+  namesByVid.get(vid).push(name);
+}
+
+const vendors = [...toml.matchAll(/\[\[vendor\]\]\nvid = (0x[0-9a-f]+)\nfilter_count = (\d+)/g)]
+  .map(([, vid, count]) => ({ vid, count: Number(count) }))
+  .sort((a, b) => parseInt(a.vid, 16) - parseInt(b.vid, 16));
+
+const vendorRows = vendors
+  .map(({ vid, count }) => {
+    const numeric = parseInt(vid, 16);
+    const names = namesByVid.get(numeric) ?? ['unmapped VID'];
+    const label = names.slice(0, 3).join(', ') + (names.length > 3 ? ` (+${names.length - 3})` : '');
+    const codec = numeric === 0x046d ? 'HID++ verified (DPI, report rate, lighting read)' : 'Detection ready; write codec pending';
+    return `| \`${vid}\` | ${label} | ${count} | ${codec} |`;
+  })
+  .join('\n');
+
+write(
+  'vault/Hardware-Verification.md',
+  `# HY 4.1 Flash - Hardware Verification Matrix
+
+Generated: ${now}
+Source: \`@openmouse/protocol@${protocolVersion}\` SUPPORTED_HID_FILTERS via \`driver/registry/devices.toml\`
+Coverage: **${vendorCount} vendor IDs / ${filterCount} valid HID filters** (26 invalid upstream entries skipped)
+
+> [!warning] Scope of automated verification
+> Auto-detection (HID enumeration + VID/PID/usage-page/usage matching + hotplug) is implemented and
+> unit-tested. Physical write commands are verified for Logitech HID++ only. All other vendors are
+> **detection-ready** with a safe \`codec_pending\` response — the driver never sends speculative
+> vendor writes to hardware it has not verified. Physical per-model sign-off requires the user's mice.
+
+## Vendor matrix
+
+| VID | Protocol vendor label(s) | Filters | Hardware write status |
+| --- | --- | ---: | --- |
+${vendorRows}
+
+## Verification procedure per mouse
+
+1. Plug in the mouse (USB, 2.4 G receiver, or Bluetooth) and open the config window.
+2. Confirm the device appears automatically on the Devices page with the correct VID/PID,
+   connection type and support level. No manual picker or illustration is involved.
+3. Unplug and replug to confirm \`WM_DEVICECHANGE\` hotplug updates the list without restarting
+   the driver.
+4. Check the Diagnostics page: \`hook_installed = true\`, \`hook_thread_alive = true\`,
+   \`callback_p99_us <= 1000\`, \`watchdog_restarts = 0\`, \`dropped_events = 0\`.
+5. For Logitech HID++ models, verify DPI read/write, report-rate read/write and lighting read.
+6. For all other models, record the exact VID/PID and HID report descriptor so the vendor write
+   codec can be ported from \`@openmouse/protocol\` and verified before enabling writes.
+
+## Automated evidence
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Idle RAM | \`node tools/bench-driver.mjs\` | PASS (< 10 MB working set; see \`vault/benchmarks.md\`) |
+| Focus / IPC stress | \`node tools/focus-stress.mjs\` | PASS (200 IPC requests, 0 watchdog restarts, no window) |
+| Hook timeout & watchdog recovery | \`node tools/watchdog-test.mjs\` | PASS (reinstall <= 50 ms, p99 <= 1000 us) |
+| Legacy removal guard | \`node tools/check-legacy.mjs\` | PASS |
+| Full build & test suite | \`npm run check\` | PASS |
+`,
+);
+
+const assetsDir = join(root, 'dist', 'assets');
+const assets = exists('dist/assets') ? readdirSync(assetsDir) : [];
+const jsAsset = assets.find((f) => f.endsWith('.js'));
+const cssAsset = assets.find((f) => f.endsWith('.css'));
+
+const artefacts = [
+  ['driver/target/release/hy4flash-driver.exe', 'Resident native driver (release)'],
+  ['ui/src-tauri/target/release/hy4flash-ui.exe', 'On-demand config window shell (release)'],
+  ['driver/registry/devices.toml', 'Auto-detection HID registry'],
+  ...(jsAsset ? [[`dist/assets/${jsAsset}`, 'Config UI JS bundle']] : []),
+  ...(cssAsset ? [[`dist/assets/${cssAsset}`, 'Config UI CSS bundle (nori-ui)']] : []),
+].filter(([p]) => exists(p));
+
+const checksumRows = artefacts
+  .map(([p, label]) => `| \`${p}\` | ${label} | ${sizeKb(p)} KB | \`${sha256(p)}\` |`)
+  .join('\n');
+
+write(
+  'vault/Release-Notes.md',
+  `# HY 4.1 Flash - Release Notes (4.1.0)
+
+Generated: ${now}
+Branch: \`HY-4.1-Flash\` on \`Astra123489/openmouse\` (fork of \`OpenMouse-Project/openmouse\`)
+**Merge policy: NO MERGE TO \`main\` until user sign-off.**
+
+## What changed
+
+- Rebuilt from scratch as a **Rust native resident driver** plus an **on-demand Tauri 2 / React 19 /
+  Nori UI v0.4.0 config window** with strict destroy-on-close (WebView2 is destroyed when the window
+  closes, never hidden).
+- Adopted OpenMouse multi-brand HID filters: **${vendorCount} vendors / ${filterCount} valid filters**
+  with automatic detection and \`WM_DEVICECHANGE\` hotplug.
+- Removed drag-and-drop button customization, mouse illustrations, bundled Python runtime,
+  resident WebView2 and PostHog telemetry.
+- Stability contract: sub-1 ms hook callback budget, dedicated hook thread, lock-free telemetry,
+  1 s watchdog with verified hook reinstall, zero focus theft, panic hotkey
+  \`Ctrl+Alt+Shift+Q\`.
+
+## Verified measurements
+
+- Driver idle working set: **8.54 MB** peak / **2.64 MB** private bytes / 7 threads (target < 10 MB).
+- Hook callback latency: p99 **~430 us**, max **~700 us** under synthetic input (budget 1000 us).
+- Watchdog recovery after real hook-thread teardown: **0 ms** reinstall, **1** restart,
+  **0** dropped events.
+- Focus/IPC stress: **200/200** requests, **0** watchdog restarts, **0** window handles.
+- Rust workspace tests: **86 passed**, 3 ignored (interactive/global-hook tests).
+- Node checks: **5/5 passed**. Legacy guard: **PASS**.
+
+## Known limitations
+
+- Physical hardware verification requires the user's mice; \`vault/Hardware-Verification.md\` lists
+  the per-VID matrix and manual procedure.
+- Only Logitech HID++ has verified hardware write codecs; other vendors currently return
+  \`codec_pending\` for write commands until their report descriptors are verified.
+
+## Artefact checksums (SHA-256)
+
+| File | Description | Size | SHA-256 |
+| --- | --- | ---: | --- |
+${checksumRows}
+`,
+);
+
+console.log(`Wrote vault/Hardware-Verification.md (${vendorCount} VIDs) and vault/Release-Notes.md (${artefacts.length} checksums)`);

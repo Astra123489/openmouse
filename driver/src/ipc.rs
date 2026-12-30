@@ -15,8 +15,20 @@ pub const PROTOCOL_VERSION: u32 = 1;
 pub enum ClientMessage {
     Hello { protocol_version: u32 },
     GetState,
+    GetConfig,
     SelectProfile { device_id: String, profile_id: String },
     SetSuspended { suspended: bool },
+    SetProfileLocked { locked: bool },
+    UpdateConfig { config: serde_json::Value },
+    DeviceCommand {
+        device_id: String,
+        command: String,
+        value: serde_json::Value,
+    },
+    /// Test-only: accepted solely when HY4FLASH_TEST_HOOK_LOSS=1 is set at driver
+    /// startup. Posts WM_QUIT to the hook thread so the watchdog recovery path
+    /// can be verified against a real hook teardown.
+    SimulateHookLoss,
     Ping,
 }
 
@@ -38,6 +50,14 @@ pub enum ServerMessage {
     },
     HookHealth {
         health: HookHealth,
+    },
+    Config {
+        config: serde_json::Value,
+    },
+    DeviceResult {
+        device_id: String,
+        command: String,
+        data: serde_json::Value,
     },
     Pong,
     Error {

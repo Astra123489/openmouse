@@ -7,9 +7,13 @@
 //! data model, the auto-detection registry and the IPC wire protocol. The
 //! Windows hook thread, HID backends and watchdog are implemented in Phase 2.
 
+pub mod backends;
+pub mod detect;
 pub mod health;
 pub mod ipc;
+pub mod ipc_win;
 pub mod registry;
+pub mod runtime;
 
 use serde::{Deserialize, Serialize};
 
@@ -34,7 +38,7 @@ pub enum SupportLevel {
     Unsupported,
 }
 
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Capabilities {
     pub dpi: bool,
     pub polling_rate: bool,
@@ -45,7 +49,7 @@ pub struct Capabilities {
     pub battery: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ButtonInfo {
     pub id: String,
     pub label: String,
@@ -53,7 +57,7 @@ pub struct ButtonInfo {
     pub supported: bool,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DetectedDevice {
     pub id: DeviceId,
     pub name: String,

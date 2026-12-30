@@ -1,0 +1,136 @@
+/* Nori UI — Spinner, ProgressBar, Skeleton */
+
+/* A loading button is busy, not "unavailable": keep its variant fill and ledge while showing the spinner.
+ * The generic neutral rule comes FIRST so the variant rules below win at equal specificity. */
+.nori-button[aria-busy='true']:disabled {
+  background: var(--nori-raised-hover);
+  color: var(--nori-text-strong);
+  box-shadow: var(--nori-elev-raise-sm);
+}
+
+.nori-button--primary[aria-busy='true']:disabled {
+  background: var(--nori-accent);
+  color: var(--nori-on-accent);
+  box-shadow: var(--nori-elev-accent);
+}
+
+.nori-button--danger[aria-busy='true']:disabled {
+  background: var(--nori-danger);
+  color: var(--nori-on-danger);
+  box-shadow: var(--nori-elev-danger);
+}
+
+
+@keyframes nori-spin {
+  to { transform: rotate(360deg); }
+}
+
+.nori-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+  animation: nori-spin 800ms linear infinite;
+}
+
+.nori-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.nori-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-muted);
+}
+
+.nori-progress-value {
+  color: var(--nori-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.nori-progress {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--nori-radius-full);
+  background: var(--nori-track);
+  overflow: hidden;
+}
+
+.nori-progress--sm { height: 4px; }
+.nori-progress--lg { height: 10px; }
+
+.nori-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nori-accent);
+  transition: width 200ms var(--nori-ease-standard);
+}
+
+.nori-progress--danger .nori-progress__bar { background: var(--nori-danger); }
+.nori-progress--gold .nori-progress__bar { background: var(--nori-gold); }
+.nori-progress--info .nori-progress__bar { background: var(--nori-info); }
+
+@keyframes nori-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+
+.nori-progress[data-indeterminate='true'] .nori-progress__bar {
+  width: 36%;
+  animation: nori-indeterminate 1.3s ease-in-out infinite;
+}
+
+@keyframes nori-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.nori-skeleton {
+  display: block;
+  width: 100%;
+  min-height: 10px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: linear-gradient(
+    90deg,
+    var(--nori-card) 25%,
+    var(--nori-raised-hover) 45%,
+    var(--nori-card) 65%
+  );
+  background-size: 200% 100%;
+  animation: nori-shimmer 1.5s ease-in-out infinite;
+}
+
+.nori-skeleton--text {
+  min-height: 12px;
+  border-radius: 6px;
+}
+
+.nori-skeleton--circle {
+  aspect-ratio: 1;
+  border-radius: var(--nori-radius-full);
+}
+
+.nori-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nori-spinner,
+  .nori-progress[data-indeterminate='true'] .nori-progress__bar,
+  .nori-skeleton {
+    animation-duration: 4s;
+  }
+}

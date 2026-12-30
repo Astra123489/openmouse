@@ -1,0 +1,573 @@
+/* Nori UI — Batch 3 hardware & telemetry components
+ * DeviceTile, DetectorStatus, CapabilityBadge, HookHealthIndicator, BatteryGauge, PollingRateSelector,
+ * LightingEffectEditor, LiveMeter, MomentaryToggle, OverlaySurface, TrayMenuDescriptor, Sparkline.
+ * Uses --nori-* tokens only. No hardcoded hex values.
+ */
+
+/* ---------------------------------------------------------------- Sparkline */
+.nori-sparkline {
+  display: block;
+  overflow: visible;
+}
+.nori-sparkline--accent { color: var(--nori-accent); }
+.nori-sparkline--warning { color: var(--nori-gold); }
+.nori-sparkline--danger { color: var(--nori-danger-bright); }
+.nori-sparkline--info { color: var(--nori-info); }
+.nori-sparkline--muted { color: var(--nori-text-faint); }
+
+/* ---------------------------------------------------------------- CapabilityBadge */
+.nori-capbadge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--nori-radius-full);
+  background: currentColor;
+  flex-shrink: 0;
+}
+.nori-capbadge--dot {
+  width: 20px;
+  padding: 0;
+}
+.nori-capbadge__tip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 230px;
+  white-space: normal;
+  text-align: left;
+}
+.nori-capbadge__source {
+  color: var(--nori-text-faint);
+  font-size: 10.5px;
+  font-weight: var(--nori-weight-regular);
+}
+
+/* ---------------------------------------------------------------- DeviceTile */
+.nori-devicetile {
+  gap: 10px;
+  transition: border-color var(--nori-duration-fast) var(--nori-ease-standard),
+    background-color var(--nori-duration-fast) var(--nori-ease-standard);
+}
+.nori-devicetile--selected {
+  border-color: color-mix(in srgb, var(--nori-accent) 55%, var(--nori-border));
+  background: color-mix(in srgb, var(--nori-accent) 6%, var(--nori-card));
+}
+.nori-devicetile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nori-devicetile__main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 4px;
+  margin-left: -4px;
+  border: 0;
+  border-radius: var(--nori-radius-sm);
+  background: transparent;
+  color: inherit;
+  font-family: var(--nori-font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.nori-devicetile__main:hover .nori-devicetile__name {
+  color: var(--nori-accent-soft);
+}
+.nori-devicetile__main:focus-visible {
+  outline: 2px solid var(--nori-accent-soft);
+  outline-offset: 2px;
+}
+.nori-devicetile__name {
+  font-size: var(--nori-text-lg);
+  font-weight: var(--nori-weight-semibold);
+  color: var(--nori-text-strong);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nori-devicetile__vendor {
+  font-size: var(--nori-text-sm);
+  color: var(--nori-text-muted);
+  white-space: nowrap;
+}
+.nori-devicetile__head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nori-devicetile__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nori-devicetile__ids {
+  font-family: var(--nori-font-mono);
+  font-size: var(--nori-text-xs);
+  color: var(--nori-text-faint);
+  letter-spacing: 0.02em;
+}
+.nori-devicetile__battery {
+  font-size: var(--nori-text-xs);
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.nori-devicetile__battery[data-charging='true'] {
+  color: var(--nori-accent-soft);
+}
+.nori-devicetile__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.nori-devicetile__stats .nori-stat {
+  gap: 3px;
+  padding: 8px 10px;
+  background: var(--nori-panel);
+}
+.nori-devicetile__stats .nori-stat__label {
+  font-size: 10.5px;
+}
+.nori-devicetile__stats .nori-stat__value {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.nori-devicetile__notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--nori-gold) 28%, transparent);
+  border-radius: var(--nori-radius-md);
+  background: color-mix(in srgb, var(--nori-gold) 10%, transparent);
+  color: var(--nori-gold);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.nori-devicetile__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------------------------------------------------------------- DetectorStatus */
+.nori-detector {
+  border: 1px solid var(--nori-border);
+  border-radius: var(--nori-radius-lg);
+  corner-shape: squircle;
+  background: var(--nori-panel);
+  overflow: hidden;
+}
+.nori-detector .nori-statusbar {
+  height: auto;
+  min-height: 34px;
+  padding: 4px 10px;
+  background: var(--nori-panel);
+  border-top: 0;
+}
+.nori-detector__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nori-detector__message {
+  font-size: var(--nori-text-sm);
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nori-detector__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--nori-radius-full);
+  background: var(--nori-accent-tint);
+  color: var(--nori-accent-soft);
+  font-size: var(--nori-text-2xs);
+  font-weight: var(--nori-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.nori-detector__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nori-detector__scan {
+  font-size: var(--nori-text-xs);
+  color: var(--nori-text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nori-detector--error {
+  border-color: var(--nori-danger-border);
+}
+
+/* ---------------------------------------------------------------- HookHealthIndicator */
+.nori-hook {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nori-hook__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nori-hook__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.nori-hook__status-text {
+  font-size: var(--nori-text-md);
+  font-weight: var(--nori-weight-semibold);
+  color: var(--nori-text-strong);
+}
+.nori-hook__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+}
+.nori-hook__stat {
+  gap: 3px;
+  padding: 10px 12px;
+}
+.nori-hook__stat .nori-stat__label {
+  font-size: 11px;
+}
+.nori-hook__stat .nori-stat__value {
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- BatteryGauge */
+.nori-battery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--nori-border);
+  border-radius: var(--nori-radius-lg);
+  corner-shape: squircle;
+  background: var(--nori-card);
+}
+.nori-battery__stat {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.nori-battery__spark {
+  flex-shrink: 0;
+  color: var(--nori-text-faint);
+}
+.nori-battery[data-tone='accent'] .nori-battery__spark { color: var(--nori-accent); }
+.nori-battery[data-tone='warning'] .nori-battery__spark { color: var(--nori-gold); }
+.nori-battery[data-tone='danger'] .nori-battery__spark { color: var(--nori-danger-bright); }
+.nori-battery__no-history {
+  font-size: var(--nori-text-xs);
+  color: var(--nori-text-faint);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- PollingRateSelector */
+.nori-polling {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nori-polling__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nori-polling__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  overflow-x: auto;
+}
+.nori-polling__fieldset .nori-segmented {
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+.nori-polling__hint {
+  font-size: 11.5px;
+  color: var(--nori-text-muted);
+}
+
+/* ---------------------------------------------------------------- LightingEffectEditor */
+.nori-lighting__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.nori-lighting__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.nori-lighting__row .nori-segmented {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.nori-lighting__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.nori-lighting__zones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nori-lighting__zone {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.nori-lighting__zone > .nori-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- LiveMeter */
+.nori-livemeter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--nori-border);
+  border-radius: var(--nori-radius-lg);
+  corner-shape: squircle;
+  background: var(--nori-card);
+}
+.nori-livemeter__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nori-livemeter__readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.nori-livemeter__label {
+  font-size: var(--nori-text-xs);
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-muted);
+}
+.nori-livemeter__value {
+  font-size: var(--nori-text-xl);
+  font-weight: var(--nori-weight-bold);
+  color: var(--nori-text-strong);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nori-livemeter__unit {
+  margin-left: 4px;
+  font-size: var(--nori-text-xs);
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-muted);
+  letter-spacing: 0;
+}
+.nori-livemeter__spark {
+  flex-shrink: 0;
+  color: var(--nori-text-faint);
+}
+.nori-livemeter__bar {
+  position: relative;
+  height: 6px;
+  border-radius: var(--nori-radius-full);
+  background: var(--nori-track);
+}
+.nori-livemeter__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nori-accent);
+  transition: width var(--nori-duration-base) var(--nori-ease-standard);
+}
+.nori-livemeter[data-tone='warning'] .nori-livemeter__fill { background: var(--nori-gold); }
+.nori-livemeter[data-tone='danger'] .nori-livemeter__fill { background: var(--nori-danger-bright); }
+.nori-livemeter[data-tone='muted'] .nori-livemeter__fill { background: var(--nori-text-faint); }
+.nori-livemeter[data-tone='warning'] .nori-livemeter__spark { color: var(--nori-gold); }
+.nori-livemeter[data-tone='danger'] .nori-livemeter__spark { color: var(--nori-danger-bright); }
+.nori-livemeter[data-tone='accent'] .nori-livemeter__spark { color: var(--nori-accent); }
+.nori-livemeter__tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  border-radius: 1px;
+  background: var(--nori-border-strong);
+}
+.nori-livemeter__tick--warning { background: var(--nori-gold); }
+.nori-livemeter__tick--danger { background: var(--nori-danger-bright); }
+.nori-livemeter__caption {
+  font-size: var(--nori-text-xs);
+  color: var(--nori-text-muted);
+}
+
+/* ---------------------------------------------------------------- MomentaryToggle */
+.nori-momentary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nori-momentary--disabled {
+  opacity: 0.6;
+}
+.nori-momentary__button {
+  gap: 8px;
+}
+.nori-momentary__hint {
+  font-size: 11.5px;
+  color: var(--nori-text-muted);
+}
+
+/* ---------------------------------------------------------------- OverlaySurface
+ * Focusless, always-on-top primitive. The root never receives pointer events unless a child opts in;
+ * click-through disables every descendant so a fullscreen game keeps all input.
+ */
+.nori-overlay-surface {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  pointer-events: none;
+  background: transparent;
+}
+.nori-overlay-surface[data-transparent='false'] {
+  background: var(--nori-scrim);
+}
+.nori-overlay-surface__content {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+  outline: none;
+}
+.nori-overlay-surface__content:focus-visible {
+  outline: 2px solid var(--nori-accent-soft);
+  outline-offset: -2px;
+}
+.nori-overlay-surface__content > * {
+  pointer-events: auto;
+}
+.nori-overlay-surface--click-through,
+.nori-overlay-surface--click-through * {
+  pointer-events: none !important;
+}
+
+/* ---------------------------------------------------------------- TrayMenuDescriptor */
+.nori-traymenu {
+  width: 244px;
+  padding: 4px;
+  border: 1px solid var(--nori-border-strong);
+  border-radius: var(--nori-radius-xl);
+  corner-shape: squircle;
+  background: var(--nori-popover);
+  box-shadow: var(--nori-shadow-menu);
+  font-family: var(--nori-font-sans);
+}
+.nori-traymenu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--nori-radius-sm);
+  background: transparent;
+  color: var(--nori-text-label);
+  font-family: var(--nori-font-sans);
+  font-size: var(--nori-text-sm);
+  font-weight: var(--nori-weight-regular);
+  text-align: left;
+  cursor: pointer;
+}
+.nori-traymenu__item:hover:not(:disabled),
+.nori-traymenu__item:focus-visible {
+  background: var(--nori-raised);
+  outline: none;
+}
+.nori-traymenu__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.nori-traymenu__item--danger {
+  color: var(--nori-danger-text);
+}
+.nori-traymenu__item--danger:hover:not(:disabled) {
+  background: var(--nori-danger-tint-deep);
+}
+.nori-traymenu__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--nori-accent-soft);
+}
+.nori-traymenu__label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nori-traymenu__separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--nori-border-subtle);
+}
+.nori-traymenu__header,
+.nori-traymenu__submenu-label {
+  padding: 6px 10px 2px;
+  font-size: var(--nori-text-2xs);
+  font-weight: var(--nori-weight-medium);
+  color: var(--nori-text-faint);
+}
+.nori-traymenu__submenu {
+  display: flex;
+  flex-direction: column;
+}

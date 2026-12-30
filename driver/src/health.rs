@@ -15,6 +15,7 @@ pub struct HookHealth {
     pub hook_installed: bool,
     pub hook_thread_alive: bool,
     pub callback_p99_us: Option<u64>,
+    pub callback_max_us: Option<u64>,
     pub dropped_events: u64,
     pub watchdog_restarts: u64,
     pub uptime_sec: u64,

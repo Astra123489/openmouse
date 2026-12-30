@@ -17,3 +17,192 @@
 - 2026-12-30 20:27:43 | 25% | Phase 2 / Step 2.1 | vault/plan.json
 - 2026-12-30 21:02:18 | 28% | Phase 2 / Step 2.1 | vault/plan.json
 - 2026-12-30 21:02:26 | 28% | Phase 2 / Step 2.1 | HY-4.1-FLASH.md
+- 2026-12-30 21:04:12 | 28% | Phase 2 / Step 2.1 | driver, driver/crates, driver/crates/unihub-core, driver/crates/unihub-core/Cargo.lock, driver/crates/unihub-core/Cargo.toml, driver/crates/unihub-core/src
+- 2026-12-30 21:04:17 | 28% | Phase 2 / Step 2.1 | driver/Cargo.toml
+- 2026-12-30 21:04:25 | 28% | Phase 2 / Step 2.1 | driver/Cargo.lock
+- 2026-12-30 21:05:33 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src, driver/crates/unihub-engine/src/telemetry.rs
+- 2026-12-30 21:05:36 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/lib.rs
+- 2026-12-30 21:05:39 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/lib.rs
+- 2026-12-30 21:05:43 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/lib.rs
+- 2026-12-30 21:05:46 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/lib.rs
+- 2026-12-30 21:05:50 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/lib.rs
+- 2026-12-30 21:05:56 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:06:00 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:06:17 | 28% | Phase 2 / Step 2.1 | driver/src, driver/src/detect.rs
+- 2026-12-30 21:06:33 | 28% | Phase 2 / Step 2.1 | driver/src, driver/src/ipc_win.rs
+- 2026-12-30 21:06:47 | 28% | Phase 2 / Step 2.1 | driver/src/ipc.rs
+- 2026-12-30 21:06:51 | 28% | Phase 2 / Step 2.1 | driver/src/ipc.rs
+- 2026-12-30 21:07:08 | 28% | Phase 2 / Step 2.1 | driver/src, driver/src/runtime.rs
+- 2026-12-30 21:07:12 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:07:15 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:07:18 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:07:21 | 28% | Phase 2 / Step 2.1 | driver/Cargo.toml
+- 2026-12-30 21:07:24 | 28% | Phase 2 / Step 2.1 | driver/src/lib.rs
+- 2026-12-30 21:07:28 | 28% | Phase 2 / Step 2.1 | driver/src/main.rs
+- 2026-12-30 21:07:33 | 28% | Phase 2 / Step 2.1 | driver/src/main.rs
+- 2026-12-30 21:07:59 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:08:03 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:08:06 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:08:09 | 28% | Phase 2 / Step 2.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:08:46 | 28% | Phase 2 / Step 2.1 | driver/src/registry.rs
+- 2026-12-30 21:08:55 | 28% | Phase 2 / Step 2.1 | driver/src/lib.rs
+- 2026-12-30 21:08:58 | 28% | Phase 2 / Step 2.1 | driver/src/lib.rs
+- 2026-12-30 21:09:01 | 28% | Phase 2 / Step 2.1 | driver/src/lib.rs
+- 2026-12-30 21:09:04 | 28% | Phase 2 / Step 2.1 | driver/Cargo.toml
+- 2026-12-30 21:09:08 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:09:11 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:09:15 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:09:19 | 28% | Phase 2 / Step 2.1 | driver/src/detect.rs
+- 2026-12-30 21:09:23 | 28% | Phase 2 / Step 2.1 | driver/src/detect.rs
+- 2026-12-30 21:09:27 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:09:31 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:09:55 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:10:00 | 28% | Phase 2 / Step 2.1 | driver/Cargo.toml
+- 2026-12-30 21:10:03 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:10:06 | 28% | Phase 2 / Step 2.1 | driver/src/detect.rs
+- 2026-12-30 21:10:34 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:10:37 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:10:40 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:10:44 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:10:48 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:10:52 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:11:08 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:11:21 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:12:28 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:12:48 | 28% | Phase 2 / Step 2.1 | driver/src/ipc_win.rs
+- 2026-12-30 21:13:08 | 28% | Phase 2 / Step 2.1 | tools/sync-registry.mjs
+- 2026-12-30 21:13:13 | 28% | Phase 2 / Step 2.1 | tools/sync-registry.mjs
+- 2026-12-30 21:13:16 | 28% | Phase 2 / Step 2.1 | tools/sync-registry.mjs
+- 2026-12-30 21:13:24 | 28% | Phase 2 / Step 2.1 | driver/registry/devices.toml
+- 2026-12-30 21:14:17 | 28% | Phase 2 / Step 2.1 | driver/src/ipc.rs
+- 2026-12-30 21:14:21 | 28% | Phase 2 / Step 2.1 | driver/src/ipc.rs
+- 2026-12-30 21:14:28 | 28% | Phase 2 / Step 2.1 | driver/src, driver/src/backends.rs
+- 2026-12-30 21:14:36 | 28% | Phase 2 / Step 2.1 | driver/src/backends.rs
+- 2026-12-30 21:14:39 | 28% | Phase 2 / Step 2.1 | driver/src/backends.rs
+- 2026-12-30 21:14:43 | 28% | Phase 2 / Step 2.1 | driver/src/lib.rs
+- 2026-12-30 21:14:48 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:14:51 | 28% | Phase 2 / Step 2.1 | driver/src/runtime.rs
+- 2026-12-30 21:15:04 | 28% | Phase 2 / Step 2.1 | driver/src/backends.rs
+- 2026-12-30 21:15:19 | 47% | Phase 3 / Step 3.2 | vault/plan.json
+- 2026-12-30 21:15:40 | 47% | Phase 3 / Step 3.2 | vendor, vendor/nori-ui, vendor/nori-ui/scripts, vendor/nori-ui/scripts/copy-tokens.mjs, vendor/nori-ui/showcase, vendor/nori-ui/showcase/DeviceLabSection.tsx
+- 2026-12-30 21:15:41 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui, vendor/nori-ui/scripts
+- 2026-12-30 21:15:43 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui, vendor/nori-ui/.preview, vendor/nori-ui/.preview/audit-1798106235674, vendor/nori-ui/.preview/audit-1798106235674/01-buttons.png, vendor/nori-ui/.preview/audit-1798106235674/02-selection.png, vendor/nori-ui/.preview/audit-1798106235674/03-core-forms.png
+- 2026-12-30 21:15:45 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui/.preview, vendor/nori-ui/.preview/audit-1798106235674, vendor/nori-ui/.preview/audit-1798106261711-fixed, vendor/nori-ui/.preview/rework-1798106644239, vendor/nori-ui/.preview/rework-1798106658109, vendor/nori-ui/.workbuddy-ai/memory
+- 2026-12-30 21:17:35 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui, vendor/nori-ui/nori-ui, vendor/nori-ui/nori-ui/scripts, vendor/nori-ui/nori-ui/scripts/copy-tokens.mjs, vendor/nori-ui/nori-ui/showcase, vendor/nori-ui/nori-ui/showcase/DeviceLabSection.tsx
+- 2026-12-30 21:17:36 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui/nori-ui, vendor/nori-ui/nori-ui/.preview, vendor/nori-ui/nori-ui/.preview/audit-1798106235674, vendor/nori-ui/nori-ui/.preview/audit-1798106235674/01-buttons.png, vendor/nori-ui/nori-ui/.preview/audit-1798106235674/02-selection.png, vendor/nori-ui/nori-ui/.preview/audit-1798106235674/03-core-forms.png
+- 2026-12-30 21:18:22 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui
+- 2026-12-30 21:18:24 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui, vendor/nori-ui/.preview, vendor/nori-ui/.workbuddy-ai
+- 2026-12-30 21:18:46 | 47% | Phase 3 / Step 3.2 | vendor/nori-ui, vendor/nori-ui/nori-ui
+- 2026-12-30 21:19:01 | 47% | Phase 3 / Step 3.2 | .coderabbit.yaml, .editorconfig, .env.example, .env.production, .github/ISSUE_TEMPLATE, .npmrc
+- 2026-12-30 21:19:02 | 47% | Phase 3 / Step 3.2 | vendor/picomatch-safe, vendor/picomatch-safe/lib
+- 2026-12-30 21:19:02 | 47% | Phase 3 / Step 3.2 | legacy/openmouse-web/src/features, legacy/openmouse-web/src/features/news, legacy/openmouse-web/src/features/profiles, legacy/openmouse-web/src/i18n/locales
+- 2026-12-30 21:19:04 | 47% | Phase 3 / Step 3.2 | .github, .github/DISCUSSION_TEMPLATE, .github/assets, .github/workflows, legacy/openmouse-web/functions/_lib, legacy/openmouse-web/functions/api
+- 2026-12-30 21:19:09 | 47% | Phase 3 / Step 3.2 | package.json
+- 2026-12-30 21:19:14 | 47% | Phase 3 / Step 3.2 | vite.config.ts
+- 2026-12-30 21:19:18 | 47% | Phase 3 / Step 3.2 | tsconfig.json
+- 2026-12-30 21:19:22 | 47% | Phase 3 / Step 3.2 | index.html
+- 2026-12-30 21:19:30 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/Cargo.toml
+- 2026-12-30 21:19:34 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/build.rs
+- 2026-12-30 21:19:39 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/tauri.conf.json
+- 2026-12-30 21:19:46 | 47% | Phase 3 / Step 3.2 | ui/src-tauri/src, ui/src-tauri/src/lib.rs
+- 2026-12-30 21:19:50 | 47% | Phase 3 / Step 3.2 | ui/src-tauri/src, ui/src-tauri/src/main.rs
+- 2026-12-30 21:19:54 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/capabilities, ui/src-tauri/capabilities/default.json
+- 2026-12-30 21:19:55 | 47% | Phase 3 / Step 3.2 | ui/src-tauri/capabilities
+- 2026-12-30 21:20:00 | 47% | Phase 3 / Step 3.2 | vendor/picomatch-safe/package.json
+- 2026-12-30 21:20:58 | 47% | Phase 3 / Step 3.2 | vendor/picomatch-safe/index.js, vendor/picomatch-safe/lib/constants.js, vendor/picomatch-safe/lib/parse.js, vendor/picomatch-safe/lib/picomatch.js, vendor/picomatch-safe/lib/scan.js, vendor/picomatch-safe/lib/utils.js
+- 2026-12-30 21:22:24 | 47% | Phase 3 / Step 3.2 | package-lock.json
+- 2026-12-30 21:22:41 | 47% | Phase 3 / Step 3.2 | src, src/lib, src/lib/driver.ts
+- 2026-12-30 21:22:59 | 47% | Phase 3 / Step 3.2 | src, src/main.tsx
+- 2026-12-30 21:23:05 | 47% | Phase 3 / Step 3.2 | src, src/styles.css
+- 2026-12-30 21:23:10 | 47% | Phase 3 / Step 3.2 | driver/src/ipc.rs
+- 2026-12-30 21:23:13 | 47% | Phase 3 / Step 3.2 | driver/src/runtime.rs
+- 2026-12-30 21:23:17 | 47% | Phase 3 / Step 3.2 | src/lib/driver.ts
+- 2026-12-30 21:23:22 | 47% | Phase 3 / Step 3.2 | src/lib/driver.ts
+- 2026-12-30 21:23:28 | 47% | Phase 3 / Step 3.2 | src/lib, src/lib/context.ts
+- 2026-12-30 21:23:49 | 47% | Phase 3 / Step 3.2 | src, src/App.tsx
+- 2026-12-30 21:24:15 | 47% | Phase 3 / Step 3.2 | src, src/pages, src/pages/DevicesPage.tsx
+- 2026-12-30 21:24:26 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:24:34 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/MacrosPage.tsx
+- 2026-12-30 21:24:42 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/ProfilesPage.tsx
+- 2026-12-30 21:24:47 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/WheelPage.tsx
+- 2026-12-30 21:24:53 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/ScriptsPage.tsx
+- 2026-12-30 21:25:01 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/DiagnosticsPage.tsx
+- 2026-12-30 21:25:05 | 47% | Phase 3 / Step 3.2 | src/pages, src/pages/SettingsPage.tsx
+- 2026-12-30 21:25:31 | 47% | Phase 3 / Step 3.2 | src/App.tsx
+- 2026-12-30 21:25:35 | 47% | Phase 3 / Step 3.2 | src/App.tsx
+- 2026-12-30 21:25:44 | 47% | Phase 3 / Step 3.2 | src/lib/context.ts
+- 2026-12-30 21:25:48 | 47% | Phase 3 / Step 3.2 | src, src/App.tsx, src/sedcoHTpa
+- 2026-12-30 21:25:52 | 47% | Phase 3 / Step 3.2 | src/pages/SettingsPage.tsx
+- 2026-12-30 21:25:56 | 47% | Phase 3 / Step 3.2 | src/pages/DevicesPage.tsx
+- 2026-12-30 21:26:00 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:26:02 | 47% | Phase 3 / Step 3.2 | tools
+- 2026-12-30 21:26:04 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:26:06 | 47% | Phase 3 / Step 3.2 | driver/registry
+- 2026-12-30 21:26:08 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:26:12 | 47% | Phase 3 / Step 3.2 | src/pages/DiagnosticsPage.tsx
+- 2026-12-30 21:26:16 | 47% | Phase 3 / Step 3.2 | src/pages/DiagnosticsPage.tsx
+- 2026-12-30 21:26:20 | 47% | Phase 3 / Step 3.2 | src/pages/ProfilesPage.tsx
+- 2026-12-30 21:26:24 | 47% | Phase 3 / Step 3.2 | src/pages/ProfilesPage.tsx
+- 2026-12-30 21:26:28 | 47% | Phase 3 / Step 3.2 | src/pages/ScriptsPage.tsx
+- 2026-12-30 21:26:48 | 47% | Phase 3 / Step 3.2 | vite.config.ts
+- 2026-12-30 21:27:06 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/Cargo.lock
+- 2026-12-30 21:27:16 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/targetz7uZmm, ui/src-tauri/targetz7uZmm/CACHEDIR.TAG
+- 2026-12-30 21:29:10 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/gen, ui/src-tauri/gen/schemas, ui/src-tauri/gen/schemas/acl-manifests.json, ui/src-tauri/gen/schemas/capabilities.json, ui/src-tauri/gen/schemas/desktop-schema.json
+- 2026-12-30 21:29:12 | 47% | Phase 3 / Step 3.2 | src/pages/ProfilesPage.tsx
+- 2026-12-30 21:29:14 | 47% | Phase 3 / Step 3.2 | ui/src-tauri/gen/schemas
+- 2026-12-30 21:29:18 | 47% | Phase 3 / Step 3.2 | src/pages/ProfilesPage.tsx
+- 2026-12-30 21:29:23 | 47% | Phase 3 / Step 3.2 | src/pages/ProfilesPage.tsx
+- 2026-12-30 21:29:27 | 47% | Phase 3 / Step 3.2 | src/pages/ProfilesPage.tsx
+- 2026-12-30 21:29:37 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:29:41 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:29:46 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:29:50 | 47% | Phase 3 / Step 3.2 | src/pages/DiagnosticsPage.tsx
+- 2026-12-30 21:29:55 | 47% | Phase 3 / Step 3.2 | src/pages/DiagnosticsPage.tsx
+- 2026-12-30 21:30:00 | 47% | Phase 3 / Step 3.2 | src/pages/DiagnosticsPage.tsx
+- 2026-12-30 21:30:11 | 47% | Phase 3 / Step 3.2 | src/pages/DeviceSettingsPage.tsx
+- 2026-12-30 21:30:35 | 47% | Phase 3 / Step 3.2 | ui/src-tauri, ui/src-tauri/icons, ui/src-tauri/icons/icon.ico
+- 2026-12-30 21:32:01 | 78% | Phase 5 / Step 5.1 | vault/plan.json
+- 2026-12-30 21:32:24 | 78% | Phase 5 / Step 5.1 | tools, tools/bench-driver.mjs
+- 2026-12-30 21:32:31 | 78% | Phase 5 / Step 5.1 | tools, tools/check-legacy.mjs
+- 2026-12-30 21:32:36 | 78% | Phase 5 / Step 5.1 | driver/src/health.rs
+- 2026-12-30 21:32:41 | 78% | Phase 5 / Step 5.1 | tools/check-legacy.mjs
+- 2026-12-30 21:32:46 | 78% | Phase 5 / Step 5.1 | tools/check-legacy.mjs
+- 2026-12-30 21:33:06 | 78% | Phase 5 / Step 5.1 | driver/crates/unihub-engine/src/telemetry.rs
+- 2026-12-30 21:33:11 | 78% | Phase 5 / Step 5.1 | driver/src/runtime.rs
+- 2026-12-30 21:33:28 | 78% | Phase 5 / Step 5.1 | driver/src/runtime.rs
+- 2026-12-30 21:33:57 | 78% | Phase 5 / Step 5.1 | package.json
+- 2026-12-30 21:34:04 | 78% | Phase 5 / Step 5.1 | tools, tools/focus-stress.mjs
+- 2026-12-30 21:34:20 | 78% | Phase 5 / Step 5.1 | tools, tools/checks.test.mjs
+- 2026-12-30 21:36:44 | 78% | Phase 5 / Step 5.1 | tools/checks.test.mjs
+- 2026-12-30 21:36:46 | 78% | Phase 5 / Step 5.1 | tools/checks.test.mjs
+- 2026-12-30 21:36:49 | 78% | Phase 5 / Step 5.1 | .gitignore, docs/UI_REDESIGN.md, docs/dareu-ek75-pro-re.md, docs/logitech-firmware-handoff.md, docs/noir-s1.md, legacy/openmouse-web/build/check-bundle-size.test.ts
+- 2026-12-30 21:36:57 | 78% | Phase 5 / Step 5.1 | HY-4.1-FLASH.md
+- 2026-12-30 21:36:59 | 78% | Phase 5 / Step 5.1 | driver/src/registry.rs
+- 2026-12-30 21:37:32 | 78% | Phase 5 / Step 5.1 | driver/src/ipc.rs
+- 2026-12-30 21:37:34 | 78% | Phase 5 / Step 5.1 | driver/src/runtime.rs
+- 2026-12-30 21:37:38 | 78% | Phase 5 / Step 5.1 | driver/src/runtime.rs
+- 2026-12-30 21:37:51 | 78% | Phase 5 / Step 5.1 | tools, tools/watchdog-test.mjs
+- 2026-12-30 21:37:56 | 78% | Phase 5 / Step 5.1 | driver/src/runtime.rs
+- 2026-12-30 21:38:00 | 78% | Phase 5 / Step 5.1 | driver/src/health.rs
+- 2026-12-30 21:38:10 | 78% | Phase 5 / Step 5.1 | src/lib/driver.ts
+- 2026-12-30 21:38:13 | 78% | Phase 5 / Step 5.1 | src/lib/driver.ts
+- 2026-12-30 21:38:16 | 78% | Phase 5 / Step 5.1 | package.json
+- 2026-12-30 21:38:54 | 78% | Phase 5 / Step 5.1 | tools/watchdog-test.mjs
+- 2026-12-30 21:39:28 | 78% | Phase 5 / Step 5.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:39:31 | 78% | Phase 5 / Step 5.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:39:34 | 78% | Phase 5 / Step 5.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:39:36 | 78% | Phase 5 / Step 5.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:39:59 | 78% | Phase 5 / Step 5.1 | driver/crates/unihub-engine/src/hook.rs
+- 2026-12-30 21:40:31 | 78% | Phase 5 / Step 5.1 | tools/watchdog-test.mjs
+- 2026-12-30 21:40:54 | 78% | Phase 5 / Step 5.1 | src/App.tsx
+- 2026-12-30 21:42:00 | 78% | Phase 5 / Step 5.1 | package.json
+- 2026-12-30 21:42:38 | 78% | Phase 5 / Step 5.1 | package-lock.json
+- 2026-12-30 21:42:39 | 78% | Phase 5 / Step 5.1 | driver/registry/devices.toml
+- 2026-12-30 21:43:02 | 78% | Phase 5 / Step 5.1 | tools, tools/verify-release.mjs
+- 2026-12-30 21:43:23 | 78% | Phase 5 / Step 5.1 | package.json
+- 2026-12-30 21:43:37 | 92% | Phase 6 / Step 6.1 | vault/plan.json
+- 2026-12-30 21:43:42 | 100% | Complete | vault/plan.json
+- 2026-12-30 21:43:47 | 100% | Complete | manual refresh
+- 2026-12-30 21:44:12 | 100% | Complete | .gitignore
+- 2026-12-30 21:44:28 | 100% | Complete | tools/checks.test.mjs
+- 2026-12-30 21:45:01 | 100% | Complete | manual refresh

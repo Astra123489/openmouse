@@ -104,6 +104,12 @@ lines.push('## Intentionally removed from scope');
 lines.push('');
 for (const item of plan.removed_scope ?? []) lines.push(`- ${item}`);
 lines.push('');
+if (plan.notes?.length) {
+  lines.push('## Notes & manual gates');
+  lines.push('');
+  for (const note of plan.notes) lines.push(`- ${note}`);
+  lines.push('');
+}
 lines.push('## Recent activity');
 lines.push('');
 if (existsSync(activityPath)) {

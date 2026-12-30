@@ -8,7 +8,7 @@ This branch is the from-scratch rebuild of the macro unit on top of the OpenMous
 
 - **Architecture:** Rust native resident driver + on-demand Tauri 2 / React / Nori UI config window. See `vault/Architecture-Decision.md`.
 - **Stability:** sub-1 ms hook callback, watchdog, zero focus theft, < 10 MB idle driver RAM. See `vault/Stability-Contract.md`.
-- **Auto-detection:** 836 HID filters / 65 vendors generated from `@openmouse/protocol@0.95.0` into `driver/registry/devices.toml`. No manual device picker, no mouse illustrations, no drag-and-drop button layout.
+- **Auto-detection:** 810 valid HID filters / 58 vendors generated from `@openmouse/protocol@0.95.0` into `driver/registry/devices.toml` (26 invalid upstream `NaN` entries skipped). No manual device picker, no mouse illustrations, no drag-and-drop button layout.
 - **UI:** `Astra123489/nori-ui` v0.4.0 (80 components; all 25 gaps resolved locally in `G:/nori-ui`, pending push to GitHub). Config window is **destroyed on close** — WebView2 is never resident during gameplay, giving ~3–8 MB closed-window RAM.
 
 ## Current foundation

@@ -1,0 +1,10 @@
+[package]
+name = "unihub-hidpp"
+version = "0.1.0"
+edition = "2024"
+description = "Logitech HID++ client for UniHub"
+
+[dependencies]
+anyhow = "1"
+hidapi = "2.6.7"
+unihub-core = { path = "../unihub-core" }

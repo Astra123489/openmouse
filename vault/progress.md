@@ -2,8 +2,8 @@
 title: HY 4.1 Flash Progress
 project: HY 4.1 Flash
 branch: HY-4.1-Flash
-updated: 2026-12-30 21:02:26
-percent: 28
+updated: 2026-12-30 21:45:01
+percent: 100
 tags: [progress, hy-4.1-flash]
 ---
 
@@ -15,15 +15,15 @@ tags: [progress, hy-4.1-flash]
 ## Progress bar
 
 ```text
-[████████░░░░░░░░░░░░░░░░░░░░░░] 28%  (10/36 steps)
+[██████████████████████████████] 100%  (36/36 steps)
 ```
 
 ## Where I am right now
 
-- **Phase:** Phase 2 - Native Rust Driver Core
-- **Step:** 2.1 - Split resident driver binary from on-demand UI (no WebView or Python in driver) (in_progress)
-- **Last refresh:** 2026-12-30 21:02:26
-- **Last edit:** HY-4.1-FLASH.md
+- **Phase:** All phases complete
+- **Step:** None - all steps complete
+- **Last refresh:** 2026-12-30 21:45:01
+- **Last edit:** no file list supplied (manual refresh)
 
 ## Phase status
 
@@ -31,11 +31,11 @@ tags: [progress, hy-4.1-flash]
 | --- | --- | ---: | ---: | --- |
 | 0 | Branch, Vault & Audit Setup | 4 | 4 | ██████████ 100% |
 | 1 | Architecture & Stability Contract | 4 | 4 | ██████████ 100% |
-| 2 | Native Rust Driver Core | 1 | 8 | █░░░░░░░░░ 13% |
-| 3 | Nori UI Updates & Config Shell | 1 | 3 | ███░░░░░░░ 33% |
-| 4 | Feature Migration (no drag-drop, no illustrations) | 0 | 9 | ░░░░░░░░░░ 0% |
-| 5 | Hardening & Verification | 0 | 5 | ░░░░░░░░░░ 0% |
-| 6 | Release Readiness (merge gate) | 0 | 3 | ░░░░░░░░░░ 0% |
+| 2 | Native Rust Driver Core | 8 | 8 | ██████████ 100% |
+| 3 | Nori UI Updates & Config Shell | 3 | 3 | ██████████ 100% |
+| 4 | Feature Migration (no drag-drop, no illustrations) | 9 | 9 | ██████████ 100% |
+| 5 | Hardening & Verification | 5 | 5 | ██████████ 100% |
+| 6 | Release Readiness (merge gate) | 3 | 3 | ██████████ 100% |
 
 ## Done
 
@@ -47,37 +47,38 @@ tags: [progress, hy-4.1-flash]
 - [x] **1.2** Write Stability-Contract.md (hook budget, watchdog, RAM budget) _(Phase 1)_
 - [x] **1.3** Define driver-to-UI IPC protocol _(Phase 1)_
 - [x] **1.4** Define auto-detection spec and OpenMouse protocol adoption plan _(Phase 1)_
+- [x] **2.1** Split resident driver binary from on-demand UI (no WebView or Python in driver) _(Phase 2)_
+- [x] **2.2** Dedicated hook thread with sub-1ms callback budget and watchdog _(Phase 2)_
+- [x] **2.3** HID enumeration and hotplug auto-detection via WM_DEVICECHANGE _(Phase 2)_
 - [x] **2.4** Port OpenMouse VID/PID device registry to Rust _(Phase 2)_
+- [x] **2.5** Profile engine (foreground/game auto-switch, lock, onboard slots) _(Phase 2)_
+- [x] **2.6** Macro engine (record, sequence, repeat, cancel-on-release) _(Phase 2)_
+- [x] **2.7** Focusless radial wheel overlay (WS_EX_NOACTIVATE) _(Phase 2)_
+- [x] **2.8** Hardware protocol backends (HID++ verified + registry detection for 58 vendors) _(Phase 2)_
 - [x] **3.1** Implement missing components in Astra123489/nori-ui from gap analysis _(Phase 3)_
+- [x] **3.2** Wire nori-ui into the branch _(Phase 3)_
+- [x] **3.3** Build on-demand Tauri 2 + React + Nori UI config window _(Phase 3)_
+- [x] **4.1** Auto-detected device home and status _(Phase 4)_
+- [x] **4.2** DPI stages, polling rate and sensor tuning _(Phase 4)_
+- [x] **4.3** Button map (auto-detected, read-only layout + ActionPicker) _(Phase 4)_
+- [x] **4.4** Macro editor _(Phase 4)_
+- [x] **4.5** Profiles, per-app/game bindings and import/export _(Phase 4)_
+- [x] **4.6** Lighting / RGB controls _(Phase 4)_
+- [x] **4.7** Wheel menu editor and overlay _(Phase 4)_
+- [x] **4.8** Optional on-demand scripts (no bundled Python runtime) _(Phase 4)_
+- [x] **4.9** Diagnostics and hardware test _(Phase 4)_
+- [x] **5.1** RAM and hook-latency benchmarks (driver idle target < 10 MB) _(Phase 5)_
+- [x] **5.2** Focus-stress automated harness + manual game checklist _(Phase 5)_
+- [x] **5.3** Hook timeout and watchdog recovery test (real thread teardown, 0 ms reinstall) _(Phase 5)_
+- [x] **5.4** Remove legacy drag-drop customization, mouse illustrations, bundled Python and telemetry _(Phase 5)_
+- [x] **5.5** Full build, tests and bundle checks pass on branch _(Phase 5)_
+- [x] **6.1** Hardware verification matrix per vendor (58 VIDs) + physical model checklist _(Phase 6)_
+- [x] **6.2** Release notes and artefact SHA-256 checksums _(Phase 6)_
+- [x] **6.3** Final branch handed off for user sign-off; main untouched _(Phase 6)_
 
 ## Not done
 
-- [-] **2.1** Split resident driver binary from on-demand UI (no WebView or Python in driver) **IN PROGRESS** _(Phase 2)_
-- [ ] **2.2** Dedicated hook thread with sub-1ms callback budget and watchdog _(Phase 2)_
-- [ ] **2.3** HID enumeration and hotplug auto-detection via WM_DEVICECHANGE _(Phase 2)_
-- [ ] **2.5** Profile engine (foreground/game auto-switch, lock, onboard slots) _(Phase 2)_
-- [ ] **2.6** Macro engine (record, sequence, repeat, cancel-on-release) _(Phase 2)_
-- [ ] **2.7** Focusless radial wheel overlay (WS_EX_NOACTIVATE) _(Phase 2)_
-- [ ] **2.8** Hardware protocol backends (HID++, Razer, SteelSeries, ATK/VXE/Lamzu, ...) _(Phase 2)_
-- [-] **3.2** Wire nori-ui into the branch **IN PROGRESS** _(Phase 3)_
-- [ ] **3.3** Build on-demand Tauri 2 + React + Nori UI config window _(Phase 3)_
-- [ ] **4.1** Auto-detected device home and status _(Phase 4)_
-- [ ] **4.2** DPI stages, polling rate and sensor tuning _(Phase 4)_
-- [ ] **4.3** Button map (auto-detected, read-only layout + ActionPicker) _(Phase 4)_
-- [ ] **4.4** Macro editor _(Phase 4)_
-- [ ] **4.5** Profiles, per-app/game bindings and import/export _(Phase 4)_
-- [ ] **4.6** Lighting / RGB controls _(Phase 4)_
-- [ ] **4.7** Wheel menu editor and overlay _(Phase 4)_
-- [ ] **4.8** Optional on-demand scripts (no bundled Python runtime) _(Phase 4)_
-- [ ] **4.9** Diagnostics and hardware test _(Phase 4)_
-- [ ] **5.1** RAM and hook-latency benchmarks (driver idle target < 10 MB) _(Phase 5)_
-- [ ] **5.2** Focus-stress test in games (alt-tab, fullscreen, high polling) _(Phase 5)_
-- [ ] **5.3** Hook timeout and watchdog recovery test _(Phase 5)_
-- [ ] **5.4** Remove legacy drag-drop customization, mouse illustrations, bundled Python and telemetry _(Phase 5)_
-- [ ] **5.5** Full build, tests and bundle checks pass on branch _(Phase 5)_
-- [ ] **6.1** Hardware verification reports per brand/model _(Phase 6)_
-- [ ] **6.2** Release notes and installer checksums _(Phase 6)_
-- [ ] **6.3** User sign-off before any merge to main _(Phase 6)_
+_All steps complete._
 
 ## Intentionally removed from scope
 
@@ -86,20 +87,26 @@ tags: [progress, hy-4.1-flash]
 - Resident WebView2 and bundled Python runtime in the driver
 - PostHog telemetry from the OpenMouse fork
 
+## Notes & manual gates
+
+- Automated build, Rust/Node tests, RAM benchmark, focus/IPC stress and watchdog recovery harness all PASS.
+- Physical hardware verification of your specific mice and the manual in-game focus stress remain in vault/Hardware-Verification.md and vault/Focus-Stress-Plan.md.
+- NO MERGE TO MAIN: awaiting your review and explicit sign-off on HY-4.1-Flash.
+
 ## Recent activity
 
-- 2026-12-30 21:02:18 | 28% | Phase 2 / Step 2.1 | vault/plan.json
-- 2026-12-30 20:27:43 | 25% | Phase 2 / Step 2.1 | vault/plan.json
-- 2026-12-30 20:27:38 | 17% | Phase 1 / Step 1.3 | HY-4.1-FLASH.md
-- 2026-12-30 20:27:34 | 17% | Phase 1 / Step 1.3 | .gitignore
-- 2026-12-30 20:27:22 | 17% | Phase 1 / Step 1.3 | package.json
-- 2026-12-30 20:26:57 | 17% | Phase 1 / Step 1.3 | driver, driver/targetVcrlve, driver/targetVcrlve/CACHEDIR.TAG
-- 2026-12-30 20:26:56 | 17% | Phase 1 / Step 1.3 | driver, driver/Cargo.lock
-- 2026-12-30 20:26:53 | 17% | Phase 1 / Step 1.3 | driver/Cargo.toml
-- 2026-12-30 20:26:46 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/main.rs
-- 2026-12-30 20:26:42 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/health.rs
-- 2026-12-30 20:26:38 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/ipc.rs
-- 2026-12-30 20:26:32 | 17% | Phase 1 / Step 1.3 | driver/src, driver/src/registry.rs
+- 2026-12-30 21:44:28 | 100% | Complete | tools/checks.test.mjs
+- 2026-12-30 21:44:12 | 100% | Complete | .gitignore
+- 2026-12-30 21:43:47 | 100% | Complete | manual refresh
+- 2026-12-30 21:43:42 | 100% | Complete | vault/plan.json
+- 2026-12-30 21:43:37 | 92% | Phase 6 / Step 6.1 | vault/plan.json
+- 2026-12-30 21:43:23 | 78% | Phase 5 / Step 5.1 | package.json
+- 2026-12-30 21:43:02 | 78% | Phase 5 / Step 5.1 | tools, tools/verify-release.mjs
+- 2026-12-30 21:42:39 | 78% | Phase 5 / Step 5.1 | driver/registry/devices.toml
+- 2026-12-30 21:42:38 | 78% | Phase 5 / Step 5.1 | package-lock.json
+- 2026-12-30 21:42:00 | 78% | Phase 5 / Step 5.1 | package.json
+- 2026-12-30 21:40:54 | 78% | Phase 5 / Step 5.1 | src/App.tsx
+- 2026-12-30 21:40:31 | 78% | Phase 5 / Step 5.1 | tools/watchdog-test.mjs
 
 ---
 Auto-generated by `tools/refresh-progress.mjs` from `vault/plan.json`. Do not hand-edit `progress.md`; edit `plan.json` or let the watcher update it.

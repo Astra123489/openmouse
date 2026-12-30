@@ -1,6 +1,7 @@
 node_modules/
 dist/
 driver/target/
+ui/src-tauri/target/
 /preview/
 CHANGELOG.md
 .DS_Store

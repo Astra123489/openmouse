@@ -1,5 +1,5 @@
 //! Auto-detection registry generated from @openmouse/protocol's
-//! SUPPORTED_HID_FILTERS (836 filters / 65 vendors as of protocol 0.95.0).
+//! SUPPORTED_HID_FILTERS (810 valid filters / 58 vendors as of protocol 0.95.0; 26 invalid upstream entries skipped).
 //!
 //! Regenerate with: node tools/sync-registry.mjs
 
@@ -50,7 +50,7 @@ impl Registry {
         })
     }
 
-    pub fn load(path: impl AsRef<Path>) -> Result<Self, Box<dyn std::error::Error>> {
+    pub fn load(path: impl AsRef<Path>) -> anyhow::Result<Self> {
         let text = std::fs::read_to_string(path)?;
         Ok(Self::from_toml_str(&text)?)
     }

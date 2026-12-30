@@ -194,12 +194,17 @@
   },
   "active": "7fcf6cf7bde6c0c6",
   "lastOpenFiles": [
+    "Release-Notes.md",
+    "Hardware-Verification.md",
+    "Focus-Stress-Plan.md",
+    "benchmarks.md",
+    "Nori-UI-Gap-Analysis.md",
+    "progress.md",
     "IPC-Protocol.md",
     "templates/Step-Note.md",
     "README.md",
     "Auto-Detection-Spec.md",
     "Stability-Contract.md",
-    "Feature-Inventory.md",
-    "Nori-UI-Gap-Analysis.md"
+    "Feature-Inventory.md"
   ]
 }

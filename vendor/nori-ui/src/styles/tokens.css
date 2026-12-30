@@ -1,0 +1,159 @@
+/*
+ * Nori UI — Design Tokens
+ *
+ * Extracted from Macro Wheel's "Duolingo dark" skin (itself modelled on Freebuff's dark UI),
+ * generalised to brand-neutral `--nori-*` custom properties so any project can use them.
+ *
+ * The look in one paragraph:
+ * - Near-black neutral surfaces with at most a breath of green-grey (#080908 → #202320), never blue-tinted.
+ * - Matte controls: flat fills, hairline borders, squircle corners, type in the 500–700 band.
+ * - Depth comes from an outer ring + bottom drop in a lighter shade of the control's own fill
+ *   (color-mix 20% white into fill). Solid accent fills skip the ring and use a darker ledge of the accent.
+ *   Pressing translates the control down onto its ledge and collapses the drop, keeping the ring.
+ * - One leaf green (#6da34d) for primary action and selected states; Nunito for typography.
+ */
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./fonts/nunito-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+
+  /* --- Surfaces, lowest to highest ------------------------------------------------ */
+  --nori-bg: #080908;
+  --nori-surface: #0c0e0d;
+  --nori-panel: #111312;
+  --nori-card: #151816;
+  --nori-popover: #1a1d1a;
+  --nori-field: #1a1d1a;
+  --nori-raised: #1f221f;
+  --nori-raised-hover: #2a2e2a;
+  --nori-raised-press: #313531;
+  --nori-track: #222622;
+  --nori-inset: #0d0f0e;
+
+  /* --- Lines, rings and edges ----------------------------------------------------- */
+  --nori-border-subtle: #1f221f;
+  --nori-border: #252925;
+  --nori-border-strong: #3a3f39;
+  --nori-matte-edge: rgba(255, 255, 255, 0.07);
+  --nori-matte-edge-strong: rgba(255, 255, 255, 0.12);
+  --nori-field-focus: #71776e;
+  --nori-track-ring: #4d524d;
+  --nori-white: #ffffff;
+
+  /* --- Text, strongest to faintest ------------------------------------------------ */
+  --nori-text-strong: #ffffff;
+  --nori-text: #ebecea;
+  --nori-text-label: #d3d6d1;
+  --nori-text-secondary: #acafab;
+  --nori-text-muted: #919590;
+  --nori-text-placeholder: #919590;
+  --nori-text-faint: #6f746e;
+
+  /* --- Brand / primary action: leaf green ----------------------------------------- */
+  --nori-accent: #6da34d;
+  --nori-accent-bright: #7cb35a;
+  --nori-accent-hover: #578c32;
+  --nori-accent-deep: #3f6c11;
+  --nori-accent-soft: #99bf82;
+  --nori-accent-tint: #25361d;
+  --nori-accent-tint-deep: #182414;
+  --nori-on-accent: #ffffff;
+
+  /* --- Destructive action ---------------------------------------------------------- */
+  --nori-danger: #c93b44;
+  --nori-danger-bright: #d6525b;
+  --nori-danger-dark: #9a2b32;
+  --nori-danger-text: #e7a3a3;
+  --nori-danger-tint: #4a1f1f;
+  --nori-danger-tint-deep: #2a1515;
+  --nori-danger-border: #6e2a2a;
+  --nori-on-danger: #ffffff;
+
+  /* --- Semantic & supporting accents ----------------------------------------------- */
+  --nori-info: #8fd0cf;
+  --nori-info-bright: #c1f5f4;
+  --nori-blue: #7fb4d6;
+  --nori-blue-dark: #4f7f9f;
+  --nori-gold: #d8a14a;
+  --nori-gold-dark: #8a6423;
+  --nori-purple: #d98fd0;
+  --nori-purple-dark: #8f4f88;
+  --nori-teal: #6fb7b3;
+  --nori-orange: #e08a3c;
+  --nori-pink: #e6a1c4;
+
+  /* --- Elevation: outer ring + bottom ledge ----------------------------------------
+   * Outer shadows (not inset) so a transparent border never leaves a gap between ring and drop.
+   */
+  --nori-ring: color-mix(in srgb, var(--nori-white) 20%, var(--nori-raised));
+  --nori-elev-raise: 0 0 0 1.5px var(--nori-ring), 0 3px 0 var(--nori-ring);
+  --nori-elev-raise-sm: 0 0 0 1px var(--nori-ring), 0 2px 0 var(--nori-ring);
+  --nori-elev-press: 0 0 0 1.5px var(--nori-ring);
+  --nori-elev-press-sm: 0 0 0 1px var(--nori-ring);
+
+  --nori-elev-accent: 0 3px 0 var(--nori-accent-deep);
+  --nori-elev-accent-sm: 0 2px 0 var(--nori-accent-deep);
+  --nori-elev-accent-press: 0 0 0 var(--nori-accent-deep);
+
+  --nori-elev-danger: 0 3px 0 var(--nori-danger-dark);
+  --nori-elev-danger-sm: 0 2px 0 var(--nori-danger-dark);
+  --nori-elev-danger-press: 0 0 0 var(--nori-danger-dark);
+
+  --nori-elev-track: 0 0 0 1.5px var(--nori-track-ring), 0 3px 0 var(--nori-track-ring);
+
+  /* Floating surfaces only: menus and dialogs get real drop shadows. */
+  --nori-shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --nori-shadow-dialog: 0 24px 70px rgba(0, 0, 0, 0.62);
+  --nori-scrim: rgba(0, 0, 0, 0.72);
+
+  /* --- Corner radius & corner shape ------------------------------------------------ */
+  --nori-radius-xs: 4px;
+  --nori-radius-sm: 6px;
+  --nori-radius-md: 10px;
+  --nori-radius-lg: 12px;
+  --nori-radius-xl: 14px;
+  --nori-radius-2xl: 16px;
+  --nori-radius-popup: 20px;
+  --nori-radius-dialog: 24px;
+  --nori-radius-full: 9999px;
+  --nori-corner-shape: squircle;
+
+  /* --- Typography (weights stay in the 500–700 band; no tracked capitals) ---------- */
+  --nori-font-sans: 'Nunito', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --nori-font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+
+  --nori-text-3xl: 28px;
+  --nori-text-2xl: 21px;
+  --nori-text-xl: 19px;
+  --nori-text-lg: 16px;
+  --nori-text-md: 13px;
+  --nori-text-sm: 12px;
+  --nori-text-xs: 11px;
+  --nori-text-2xs: 10px;
+
+  --nori-weight-regular: 500;
+  --nori-weight-medium: 600;
+  --nori-weight-semibold: 650;
+  --nori-weight-bold: 700;
+
+  /* --- Motion ----------------------------------------------------------------------- */
+  --nori-duration-fast: 130ms;
+  --nori-duration-base: 220ms;
+  --nori-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --nori-ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Spacing ---------------------------------------------------------------------- */
+  --nori-space-1: 4px;
+  --nori-space-2: 8px;
+  --nori-space-3: 12px;
+  --nori-space-4: 16px;
+  --nori-space-5: 20px;
+  --nori-space-6: 24px;
+}
