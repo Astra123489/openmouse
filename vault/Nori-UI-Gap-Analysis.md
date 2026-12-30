@@ -14,7 +14,7 @@ tags: [nori-ui, component-gaps, spec]
 | Priority | Count | Meaning |
 | --- | ---: | --- |
 | P0 | 9 | Required for core HY 4.1 Flash screens; cannot ship UI without them |
-| P1 | 10 | Needed for full feature parity with current UniHub / OpenMouse |
+| P1 | 11 | Needed for full feature parity with current UniHub / OpenMouse |
 | P2 | 5 | Quality-of-life / robustness |
 
 Nori UI already covers: `Button`, `IconButton`, `SegmentedControl`, `Input`, `Field`, `Textarea`, `Select`, `Checkbox`, `Switch`, `Slider`, `SelectMenu`, `Combobox`, `NumberInput`, `ShortcutRecorder`, `ColorPicker`, `Badge`, `Keycap`, `KeyCombo`, `Tag`, `Avatar`, `StatusDot`, `Card`, `Panel`, `Accordion`, `Stat`, `Alert`, `ProgressBar`, `Spinner`, `Skeleton`, `EmptyState`, `DropdownMenu`, `ContextMenu`, `Popover`, `Modal`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Toast`/`ToastProvider`/`useToast`, `CommandPalette`, `Table`, `LogConsole`, `Breadcrumb`, `Pagination`, `Stepper`, `SplitPane`, `Toolbar`, `StatusBar`, `TitleBar`, `Sidebar`, `Separator`, `ScrollArea`, `FileDropzone`.
