@@ -28,10 +28,20 @@ Non-negotiable rules for every commit on `HY-4.1-Flash`. The driver must never l
 
 | Component | Idle working set |
 | --- | ---: |
-| Resident driver (hook + HID + registry + IPC) | < 10 MB |
+| Resident driver (hook + HID + registry + IPC + tray) | **3–8 MB** (hard cap < 10 MB) |
 | Peak during macro playback | < 20 MB |
-| Config UI (only when explicitly opened) | < 80 MB |
+| Config UI window (only while explicitly open) | ~44–80 MB (WebView2) |
+| Config UI when closed | **0 MB** (WebView2 destroyed) |
 | Bundled Python runtime | 0 MB (removed) |
+
+### Mandatory destroy-on-close rule
+
+The current UniHub uses `window.hide()` for `close_to_tray`, which keeps WebView2 alive and wastes ~40–60 MB while the window is closed. HY 4.1 Flash forbids that:
+
+1. The resident driver owns the tray icon and all input/device state; it never requires a WebView2 window to exist.
+2. Closing the config window **destroys** the Tauri window and its WebView2 (`window.destroy()`), not `window.hide()`. Opening it again creates a fresh window and reconnects over the named pipe.
+3. No background webview, hidden window or JS timer may remain after close. Verify with `Get-Process` that no `WebView2` / `msedgewebview2` child process remains for this app after ~10 s.
+4. The driver's closed-window working set must stay in the 3–8 MB range over a 1-hour idle soak.
 
 ## Failure containment
 

@@ -5,6 +5,9 @@ tags: [nori-ui, component-gaps, spec]
 
 # Nori UI gap analysis
 
+> [!success] Resolved 2026-12-30
+> All 25 components below were implemented in local `G:/nori-ui` v0.4.0 (80 components total, `npm run typecheck` clean, 123/123 tests pass, `npm run build` OK). GitHub `Astra123489/nori-ui` main is still at v0.3.0 / 55 components until those changes are committed and pushed. This file is retained as the component contract and design rationale.
+
 **Library audited:** `Astra123489/nori-ui` v0.3.0 (55 React components, CSS custom properties, Nunito, dark matte squircle, MIT).
 **Consumer:** HY 4.1 Flash config UI (Tauri 2 + React 19).
 **Design constraint:** no drag-and-drop button customization, no selectable mouse illustrations. All reordering must be button/keyboard based; device representation is text/badge driven from auto-detection.

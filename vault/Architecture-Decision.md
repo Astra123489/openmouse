@@ -7,15 +7,27 @@ tags: [architecture, decision, stability, ram]
 
 ## Decision
 
-**Rust native resident driver + Tauri 2 / React / Nori UI configuration window that is closed during gameplay.**
+**Rust native resident driver + Tauri 2 / React / Nori UI configuration window with strict destroy-on-close (never `window.hide()`).**
+
+Confirmed 2026-12-30 after comparing closed-window RAM. When the window is closed, WebView2 must be fully destroyed; the tray icon and all input/device logic live in the resident Rust driver, so closed-window RAM is ~3–8 MB. WebView2 (~44–80 MB) exists only while the user has the config window open.
 
 | Layer | Technology | Resident in game? | Target RAM |
 | --- | --- | --- | --- |
 | Input + device driver | Rust 2024, Win32 `WH_MOUSE_LL` / `WH_KEYBOARD_LL`, HIDAPI / Win32 HID | Yes | 3–8 MB |
 | Device protocol | Rust port of `@openmouse/protocol` codecs + VID/PID registry | Yes (in driver) | < 2 MB |
-| Config UI | Tauri 2 + React 19 + `nori-ui` (55 existing components + gaps) | No — closed on demand | 0 MB when closed |
+| Config UI | Tauri 2 + React 19 + `nori-ui` v0.4.0 (80 components) | No — **destroyed** on close | 0 MB WebView2 when closed |
 | IPC | Named pipe `\\.\pipe\hy4flash`, JSON-lines + heartbeat | Driver-side listener only | negligible |
 | Python scripts | Optional, user-selected system Python, spawned with `CREATE_NO_WINDOW` only when a script runs | No | 0 MB idle |
+
+### RAM evidence
+
+| Measured app | Stack | Closed / tray | Open |
+| --- | --- | ---: | ---: |
+| PeriHub 0.17.0 (median of 7 clean-VM runs, Windows, 21 Dec 2026) | Tauri 2 + Svelte | **3 MB** | 44 MB |
+| TwinDesk Native 0.104.0 (same PC: Win 10 Pro 19045, i5-10400, 16 GB, RTX 3050) | Rust + egui 0.38.1 (glow/OpenGL), 1 process, 17.2 MB binary | 3–8 MB (with context teardown) | 74.4 MB WS / 84.2 MB private |
+| TwinDesk Electron 3.5.1 (8 processes, 245.8 MB exe) | Electron 44 / Chromium + Node | 875–896 MB | 895.6 MB |
+
+Conclusion: Nori UI does not prevent minimal RAM while the window is closed; **hide-instead-of-destroy does**. See `Stability-Contract.md` for the mandatory teardown rule.
 
 ## Why not the alternatives
 
