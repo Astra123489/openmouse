@@ -7,7 +7,7 @@
 use std::io::{BufRead, BufReader, Write};
 use std::process::Command;
 
-use tauri::command;
+use tauri::{Manager, command};
 
 const PIPE_NAME: &str = r"\\.\pipe\hy4flash";
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
@@ -41,27 +41,27 @@ fn driver_running() -> bool {
         .is_ok()
 }
 
-fn find_driver_exe() -> Option<std::path::PathBuf> {
+fn find_driver_exe(app: &tauri::AppHandle) -> Option<std::path::PathBuf> {
     let exe = std::env::current_exe().ok()?;
     let dir = exe.parent()?;
-    let direct = dir.join("hy4flash-driver.exe");
-    if direct.is_file() {
-        return Some(direct);
+    let mut candidates = vec![
+        dir.join("hy4flash-driver.exe"),
+        dir.join("resources").join("hy4flash-driver.exe"),
+    ];
+    if let Ok(resources) = app.path().resource_dir() {
+        candidates.push(resources.join("hy4flash-driver.exe"));
+        candidates.push(resources.join("resources").join("hy4flash-driver.exe"));
     }
-    let dev = dir
-        .join("../../../driver/target/release/hy4flash-driver.exe");
-    if dev.is_file() {
-        return Some(dev);
-    }
-    None
+    candidates.push(dir.join("../../../driver/target/release/hy4flash-driver.exe"));
+    candidates.into_iter().find(|p| p.is_file())
 }
 
 #[command]
-fn launch_driver() -> Result<String, String> {
+fn launch_driver(app: tauri::AppHandle) -> Result<String, String> {
     if driver_running() {
         return Ok("already_running".into());
     }
-    let path = find_driver_exe().ok_or("driver_executable_not_found")?;
+    let path = find_driver_exe(&app).ok_or("driver_executable_not_found")?;
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;

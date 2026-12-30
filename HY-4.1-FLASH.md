@@ -23,7 +23,9 @@ This branch is the from-scratch rebuild of the macro unit on top of the OpenMous
 ```bash
 npm ci
 npm run sync:registry          # refresh HID detection table from @openmouse/protocol
-npm run driver:test            # Rust driver core tests
+npm run driver:test            # Rust workspace tests
+npm run installer:build        # build HY4Flash_4.1.0_x64-setup.exe (NSIS)
+npm run release:verify         # regenerate hardware matrix + release notes/checksums
 npm run progress:refresh       # regenerate vault/progress.md once
 npm run progress:watch         # auto-refresh after every edit
 ```

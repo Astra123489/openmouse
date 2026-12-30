@@ -2,6 +2,7 @@ node_modules/
 dist/
 driver/target/
 ui/src-tauri/target/
+ui/src-tauri/resources/hy4flash-driver.exe
 /preview/
 CHANGELOG.md
 .DS_Store

@@ -26,6 +26,21 @@
     }
   },
   "bundle": {
-    "active": false
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "HY 4.1 Flash",
+    "shortDescription": "Low-RAM, focus-stable multi-brand mouse macro driver",
+    "longDescription": "HY 4.1 Flash pairs a ~8 MB resident Rust driver with an on-demand Nori UI configuration window that is destroyed on close.",
+    "category": "Utility",
+    "icon": ["icons/icon.ico"],
+    "resources": {
+      "resources/hy4flash-driver.exe": "hy4flash-driver.exe"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "silent": true,
+        "type": "downloadBootstrapper"
+      }
+    }
   }
 }

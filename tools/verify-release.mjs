@@ -99,6 +99,7 @@ const jsAsset = assets.find((f) => f.endsWith('.js'));
 const cssAsset = assets.find((f) => f.endsWith('.css'));
 
 const artefacts = [
+  ['HY4Flash_4.1.0_x64-setup.exe', 'Windows NSIS installer (driver + config window)'],
   ['driver/target/release/hy4flash-driver.exe', 'Resident native driver (release)'],
   ['ui/src-tauri/target/release/hy4flash-ui.exe', 'On-demand config window shell (release)'],
   ['driver/registry/devices.toml', 'Auto-detection HID registry'],

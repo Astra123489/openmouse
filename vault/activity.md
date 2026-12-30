@@ -206,3 +206,19 @@
 - 2026-12-30 21:44:12 | 100% | Complete | .gitignore
 - 2026-12-30 21:44:28 | 100% | Complete | tools/checks.test.mjs
 - 2026-12-30 21:45:01 | 100% | Complete | manual refresh
+- 2026-12-30 21:47:39 | 100% | Complete | ui/src-tauri/tauri.conf.json
+- 2026-12-30 21:47:43 | 100% | Complete | ui/src-tauri/src/lib.rs
+- 2026-12-30 21:47:46 | 100% | Complete | .gitignore
+- 2026-12-30 21:47:52 | 100% | Complete | tools, tools/build-installer.mjs
+- 2026-12-30 21:47:56 | 100% | Complete | tools/build-installer.mjs
+- 2026-12-30 21:48:00 | 100% | Complete | tools/build-installer.mjs
+- 2026-12-30 21:48:02 | 100% | Complete | package.json
+- 2026-12-30 21:48:12 | 100% | Complete | ui/src-tauri, ui/src-tauri/resources, ui/src-tauri/resources/hy4flash-driver.exe
+- 2026-12-30 21:48:37 | 100% | Complete | ui/src-tauri/src/lib.rs
+- 2026-12-30 21:48:48 | 100% | Complete | ui/src-tauri/resources/hy4flash-driver.exe
+- 2026-12-30 21:49:46 | 100% | Complete | HY4Flash_4.1.0_x64-setup.exe
+- 2026-12-30 21:50:23 | 100% | Complete | .installer-test, .installer-test/hy4flash-driver.exe, .installer-test/hy4flash-ui.exe, .installer-test/uninstall.exe
+- 2026-12-30 21:50:32 | 100% | Complete | .installer-test, .installer-test/hy4flash-driver.exe, .installer-test/hy4flash-ui.exe, .installer-test/uninstall.exe
+- 2026-12-30 21:50:37 | 100% | Complete | tools/verify-release.mjs
+- 2026-12-30 21:50:40 | 100% | Complete | HY-4.1-FLASH.md
+- 2026-12-30 21:50:57 | 100% | Complete | manual refresh

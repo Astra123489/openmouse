@@ -19,6 +19,7 @@
     "driver:focus": "node tools/focus-stress.mjs",
     "driver:bench": "node tools/bench-driver.mjs",
     "release:verify": "node tools/verify-release.mjs",
+    "installer:build": "node tools/build-installer.mjs",
     "check": "npm run build && npm run driver:test && npm test"
   },
   "dependencies": {
