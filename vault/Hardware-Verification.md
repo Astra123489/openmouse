@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Hardware Verification Matrix
 
-Generated: 2027-01-02T11:53:48.485Z
+Generated: 2027-01-02T12:09:40.959Z
 Source: `@openmouse/protocol@0.95.0` SUPPORTED_HID_FILTERS via `driver/registry/devices.toml`
 Coverage: **65 vendor IDs / 836 valid HID filters** (0 invalid upstream entries skipped; filters without a `pid` are vendor-wide wildcards, e.g. Logitech HID++)
 

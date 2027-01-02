@@ -27,7 +27,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 const WM_TRAYICON: u32 = WM_USER + 1;
 const UI_EXE: &str = "hy4flash-ui.exe";
-const ICON_BYTES: &[u8] = include_bytes!("../../ui/src-tauri/icons/icon.ico");
+const ICON_BYTES: &[u8] = include_bytes!("../../ui/src-tauri/icons/tray.ico");
 
 fn to_wide(value: &str) -> Vec<u16> {
     std::ffi::OsStr::new(value)
@@ -146,8 +146,8 @@ fn tray_main() {
             None,
             PCWSTR(icon_path.as_ptr()),
             IMAGE_ICON,
-            32,
-            32,
+            48,
+            48,
             LR_LOADFROMFILE,
         ) else {
             return;
