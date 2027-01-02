@@ -67,7 +67,7 @@ export function TopNav() {
             title={
               rawMode === "rebind"
                 ? "Rebind mode: raw mouse buttons pass through for 30 s (Ctrl+Alt+Shift+R to exit)"
-                : "Game mode: raw mouse buttons pass through to the focused application"
+                : "Game mode: selected mouse buttons pass through to the focused application"
             }
           >
             RAW INPUT

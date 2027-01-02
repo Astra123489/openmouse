@@ -15,6 +15,23 @@ pub const WHEEL_RIGHT: &str = "wheel.right";
 
 pub const HIDPP_PREFIX: &str = "hidpp.";
 
+/// Physical buttons that Windows delivers as native mouse button events and
+/// that a game's rebinder can therefore capture directly. Firmware-only
+/// controls (DPI Up/Down, DPI Shift, Profile Cycle, tilt) have no native
+/// Windows event and cannot be passed through to a game.
+pub const NATIVE_BUTTON_CONTROLS: &[&str] = &[
+    MOUSE_LEFT,
+    MOUSE_RIGHT,
+    MOUSE_MIDDLE,
+    MOUSE_BACK,
+    MOUSE_FORWARD,
+];
+
+pub fn is_native_button(id: &str) -> bool {
+    NATIVE_BUTTON_CONTROLS.contains(&id)
+}
+
+
 pub fn hidpp_control(control_id: u16) -> String {
     format!("{HIDPP_PREFIX}{control_id:04x}")
 }

@@ -1,6 +1,14 @@
 import type { AppSettings, LightingSettings, Profile, UiSkin, WheelSettings, WheelSlice } from "./types";
 
 export const DESKTOP_APPLICATION_ID = "desktop";
+/** Physical buttons Windows delivers as native mouse events (pass-through capable). */
+export const NATIVE_BUTTON_CONTROLS = [
+  "mouse.left",
+  "mouse.right",
+  "mouse.middle",
+  "mouse.back",
+  "mouse.forward",
+] as const;
 export const MIN_WHEEL_SLICES = 3;
 export const MAX_WHEEL_SLICES = 8;
 

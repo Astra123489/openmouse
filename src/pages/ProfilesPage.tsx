@@ -15,7 +15,8 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { Button, IconButton, Input, SettingsRow, Switch } from "nori-ui";
+import { Button, Chip, IconButton, Input } from "nori-ui";
+import { NATIVE_BUTTON_CONTROLS } from "../lib/defaults";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { TopNav } from "../components/TopNav";
 import {
@@ -29,8 +30,23 @@ import { useAppStore } from "../store/useAppStore";
 import { DESKTOP_APPLICATION_ID } from "../lib/defaults";
 import { applicationNameFromProcess, profilesForApplication } from "../lib/profiles";
 
+const SHORT_BUTTON_LABELS: Record<string, string> = {
+  "mouse.left": "LMB",
+  "mouse.right": "RMB",
+  "mouse.middle": "MMB",
+  "mouse.back": "B4",
+  "mouse.forward": "B5",
+  "wheel.left": "SL",
+  "wheel.right": "SR",
+  "mouse.sniper": "SNP",
+  "mouse.dpi_up": "DPI+",
+  "mouse.dpi_down": "DPI−",
+  "mouse.profile": "PRF",
+};
+
 export function ProfilesPage() {
   const config = useAppStore((state) => state.config);
+  const snapshot = useAppStore((state) => state.snapshot);
   const activeProfileId = useAppStore((state) => state.activeProfileId);
   const setActiveProfile = useAppStore((state) => state.setActiveProfile);
   const createApplication = useAppStore((state) => state.createApplication);
@@ -298,6 +314,14 @@ export function ProfilesPage() {
   }
 
   const isDesktop = selectedApp.id === DESKTOP_APPLICATION_ID;
+  const nativeControls = selectedApp.native_controls ?? [];
+  const controls = snapshot.devices[0]?.controls ?? [];
+  const toggleNativeControl = (controlId: string) => {
+    const next = nativeControls.includes(controlId)
+      ? nativeControls.filter((entry) => entry !== controlId)
+      : [...nativeControls, controlId];
+    updateApplication(selectedApp.id, { native_controls: next });
+  };
   const profileToDelete = profileToDeleteId
     ? config.profiles.find((profile) => profile.id === profileToDeleteId)
     : undefined;
@@ -704,28 +728,30 @@ export function ProfilesPage() {
                 {!isDesktop ? (
                   <>
                     <div className="application-field">
-                      <Input
-                        label="EXECUTABLE"
-                        value={draftProcess}
-                        onChange={(event) => setDraftProcess(event.target.value)}
-                        placeholder="game.exe or full path"
-                      />
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        className="browse-action application-input-action"
-                        title="Browse for an executable"
-                        aria-label="Browse for an executable"
-                        leftIcon={<FolderOpen size={13} />}
-                        onClick={() =>
-                          void pickExecutable((path) => {
-                            setDraftProcess(path);
-                            if (!draftName.trim()) setDraftName(applicationNameFromProcess(path));
-                          })
-                        }
-                      >
-                        Browse
-                      </Button>
+                      <div className="application-input-row">
+                        <Input
+                          label="EXECUTABLE"
+                          value={draftProcess}
+                          onChange={(event) => setDraftProcess(event.target.value)}
+                          placeholder="game.exe or full path"
+                        />
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          className="browse-action application-input-action"
+                          title="Browse for an executable"
+                          aria-label="Browse for an executable"
+                          leftIcon={<FolderOpen size={13} />}
+                          onClick={() =>
+                            void pickExecutable((path) => {
+                              setDraftProcess(path);
+                              if (!draftName.trim()) setDraftName(applicationNameFromProcess(path));
+                            })
+                          }
+                        >
+                          Browse
+                        </Button>
+                      </div>
                     </div>
                     <div className="application-field">
                       <Input
@@ -739,25 +765,43 @@ export function ProfilesPage() {
                 ) : null}
               </div>
 
-              <SettingsRow
-                title="Raw mouse buttons (game mode)"
-                description={
-                  isDesktop
-                    ? "Select a specific application to enable game mode."
-                    : "Pass physical mouse buttons straight through while this app is focused. Games that record mouse inputs (e.g. Valorant) will bind Middle Mouse instead of the keys we inject."
-                }
-                disabled={isDesktop}
-                control={
-                  <Switch
-                    checked={Boolean(selectedApp.raw_mouse_buttons)}
-                    disabled={isDesktop}
-                    aria-label="Raw mouse buttons (game mode)"
-                    onChange={(checked) =>
-                      updateApplication(selectedApp.id, { raw_mouse_buttons: checked })
-                    }
-                  />
-                }
-              />
+              {isDesktop ? null : (
+                <div className="native-controls-panel">
+                  <div className="panel-eyebrow">BUTTONS LEFT NATIVE FOR THIS APP</div>
+                  <p>
+                    Selected buttons pass straight through while {selectedApp.name} is focused, so
+                    its rebinder sees the real mouse button instead of our injected keys. Unselected
+                    buttons keep their UniHub assignments.
+                  </p>
+                  <div className="native-control-chips">
+                    {controls.map((control) => {
+                      const native = NATIVE_BUTTON_CONTROLS.includes(
+                        control.id as (typeof NATIVE_BUTTON_CONTROLS)[number],
+                      );
+                      const selected = nativeControls.includes(control.id);
+                      return (
+                        <Chip
+                          key={control.id}
+                          selected={selected}
+                          disabled={!native}
+                          title={
+                            native
+                              ? `${control.label} — pass through natively`
+                              : `${control.label}: no native Windows button event, cannot be passed through`
+                          }
+                          onSelect={() => toggleNativeControl(control.id)}
+                        >
+                          {SHORT_BUTTON_LABELS[control.id] ?? control.label}
+                        </Chip>
+                      );
+                    })}
+                  </div>
+                  <span className="native-controls-note">
+                    Greyed controls (DPI Shift, DPI Up/Down, Profile Cycle, Scroll Left/Right) are
+                    HID++ buttons with no native Windows mouse event.
+                  </span>
+                </div>
+              )}
 
               <div className="application-settings-footer">
                 <Button variant="secondary" size="sm" onClick={saveApplication}>

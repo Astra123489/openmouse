@@ -29,7 +29,7 @@ import type {
   Script,
   WheelSettings,
 } from "../lib/types";
-import { DESKTOP_APPLICATION_ID } from "../lib/defaults";
+import { DESKTOP_APPLICATION_ID, NATIVE_BUTTON_CONTROLS } from "../lib/defaults";
 import {
   applicationNameFromProcess,
   desktopProfile as activeDesktopProfile,
@@ -101,7 +101,12 @@ interface AppStore {
   }) => string | null;
   updateApplication: (
     applicationId: string,
-    patch: { name?: string; process?: string; title_contains?: string; raw_mouse_buttons?: boolean },
+    patch: {
+      name?: string;
+      process?: string;
+      title_contains?: string;
+      native_controls?: string[];
+    },
   ) => void;
   deleteApplication: (applicationId: string) => void;
   createProfile: (applicationId: string, name?: string) => void;
@@ -682,8 +687,10 @@ export const useAppStore = create<AppStore>((set, get) => {
           app.title_contains = normalizeTitleFilter(patch.title_contains);
         }
       }
-      if (patch.raw_mouse_buttons !== undefined) {
-        app.raw_mouse_buttons = patch.raw_mouse_buttons;
+      if (patch.native_controls !== undefined) {
+        app.native_controls = patch.native_controls.filter((id) =>
+          NATIVE_BUTTON_CONTROLS.includes(id as (typeof NATIVE_BUTTON_CONTROLS)[number]),
+        );
       }
       commitConfig(next);
       get().notify("Application updated");

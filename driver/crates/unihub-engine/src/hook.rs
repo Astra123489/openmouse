@@ -344,7 +344,7 @@ fn is_identity_mouse(control: &str, action: &Action) -> bool {
 }
 
 pub(crate) fn handle_button(shared: &Arc<Shared>, control: &'static str, down: bool) -> bool {
-    if shared.is_suspended() {
+    if shared.is_suspended() || shared.is_control_native(control) {
         return false;
     }
     // While the wheel is open every control except the activation is the
@@ -443,7 +443,7 @@ pub(crate) fn handle_button(shared: &Arc<Shared>, control: &'static str, down: b
 }
 
 pub(crate) fn handle_wheel(shared: &Arc<Shared>, control: &'static str) -> bool {
-    if shared.is_suspended() {
+    if shared.is_suspended() || shared.is_control_native(control) {
         return false;
     }
     if crate::wheel::is_active(shared) {

@@ -178,10 +178,10 @@ impl DriverRuntime {
                                                 .eq_ignore_ascii_case(&entry.process))
                                 });
                                 if let Some(engine) = rt.current_engine() {
-                                    engine.set_foreground_passthrough(
-                                        binding
-                                            .map(|entry| entry.raw_mouse_buttons)
-                                            .unwrap_or(false),
+                                    engine.set_foreground_native_controls(
+                                        &binding
+                                            .map(|entry| entry.native_controls.clone())
+                                            .unwrap_or_default(),
                                     );
                                 }
                                 if !rt.profile_locked.load(Ordering::Relaxed) {

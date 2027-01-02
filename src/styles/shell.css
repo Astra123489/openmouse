@@ -1357,16 +1357,19 @@
 
 .application-input-row {
   display: flex;
-  gap: 4px;
+  align-items: center;
+  gap: 6px;
 }
 
-.application-input-row > input {
+.application-input-row > input,
+.application-input-row > .nori-input-wrap {
   flex: 1;
   min-width: 0;
 }
 
 .application-input-action {
   height: 32px;
+  align-self: flex-end;
 }
 
 .browse-action {
@@ -1398,6 +1401,35 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: 16px;
+}
+
+.native-controls-panel {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #ffffff10;
+  border-radius: 8px;
+  background: var(--surface-low);
+}
+
+.native-controls-panel p {
+  margin: 7px 0 10px;
+  color: #9a9ca3;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.native-control-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.native-controls-note {
+  display: block;
+  margin-top: 10px;
+  color: #7f8187;
+  font-size: 10px;
+  line-height: 1.45;
 }
 
 @media (max-width: 1180px) {

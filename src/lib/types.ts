@@ -127,7 +127,9 @@ export interface Application {
   title_contains?: string;
   active_profile_id: string;
   default_profile_id: string;
-  /** Game mode: pass physical mouse buttons straight through while this app is focused. */
+  /** Physical buttons left native while this app is focused (per-button passthrough). */
+  native_controls?: string[];
+  /** Legacy all-or-nothing flag from the first game-mode build; normalized to native_controls. */
   raw_mouse_buttons?: boolean;
 }
 

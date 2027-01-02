@@ -95,10 +95,11 @@ pub struct EngineStatus {
     pub scripts: usize,
     pub gshift: bool,
     pub suspended: bool,
-    /// True while any source (manual suspend, game mode or rebind mode) is
-    /// passing raw mouse buttons straight through to Windows.
+    /// True while a timed rebind window, manual suspend, or per-button native
+    /// passthrough is active for the focused application.
     pub passthrough: bool,
     pub rebind_active: bool,
+    /// True while the focused application has at least one native button.
     pub foreground_passthrough: bool,
 }
 
@@ -125,8 +126,9 @@ pub(crate) struct Shared {
     pub(crate) gshift: AtomicBool,
     /// Toggled by Ctrl+Alt+Shift+Q (emergency suspend) or IPC.
     pub(crate) suspended: AtomicBool,
-    /// True while a foreground application has "Raw mouse buttons (game mode)" enabled.
-    pub(crate) foreground_passthrough: AtomicBool,
+    /// Controls left native for the currently focused application; other
+    /// controls keep their UniHub assignments.
+    pub(crate) foreground_native_controls: RwLock<HashSet<String>>,
     /// Timed rebind window (Ctrl+Alt+Shift+R or Settings button).
     pub(crate) rebind_until: Mutex<Option<Instant>>,
     pub(crate) press_state: Mutex<PressState>,
@@ -170,15 +172,17 @@ impl Shared {
         self.queue(Job::ReleaseAll);
     }
 
-    /// Rebinding in a game must never see injected keys. Any of these sources
-    /// bypasses the mapping hooks so Windows delivers physical buttons natively.
+    /// All buttons bypass mapping during emergency suspend or a timed rebind
+    /// window. Per-button native passthrough is checked separately in
+    /// `handle_button` so the other controls keep their assignments.
     pub(crate) fn is_suspended(&self) -> bool {
-        if self.suspended.load(Ordering::Relaxed)
-            || self.foreground_passthrough.load(Ordering::Relaxed)
-        {
-            return true;
-        }
-        self.rebind_active()
+        self.suspended.load(Ordering::Relaxed) || self.rebind_active()
+    }
+
+    pub(crate) fn is_control_native(&self, control: &str) -> bool {
+        self.foreground_native_controls
+            .read()
+            .is_ok_and(|controls| controls.contains(control))
     }
 
     pub(crate) fn rebind_active(&self) -> bool {
@@ -241,7 +245,7 @@ impl Engine {
             jobs: job_tx,
             gshift: AtomicBool::new(false),
             suspended: AtomicBool::new(false),
-            foreground_passthrough: AtomicBool::new(false),
+            foreground_native_controls: RwLock::new(HashSet::new()),
             rebind_until: Mutex::new(None),
             press_state: Mutex::new(PressState::default()),
             wheel_latch: Mutex::new(HashMap::new()),
@@ -315,12 +319,21 @@ impl Engine {
         self.shared.is_suspended()
     }
 
-    /// Called by the foreground watcher when the focused application has
-    /// "Raw mouse buttons (game mode)" enabled.
-    pub fn set_foreground_passthrough(&self, enabled: bool) {
-        if self.shared.foreground_passthrough.swap(enabled, Ordering::Relaxed) && enabled {
-            self.shared.release_all();
+    /// Called by the foreground watcher with the focused app's list of
+    /// physical buttons to leave native (the rest stay UniHub-assigned).
+    pub fn set_foreground_native_controls(&self, controls: &[String]) {
+        let next: HashSet<String> = controls
+            .iter()
+            .filter(|id| unihub_core::controls::is_native_button(id))
+            .cloned()
+            .collect();
+        if let Ok(mut guard) = self.shared.foreground_native_controls.write() {
+            if *guard == next {
+                return;
+            }
+            *guard = next;
         }
+        self.shared.release_all();
     }
 
     /// Temporarily bypasses all remapping so an app's input recorder sees the
@@ -359,12 +372,18 @@ impl Engine {
                 .unwrap_or(0),
             gshift: self.shared.gshift.load(Ordering::Relaxed),
             suspended: self.shared.suspended.load(Ordering::Relaxed),
-            passthrough: self.shared.is_suspended(),
+            passthrough: self.shared.is_suspended()
+                || !self
+                    .shared
+                    .foreground_native_controls
+                    .read()
+                    .is_ok_and(|controls| controls.is_empty()),
             rebind_active: self.shared.rebind_active(),
             foreground_passthrough: self
                 .shared
-                .foreground_passthrough
-                .load(Ordering::Relaxed),
+                .foreground_native_controls
+                .read()
+                .is_ok_and(|controls| !controls.is_empty()),
         }
     }
 
@@ -554,7 +573,7 @@ mod tests {
             jobs: tx,
             gshift: AtomicBool::new(false),
             suspended: AtomicBool::new(false),
-            foreground_passthrough: AtomicBool::new(false),
+            foreground_native_controls: RwLock::new(HashSet::new()),
             rebind_until: Mutex::new(None),
             press_state: Mutex::new(PressState::default()),
             wheel_latch: Mutex::new(HashMap::new()),
@@ -569,9 +588,14 @@ mod tests {
         assert!(!shared.is_suspended());
         assert!(!shared.rebind_active());
 
-        shared.foreground_passthrough.store(true, Ordering::Relaxed);
-        assert!(shared.is_suspended());
-        shared.foreground_passthrough.store(false, Ordering::Relaxed);
+        shared
+            .foreground_native_controls
+            .write()
+            .unwrap()
+            .insert("mouse.middle".into());
+        assert!(!shared.is_suspended());
+        assert!(shared.is_control_native("mouse.middle"));
+        assert!(!shared.is_control_native("mouse.left"));
 
         shared.activate_rebind_mode_for(Duration::from_secs(30));
         assert!(shared.is_suspended());

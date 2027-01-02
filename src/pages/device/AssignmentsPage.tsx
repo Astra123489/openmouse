@@ -361,7 +361,7 @@ export function AssignmentsPage() {
           : engineInfo.rebind_active
             ? "REBIND MODE"
             : engineInfo.game_mode_active
-              ? "RAW MOUSE (GAME MODE)"
+              ? "RAW BUTTONS (PARTIAL)"
               : "ENGINE ACTIVE";
   const engineState = !isTauri
     ? "preview"

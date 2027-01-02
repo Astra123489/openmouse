@@ -55,11 +55,12 @@ pub struct Application {
     pub title_contains: Option<String>,
     pub active_profile_id: String,
     pub default_profile_id: String,
-    /// "Raw mouse buttons (game mode)": pass physical mouse buttons straight
-    /// through while this app is focused, so games that record button inputs
-    /// bind Middle Mouse instead of our injected keyboard shortcut.
+    /// "Buttons left native for this app": physical mouse buttons passed
+    /// straight through while this app is focused so its rebinder sees the
+    /// real button instead of our injected shortcut. Other controls keep their
+    /// UniHub assignments.
     #[serde(default)]
-    pub raw_mouse_buttons: bool,
+    pub native_controls: Vec<String>,
 }
 
 impl Application {
@@ -71,7 +72,7 @@ impl Application {
             title_contains: None,
             active_profile_id: String::new(),
             default_profile_id: String::new(),
-            raw_mouse_buttons: false,
+            native_controls: Vec::new(),
         }
     }
 

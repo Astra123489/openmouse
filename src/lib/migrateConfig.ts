@@ -22,6 +22,7 @@ import {
   MAX_WHEEL_SLICES,
   MIN_WHEEL_SLICES,
   DESKTOP_APPLICATION_ID,
+  NATIVE_BUTTON_CONTROLS,
   normalizeSkin,
 } from "./defaults";
 import { applicationNameFromProcess, normalizeTitleFilter } from "./profiles";
@@ -151,6 +152,17 @@ export function normalizeConfig(config: Config): Config {
   delete (savedSettings as Record<string, unknown>).mouse_finish;
   return {
     ...config,
+    applications: (config.applications ?? []).map((app) => {
+      const { raw_mouse_buttons: _legacy, ...rest } = app;
+      const native = Array.isArray(app.native_controls)
+        ? app.native_controls.filter((id) =>
+            NATIVE_BUTTON_CONTROLS.includes(id as (typeof NATIVE_BUTTON_CONTROLS)[number]),
+          )
+        : app.raw_mouse_buttons
+          ? [...NATIVE_BUTTON_CONTROLS]
+          : [];
+      return { ...rest, native_controls: native };
+    }),
     macros: (config.macros ?? []).map((macro) => normalizeMacro(macro as LegacyMacro)),
     scripts,
     settings: {
