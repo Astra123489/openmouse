@@ -101,7 +101,7 @@ interface AppStore {
   }) => string | null;
   updateApplication: (
     applicationId: string,
-    patch: { name?: string; process?: string; title_contains?: string },
+    patch: { name?: string; process?: string; title_contains?: string; raw_mouse_buttons?: boolean },
   ) => void;
   deleteApplication: (applicationId: string) => void;
   createProfile: (applicationId: string, name?: string) => void;
@@ -681,6 +681,9 @@ export const useAppStore = create<AppStore>((set, get) => {
         } else if ("title_contains" in patch) {
           app.title_contains = normalizeTitleFilter(patch.title_contains);
         }
+      }
+      if (patch.raw_mouse_buttons !== undefined) {
+        app.raw_mouse_buttons = patch.raw_mouse_buttons;
       }
       commitConfig(next);
       get().notify("Application updated");

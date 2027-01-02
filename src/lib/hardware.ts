@@ -114,6 +114,8 @@ export interface EngineStatus {
   scripts: number;
   gshift: boolean;
   suspended: boolean;
+  rebind_active?: boolean;
+  game_mode_active?: boolean;
 }
 
 const CONTROL_GROUPS: ControlGroup[] = ["primary", "side", "wheel", "dpi", "custom"];
@@ -345,6 +347,8 @@ export async function engineStatus(): Promise<EngineStatus | null> {
       scripts: 0,
       gshift: false,
       suspended: false,
+      rebind_active: state.health.rebind_active ?? false,
+      game_mode_active: state.health.game_mode_active ?? false,
     };
   } catch {
     return null;

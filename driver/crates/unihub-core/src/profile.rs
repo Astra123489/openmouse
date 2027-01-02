@@ -55,6 +55,11 @@ pub struct Application {
     pub title_contains: Option<String>,
     pub active_profile_id: String,
     pub default_profile_id: String,
+    /// "Raw mouse buttons (game mode)": pass physical mouse buttons straight
+    /// through while this app is focused, so games that record button inputs
+    /// bind Middle Mouse instead of our injected keyboard shortcut.
+    #[serde(default)]
+    pub raw_mouse_buttons: bool,
 }
 
 impl Application {
@@ -66,6 +71,7 @@ impl Application {
             title_contains: None,
             active_profile_id: String::new(),
             default_profile_id: String::new(),
+            raw_mouse_buttons: false,
         }
     }
 

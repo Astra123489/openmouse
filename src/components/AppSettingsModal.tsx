@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Cable, Info, RefreshCw, RotateCcw } from "lucide-react";
+import { Cable, Info, MousePointerClick, RefreshCw, RotateCcw } from "lucide-react";
 import { Alert, Badge, Button, Modal, SegmentedControl, SettingsRow, StatusDot } from "nori-ui";
+import { startRebindMode } from "../lib/backend";
 import type { UiSkin } from "../lib/types";
 import { useAppStore } from "../store/useAppStore";
 import { Toggle } from "./Toggle";
@@ -143,6 +144,29 @@ export function AppSettingsModal() {
             <kbd className="settings-modal-kbd">Q</kbd> at any time to pause all remapping. Press
             it again to resume. Held keys are released when remapping is paused.
           </Alert>
+          <SettingsRow
+            title="Rebind mode (30 seconds)"
+            description="Pass raw mouse buttons through so a game's key binder sees Middle Mouse instead of the keys we inject. Press Ctrl+Alt+Shift+R or click here, then bind your button in the game. Press again to exit early."
+            control={
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<MousePointerClick size={13} />}
+                onClick={() => {
+                  void startRebindMode().catch(() => {
+                    useAppStore
+                      .getState()
+                      .notify("Rebind mode requires the resident driver", "error");
+                  });
+                  useAppStore
+                    .getState()
+                    .notify("Raw mouse buttons active for 30 s — bind your button now");
+                }}
+              >
+                Start
+              </Button>
+            }
+          />
           <Alert tone="neutral" title="Running in the background">
             The resident driver owns the hooks, tray icon and device state. Closing this window
             destroys it completely so it uses no memory while closed; reopen it from the tray to

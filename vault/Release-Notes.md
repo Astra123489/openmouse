@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2027-01-02T10:06:56.341Z
+Generated: 2027-01-02T10:24:31.269Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
@@ -58,9 +58,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3008.8 KB | `776e5131caf2b71747296a56595feb23f87c11b431741d8e6bf21f9a342fb006` |
-| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2213.5 KB | `6d8f1bc00d582d90d2cd748a48059de635a7d196afa41e8fa0938c8246db2459` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9554.0 KB | `c837a54a46123277501bc6814ebe85482ab7dcc0aa321e4b81fab014eadf3835` |
+| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3012.8 KB | `f56197f0180eac40e25ff8ce921699d7c79c9a7347fc99ddc8cc5ae638167a6e` |
+| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2210.0 KB | `24dc3e4a451e034b5ebd76d274b994156916b2b9ed4733cd4a4bbba2a3bef46c` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9554.5 KB | `d3e0714d37020d5dabb4115f3d98e58e75ea6400e78eda151af1bec27610a34e` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 49.8 KB | `fb7aeab601eb7e3ce3898c113aa6752b2d41b72b54be6e6a309b322ac2e68539` |
-| `dist/assets/index-CxaB3bCx.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 490.4 KB | `f221bcc2cb94416d4c8bd339c38d935b9b7de98089d750d7c8e2497dcd5248ef` |
+| `dist/assets/index-CV-N1xM7.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 492.4 KB | `210167688abeeeeea4f8ae5d842418fc28457514a2cc0bb519d5129915a5c612` |
 | `dist/assets/index-fCoY56b9.css` | Config UI CSS bundle (UniHub styles + mouse art) | 265.4 KB | `bc7b5a887dc85c4495c56376508c8755b7f6fe6595e06a4ff0b29a98c5961af0` |

@@ -95,9 +95,19 @@ pub struct EngineStatus {
     pub scripts: usize,
     pub gshift: bool,
     pub suspended: bool,
+    /// True while any source (manual suspend, game mode or rebind mode) is
+    /// passing raw mouse buttons straight through to Windows.
+    pub passthrough: bool,
+    pub rebind_active: bool,
+    pub foreground_passthrough: bool,
 }
 
 pub type EventHandler = Arc<dyn Fn(EngineEvent) + Send + Sync>;
+
+/// How long Ctrl+Alt+Shift+R (or the Settings button) passes raw physical
+/// mouse buttons through so a game's rebinder sees Middle Mouse instead of our
+/// injected keyboard shortcut.
+pub const REBIND_MODE_SECS: u64 = 30;
 
 #[derive(Debug, Clone, Copy, Default, Serialize)]
 pub struct HookTelemetry {
@@ -113,7 +123,12 @@ pub(crate) struct Shared {
     pub(crate) script_runtime: RwLock<Option<Arc<ScriptRuntime>>>,
     pub(crate) jobs: Sender<Job>,
     pub(crate) gshift: AtomicBool,
+    /// Toggled by Ctrl+Alt+Shift+Q (emergency suspend) or IPC.
     pub(crate) suspended: AtomicBool,
+    /// True while a foreground application has "Raw mouse buttons (game mode)" enabled.
+    pub(crate) foreground_passthrough: AtomicBool,
+    /// Timed rebind window (Ctrl+Alt+Shift+R or Settings button).
+    pub(crate) rebind_until: Mutex<Option<Instant>>,
     pub(crate) press_state: Mutex<PressState>,
     /// Deduplicates horizontal tilt when both the OS wheel message and the
     /// HID++ spy report describe the same physical click.
@@ -154,6 +169,41 @@ impl Shared {
         }
         self.queue(Job::ReleaseAll);
     }
+
+    /// Rebinding in a game must never see injected keys. Any of these sources
+    /// bypasses the mapping hooks so Windows delivers physical buttons natively.
+    pub(crate) fn is_suspended(&self) -> bool {
+        if self.suspended.load(Ordering::Relaxed)
+            || self.foreground_passthrough.load(Ordering::Relaxed)
+        {
+            return true;
+        }
+        self.rebind_active()
+    }
+
+    pub(crate) fn rebind_active(&self) -> bool {
+        self.rebind_until
+            .lock()
+            .ok()
+            .and_then(|guard| *guard)
+            .is_some_and(|until| Instant::now() < until)
+    }
+
+    pub(crate) fn activate_rebind_mode(&self) {
+        self.activate_rebind_mode_for(Duration::from_secs(REBIND_MODE_SECS));
+    }
+
+    pub(crate) fn activate_rebind_mode_for(&self, duration: Duration) {
+        let now = Instant::now();
+        if let Ok(mut guard) = self.rebind_until.lock() {
+            *guard = if guard.is_some_and(|until| until > now) {
+                None
+            } else {
+                Some(now + duration)
+            };
+        }
+        self.release_all();
+    }
 }
 
 pub(crate) fn action_supported(action: &Action) -> bool {
@@ -191,6 +241,8 @@ impl Engine {
             jobs: job_tx,
             gshift: AtomicBool::new(false),
             suspended: AtomicBool::new(false),
+            foreground_passthrough: AtomicBool::new(false),
+            rebind_until: Mutex::new(None),
             press_state: Mutex::new(PressState::default()),
             wheel_latch: Mutex::new(HashMap::new()),
             last_profile: Mutex::new(String::new()),
@@ -260,7 +312,21 @@ impl Engine {
     }
 
     pub fn is_suspended(&self) -> bool {
-        self.shared.suspended.load(Ordering::Relaxed)
+        self.shared.is_suspended()
+    }
+
+    /// Called by the foreground watcher when the focused application has
+    /// "Raw mouse buttons (game mode)" enabled.
+    pub fn set_foreground_passthrough(&self, enabled: bool) {
+        if self.shared.foreground_passthrough.swap(enabled, Ordering::Relaxed) && enabled {
+            self.shared.release_all();
+        }
+    }
+
+    /// Temporarily bypasses all remapping so an app's input recorder sees the
+    /// physical mouse button. Pressing again cancels the window early.
+    pub fn start_rebind_mode(&self, duration: Duration) {
+        self.shared.activate_rebind_mode_for(duration);
     }
 
     pub fn status(&self) -> EngineStatus {
@@ -293,6 +359,12 @@ impl Engine {
                 .unwrap_or(0),
             gshift: self.shared.gshift.load(Ordering::Relaxed),
             suspended: self.shared.suspended.load(Ordering::Relaxed),
+            passthrough: self.shared.is_suspended(),
+            rebind_active: self.shared.rebind_active(),
+            foreground_passthrough: self
+                .shared
+                .foreground_passthrough
+                .load(Ordering::Relaxed),
         }
     }
 
@@ -469,5 +541,47 @@ mod tests {
                 command: DpiCommand::Shift { index: 0 }
             })
         );
+    }
+
+    #[test]
+    fn raw_mouse_passthrough_and_rebind_mode_bypass_mapping() {
+        let (tx, _rx) = mpsc::channel();
+        let shared = Shared {
+            rules: RwLock::new(Rules::default()),
+            macros: RwLock::new(HashMap::new()),
+            scripts: RwLock::new(HashMap::new()),
+            script_runtime: RwLock::new(None),
+            jobs: tx,
+            gshift: AtomicBool::new(false),
+            suspended: AtomicBool::new(false),
+            foreground_passthrough: AtomicBool::new(false),
+            rebind_until: Mutex::new(None),
+            press_state: Mutex::new(PressState::default()),
+            wheel_latch: Mutex::new(HashMap::new()),
+            last_profile: Mutex::new(String::new()),
+            event_handler: RwLock::new(None),
+            wheel: RwLock::new(WheelSettings::default()),
+            wheel_session: Mutex::new(None),
+            next_wheel_id: std::sync::atomic::AtomicU64::new(1),
+            swallow_right_up: AtomicBool::new(false),
+            telemetry: telemetry::HookCounters::default(),
+        };
+        assert!(!shared.is_suspended());
+        assert!(!shared.rebind_active());
+
+        shared.foreground_passthrough.store(true, Ordering::Relaxed);
+        assert!(shared.is_suspended());
+        shared.foreground_passthrough.store(false, Ordering::Relaxed);
+
+        shared.activate_rebind_mode_for(Duration::from_secs(30));
+        assert!(shared.is_suspended());
+        assert!(shared.rebind_active());
+        // Pressing again cancels the window early.
+        shared.activate_rebind_mode_for(Duration::from_secs(30));
+        assert!(!shared.is_suspended());
+        assert!(!shared.rebind_active());
+
+        shared.suspended.store(true, Ordering::Relaxed);
+        assert!(shared.is_suspended());
     }
 }

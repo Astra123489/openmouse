@@ -32,6 +32,13 @@ export interface LoadedState {
   runtime: RuntimeState;
 }
 
+/** Ask the resident driver to pass raw physical mouse buttons through for 30 s
+ * so a game's rebinder sees the mouse button instead of an injected key combo. */
+export async function startRebindMode(): Promise<void> {
+  await ensureDriver();
+  await driverRequest({ type: "start_rebind_mode" });
+}
+
 let driverOnline = false;
 let currentDeviceId = "";
 let lastActiveProfile: string | null = null;

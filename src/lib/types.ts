@@ -127,6 +127,8 @@ export interface Application {
   title_contains?: string;
   active_profile_id: string;
   default_profile_id: string;
+  /** Game mode: pass physical mouse buttons straight through while this app is focused. */
+  raw_mouse_buttons?: boolean;
 }
 
 export interface Assignments {

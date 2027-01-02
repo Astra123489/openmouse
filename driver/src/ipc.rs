@@ -18,6 +18,9 @@ pub enum ClientMessage {
     GetConfig,
     SelectProfile { device_id: String, profile_id: String },
     SetSuspended { suspended: bool },
+    /// Temporarily pass raw physical mouse buttons through (30 s) so a game's
+    /// rebinder sees the real button instead of an injected keyboard shortcut.
+    StartRebindMode,
     SetProfileLocked { locked: bool },
     UpdateConfig { config: serde_json::Value },
     DeviceCommand {

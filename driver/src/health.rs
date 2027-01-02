@@ -21,6 +21,12 @@ pub struct HookHealth {
     pub uptime_sec: u64,
     pub driver_rss_kb: Option<u64>,
     pub last_hook_lost_at: Option<String>,
+    /// True while Ctrl+Alt+Shift+R (or the Settings button) bypasses remapping.
+    #[serde(default)]
+    pub rebind_active: bool,
+    /// True while the focused application has "Raw mouse buttons (game mode)" on.
+    #[serde(default)]
+    pub game_mode_active: bool,
 }
 
 impl HookHealth {

@@ -15,7 +15,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { Button, IconButton, Input } from "nori-ui";
+import { Button, IconButton, Input, SettingsRow, Switch } from "nori-ui";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { TopNav } from "../components/TopNav";
 import {
@@ -738,6 +738,26 @@ export function ProfilesPage() {
                   </>
                 ) : null}
               </div>
+
+              <SettingsRow
+                title="Raw mouse buttons (game mode)"
+                description={
+                  isDesktop
+                    ? "Select a specific application to enable game mode."
+                    : "Pass physical mouse buttons straight through while this app is focused. Games that record mouse inputs (e.g. Valorant) will bind Middle Mouse instead of the keys we inject."
+                }
+                disabled={isDesktop}
+                control={
+                  <Switch
+                    checked={Boolean(selectedApp.raw_mouse_buttons)}
+                    disabled={isDesktop}
+                    aria-label="Raw mouse buttons (game mode)"
+                    onChange={(checked) =>
+                      updateApplication(selectedApp.id, { raw_mouse_buttons: checked })
+                    }
+                  />
+                }
+              />
 
               <div className="application-settings-footer">
                 <Button variant="secondary" size="sm" onClick={saveApplication}>

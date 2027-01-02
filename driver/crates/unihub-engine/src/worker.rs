@@ -390,7 +390,7 @@ fn play_steps(
 
     'outer: for _ in 0..iterations {
         for step in steps {
-            if cancel.load(Ordering::Relaxed) || shared.suspended.load(Ordering::Relaxed) {
+            if cancel.load(Ordering::Relaxed) || shared.is_suspended() {
                 break 'outer;
             }
             match &step.event {
@@ -459,13 +459,13 @@ fn play_steps(
     for button in down_buttons {
         input::mouse_button(button, false);
     }
-    !cancel.load(Ordering::Relaxed) && !shared.suspended.load(Ordering::Relaxed)
+    !cancel.load(Ordering::Relaxed) && !shared.is_suspended()
 }
 
 fn sleep_cancelled(milliseconds: u32, cancel: &Arc<AtomicBool>, shared: &Arc<Shared>) -> bool {
     let mut remaining = milliseconds;
     while remaining > 0 {
-        if cancel.load(Ordering::Relaxed) || shared.suspended.load(Ordering::Relaxed) {
+        if cancel.load(Ordering::Relaxed) || shared.is_suspended() {
             return false;
         }
         let slice = remaining.min(10);

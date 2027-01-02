@@ -161,23 +161,30 @@ impl DriverRuntime {
                     if rt.stop.load(Ordering::Relaxed) {
                         break;
                     }
-                    if !rt.profile_locked.load(Ordering::Relaxed) {
-                        if let Some(app) = foreground::current() {
-                            let key = format!("{}:{}", app.process_id, app.process_path);
-                            if last.as_deref() != Some(key.as_str()) {
-                                last = Some(key);
-                                let config = rt.config.read().ok().map(|g| g.clone());
-                                if let Some(config) = config {
-                                    let binding = config.applications.iter().find(|entry| {
-                                        !entry.process.is_empty()
-                                            && (app
-                                                .process_path
-                                                .to_lowercase()
-                                                .ends_with(&entry.process.to_lowercase())
-                                                || app
-                                                    .process_name
-                                                    .eq_ignore_ascii_case(&entry.process))
-                                    });
+                    if let Some(app) = foreground::current() {
+                        let key = format!("{}:{}", app.process_id, app.process_path);
+                        if last.as_deref() != Some(key.as_str()) {
+                            last = Some(key);
+                            let config = rt.config.read().ok().map(|g| g.clone());
+                            if let Some(config) = config {
+                                let binding = config.applications.iter().find(|entry| {
+                                    !entry.process.is_empty()
+                                        && (app
+                                            .process_path
+                                            .to_lowercase()
+                                            .ends_with(&entry.process.to_lowercase())
+                                            || app
+                                                .process_name
+                                                .eq_ignore_ascii_case(&entry.process))
+                                });
+                                if let Some(engine) = rt.current_engine() {
+                                    engine.set_foreground_passthrough(
+                                        binding
+                                            .map(|entry| entry.raw_mouse_buttons)
+                                            .unwrap_or(false),
+                                    );
+                                }
+                                if !rt.profile_locked.load(Ordering::Relaxed) {
                                     if let Some(profile_id) =
                                         binding.map(|b| b.active_profile_id.clone())
                                     {
@@ -246,6 +253,13 @@ impl DriverRuntime {
             }
             None => (false, false, None, None),
         };
+        let (rebind_active, game_mode_active) = engine
+            .as_ref()
+            .map(|e| {
+                let status = e.status();
+                (status.rebind_active, status.foreground_passthrough)
+            })
+            .unwrap_or((false, false));
         HookHealth {
             hook_installed,
             hook_thread_alive,
@@ -256,6 +270,8 @@ impl DriverRuntime {
             uptime_sec: self.started_at.elapsed().as_secs(),
             driver_rss_kb: driver_rss_kb(),
             last_hook_lost_at: None,
+            rebind_active,
+            game_mode_active,
         }
     }
 
@@ -343,6 +359,16 @@ impl DriverRuntime {
             ClientMessage::SetSuspended { suspended } => {
                 if let Some(engine) = self.engine.read().ok().and_then(|e| e.clone()) {
                     engine.set_suspended(suspended);
+                }
+                ServerMessage::HookHealth {
+                    health: self.health(),
+                }
+            }
+            ClientMessage::StartRebindMode => {
+                if let Some(engine) = self.engine.read().ok().and_then(|e| e.clone()) {
+                    engine.start_rebind_mode(std::time::Duration::from_secs(
+                        unihub_engine::REBIND_MODE_SECS,
+                    ));
                 }
                 ServerMessage::HookHealth {
                     health: self.health(),

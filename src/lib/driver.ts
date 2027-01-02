@@ -33,6 +33,8 @@ export interface HookHealth {
   uptime_sec: number;
   driver_rss_kb: number | null;
   last_hook_lost_at: string | null;
+  rebind_active?: boolean;
+  game_mode_active?: boolean;
 }
 
 export type ClientMessage =
@@ -41,6 +43,7 @@ export type ClientMessage =
   | { type: "get_config" }
   | { type: "select_profile"; device_id: string; profile_id: string }
   | { type: "set_suspended"; suspended: boolean }
+  | { type: "start_rebind_mode" }
   | { type: "set_profile_locked"; locked: boolean }
   | { type: "update_config"; config: unknown }
   | { type: "device_command"; device_id: string; command: string; value: unknown }

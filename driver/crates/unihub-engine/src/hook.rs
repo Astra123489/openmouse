@@ -34,6 +34,7 @@ const LLKHF_INJECTED: u32 = 0x0000_0010;
 /// message loop exits.
 static HOOK_SHARED: RwLock<Option<Arc<Shared>>> = RwLock::new(None);
 static PANIC_LATCH: AtomicBool = AtomicBool::new(false);
+static REBIND_LATCH: AtomicBool = AtomicBool::new(false);
 
 fn hook_shared() -> Option<Arc<Shared>> {
     HOOK_SHARED.read().ok().and_then(|guard| guard.clone())
@@ -150,7 +151,7 @@ unsafe extern "system" fn mouse_proc_inner(code: i32, wparam: WPARAM, lparam: LP
     let Some(shared) = shared_arc.as_ref() else {
         return pass_through(code, wparam, lparam);
     };
-    if shared.suspended.load(Ordering::Relaxed) {
+    if shared.is_suspended() {
         return pass_through(code, wparam, lparam);
     }
     let info = unsafe { &*(lparam.0 as *const MSLLHOOKSTRUCT) };
@@ -343,6 +344,9 @@ fn is_identity_mouse(control: &str, action: &Action) -> bool {
 }
 
 pub(crate) fn handle_button(shared: &Arc<Shared>, control: &'static str, down: bool) -> bool {
+    if shared.is_suspended() {
+        return false;
+    }
     // While the wheel is open every control except the activation is the
     // wheel's. This covers firmware-only controls, which reach the mapping
     // path through `inject_control` rather than the mouse hook.
@@ -439,6 +443,9 @@ pub(crate) fn handle_button(shared: &Arc<Shared>, control: &'static str, down: b
 }
 
 pub(crate) fn handle_wheel(shared: &Arc<Shared>, control: &'static str) -> bool {
+    if shared.is_suspended() {
+        return false;
+    }
     if crate::wheel::is_active(shared) {
         return true;
     }
@@ -509,6 +516,26 @@ unsafe extern "system" fn keyboard_proc_inner(code: i32, wparam: WPARAM, lparam:
                     if suspended {
                         shared.release_all();
                     }
+                }
+                return LRESULT(1);
+            }
+        }
+    }
+
+    // Ctrl+Alt+Shift+R: 30 s of raw physical mouse buttons so a game's
+    // rebinder captures "Middle Mouse" instead of our injected Ctrl+V.
+    if info.vkCode == 0x52 {
+        if message == WM_KEYUP || message == WM_SYSKEYUP {
+            REBIND_LATCH.store(false, Ordering::Relaxed);
+            return pass_through(code, wparam, lparam);
+        }
+        if message == WM_KEYDOWN || message == WM_SYSKEYDOWN {
+            let ctrl = (unsafe { GetAsyncKeyState(0x11) } as u16 & 0x8000) != 0;
+            let alt = (unsafe { GetAsyncKeyState(0x12) } as u16 & 0x8000) != 0;
+            let shift = (unsafe { GetAsyncKeyState(0x10) } as u16 & 0x8000) != 0;
+            if ctrl && alt && shift {
+                if !REBIND_LATCH.swap(true, Ordering::Relaxed) {
+                    shared.activate_rebind_mode();
                 }
                 return LRESULT(1);
             }

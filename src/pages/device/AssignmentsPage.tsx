@@ -358,7 +358,11 @@ export function AssignmentsPage() {
         ? "ENGINE OFFLINE"
         : engineInfo.suspended
           ? "INPUT PAUSED"
-          : "ENGINE ACTIVE";
+          : engineInfo.rebind_active
+            ? "REBIND MODE"
+            : engineInfo.game_mode_active
+              ? "RAW MOUSE (GAME MODE)"
+              : "ENGINE ACTIVE";
   const engineState = !isTauri
     ? "preview"
     : !engineChecked
@@ -762,6 +766,12 @@ export function AssignmentsPage() {
             {engineInfo?.suspended ? (
               <div className="assignment-test-warn">
                 Input is paused. Press Ctrl+Alt+Shift+Q to resume.
+              </div>
+            ) : null}
+            {engineInfo?.rebind_active ? (
+              <div className="assignment-test-warn">
+                Rebind mode: raw mouse buttons pass through for 30 s. Bind your button in the game
+                now (Ctrl+Alt+Shift+R to exit early).
               </div>
             ) : null}
             {profileMismatch ? (

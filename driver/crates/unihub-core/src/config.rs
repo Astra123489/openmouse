@@ -480,6 +480,7 @@ fn migrate_v1(v1: ConfigV1) -> Config {
                     title_contains: title,
                     active_profile_id: String::new(),
                     default_profile_id: String::new(),
+                    raw_mouse_buttons: false,
                 });
                 app_profile_ids.push(Vec::new());
                 app_preferred.push(None);
@@ -676,6 +677,7 @@ mod tests {
             title_contains: None,
             active_profile_id: profile_id.clone(),
             default_profile_id: profile_id.clone(),
+            raw_mouse_buttons: false,
         });
         profile_id
     }
