@@ -21,7 +21,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { Button, IconButton } from "nori-ui";
+import { Button, Checkbox, ColorPicker, IconButton, Input, NumberInput, Textarea, Toolbar } from "nori-ui";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { keyFromEvent, modifierFromEvent } from "../lib/commands";
 import { isTauri } from "../lib/hardware";
@@ -815,13 +815,14 @@ export function MacroEditorPage() {
         >
           <ArrowLeft size={22} />
         </IconButton>
-        <input
+        <Input
           className="macro-title-input"
           value={draft.name}
           onChange={(event) => updateDraft((macro) => { macro.name = event.target.value; })}
           onBlur={() => {
             if (!draft.name.trim()) updateDraft((macro) => { macro.name = "Untitled Macro"; });
           }}
+          aria-label="Macro name"
         />
         {dirty ? <span className="unsaved-dot" title="Unsaved changes" /> : null}
         <div className="macro-header-actions">
@@ -869,16 +870,13 @@ export function MacroEditorPage() {
             {legacyRepeatCount !== null ? (
               <label className="macro-legacy-count">
                 REPEAT COUNT
-                <input
-                  type="number"
+                <NumberInput
                   min={1}
                   max={999}
                   value={legacyRepeatCount}
-                  onChange={(event) =>
+                  onChange={(count) =>
                     updateDraft((macro) => {
-                      macro.playback = {
-                        repeat_count: { count: Math.max(1, Number(event.target.value) || 1) },
-                      };
+                      macro.playback = { repeat_count: { count: Math.max(1, count || 1) } };
                     })
                   }
                 />
@@ -905,57 +903,49 @@ export function MacroEditorPage() {
 
           <aside className="macro-options">
             <div className="panel-eyebrow">OPTIONS</div>
-            <label className="check-control">
-              <input
-                type="checkbox"
-                checked={draft.use_standard_delay}
-                onChange={(event) =>
-                  updateDraft((macro) => {
-                    macro.use_standard_delay = event.target.checked;
-                  })
-                }
-              />
-              USE STANDARD DELAYS
-            </label>
+            <Checkbox
+              label="USE STANDARD DELAYS"
+              checked={draft.use_standard_delay}
+              onChange={(event) =>
+                updateDraft((macro) => {
+                  macro.use_standard_delay = event.target.checked;
+                })
+              }
+            />
             <div className="macro-option-delay">
-              <input
-                type="number"
+              <NumberInput
                 min={0}
                 max={10000}
+                suffix="ms"
                 value={draft.default_delay_ms}
-                onChange={(event) =>
+                onChange={(value) =>
                   updateDraft((macro) => {
-                    macro.default_delay_ms = Math.max(0, Number(event.target.value) || 0);
+                    macro.default_delay_ms = Math.max(0, value || 0);
                   })
                 }
               />
-              <span>ms</span>
             </div>
             <p className="macro-option-note">
               {draft.use_standard_delay
                 ? "Currently using a standard delay between actions"
                 : "Explicit delay steps are used as recorded"}
             </p>
-            <label className="check-control">
-              <input
-                type="checkbox"
-                checked={draft.show_key_events}
-                onChange={(event) =>
-                  updateDraft((macro) => {
-                    macro.show_key_events = event.target.checked;
-                  })
-                }
-              />
-              SHOW KEY DOWN/KEY UP
-            </label>
-            <label className="macro-color-row">
+            <Checkbox
+              label="SHOW KEY DOWN/KEY UP"
+              checked={draft.show_key_events}
+              onChange={(event) =>
+                updateDraft((macro) => {
+                  macro.show_key_events = event.target.checked;
+                })
+              }
+            />
+            <div className="macro-color-row">
               <span>MACRO COLOR</span>
-              <input
-                type="color"
+              <ColorPicker
                 value={draft.color ?? "#c04b63"}
-                onChange={(event) => updateColor(event.target.value)}
+                onChange={(hex) => updateColor(hex)}
               />
-            </label>
+            </div>
           </aside>
         </div>
 
@@ -1051,13 +1041,12 @@ export function MacroEditorPage() {
               <div className="macro-inspector-fields">
                 <label>
                   DX
-                  <input
-                    type="number"
+                  <NumberInput
                     value={selected.event.dx}
-                    onChange={(event) =>
+                    onChange={(dx) =>
                       updateStep(selectedStep as number, (step) => {
                         if (step.event.type === "mouse_move" || step.event.type === "wheel") {
-                          step.event.dx = Number(event.target.value);
+                          step.event.dx = dx;
                         }
                       })
                     }
@@ -1065,13 +1054,12 @@ export function MacroEditorPage() {
                 </label>
                 <label>
                   DY
-                  <input
-                    type="number"
+                  <NumberInput
                     value={selected.event.dy}
-                    onChange={(event) =>
+                    onChange={(dy) =>
                       updateStep(selectedStep as number, (step) => {
                         if (step.event.type === "mouse_move" || step.event.type === "wheel") {
-                          step.event.dy = Number(event.target.value);
+                          step.event.dy = dy;
                         }
                       })
                     }
@@ -1082,7 +1070,7 @@ export function MacroEditorPage() {
 
             {selected.event.type === "text" ? (
               <div className="macro-inspector-text">
-                <textarea
+                <Textarea
                   value={selected.event.text}
                   onChange={(event) =>
                     updateStep(selectedStep as number, (step) => {
@@ -1090,13 +1078,14 @@ export function MacroEditorPage() {
                     })
                   }
                   placeholder="Text to type…"
+                  aria-label="Text to type"
                 />
               </div>
             ) : null}
 
             {selected.event.type === "launch" ? (
               <div className="macro-inspector-launch">
-                <input
+                <Input
                   value={selected.event.path}
                   onChange={(event) =>
                     updateStep(selectedStep as number, (step) => {
@@ -1104,6 +1093,7 @@ export function MacroEditorPage() {
                     })
                   }
                   placeholder="Application path"
+                  aria-label="Application path"
                 />
                 <Button
                   variant="secondary"
@@ -1141,14 +1131,13 @@ export function MacroEditorPage() {
               {selected.event.type === "delay" ? (
                 <label>
                   DURATION
-                  <input
-                    type="number"
+                  <NumberInput
                     min={0}
                     max={120000}
                     value={selected.delay_ms}
-                    onChange={(event) =>
+                    onChange={(value) =>
                       updateStep(selectedStep as number, (step) => {
-                        step.delay_ms = Math.max(0, Number(event.target.value));
+                        step.delay_ms = Math.max(0, value);
                       })
                     }
                   />
@@ -1157,14 +1146,13 @@ export function MacroEditorPage() {
               ) : !draft.use_standard_delay ? (
                 <label>
                   DELAY AFTER
-                  <input
-                    type="number"
+                  <NumberInput
                     min={0}
                     max={120000}
                     value={selected.delay_ms}
-                    onChange={(event) =>
+                    onChange={(value) =>
                       updateStep(selectedStep as number, (step) => {
-                        step.delay_ms = Math.max(0, Number(event.target.value));
+                        step.delay_ms = Math.max(0, value);
                       })
                     }
                   />
@@ -1210,7 +1198,7 @@ export function MacroEditorPage() {
         ) : null}
       </main>
 
-      <footer className="macro-footer">
+      <Toolbar className="macro-footer">
         <Button
           variant="secondary"
           size="md"
@@ -1236,7 +1224,7 @@ export function MacroEditorPage() {
         >
           SAVE
         </Button>
-      </footer>
+      </Toolbar>
 
       <ConfirmDialog
         open={deleteConfirmOpen}

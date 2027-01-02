@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Plus, Trash2, TriangleAlert } from "lucide-react";
-import { Button, Chip, IconButton, PollingRateSelector } from "nori-ui";
+import { Button, Chip, IconButton, Input, PollingRateSelector } from "nori-ui";
 import { DpiSlider } from "../../components/DpiSlider";
 import { FeaturePanel } from "../../components/FeaturePanel";
 import { useAppStore } from "../../store/useAppStore";
@@ -111,8 +111,9 @@ export function DpiPage() {
             {dpi.levels.map((level, index) => (
               <div className="dpi-chip-wrap" key={`${level}-${index}`}>
                 {editingIndex === index ? (
-                  <input
+                  <Input
                     autoFocus
+                    aria-label="DPI value"
                     className="dpi-chip-input"
                     value={editValue}
                     onChange={(event) => setEditValue(event.target.value)}

@@ -1,12 +1,24 @@
 /* Window chrome */
-.window-chrome {
+.window-chrome.nori-titlebar {
   position: fixed;
   top: 0;
   right: 0;
   z-index: 1000;
-  display: flex;
+  width: auto;
   height: 44px;
+  background: transparent;
+  border: 0;
   -webkit-app-region: no-drag;
+}
+
+.window-chrome .nori-titlebar__brand,
+.window-chrome .nori-titlebar__center {
+  display: none;
+}
+
+.window-chrome .nori-titlebar__btn {
+  width: 46px;
+  height: 44px;
 }
 
 .window-control {
@@ -195,16 +207,11 @@
 }
 
 .profile-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: 300px;
   padding: 6px;
   border: 1px solid #ffffff19;
   border-radius: var(--radius);
   background: #1c1d20;
   box-shadow: var(--shadow-menu);
-  animation: menu-in 120ms var(--ease);
 }
 
 @keyframes menu-in {

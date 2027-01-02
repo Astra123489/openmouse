@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Search, X } from "lucide-react";
+import { Input } from "nori-ui";
 import {
   actionCommands,
   commandSections,
@@ -195,26 +196,23 @@ export function WheelActionPicker({
             </button>
           ))}
         </div>
-        <label className="search-field wheel-picker-search">
-          <Search size={14} />
-          <input
-            autoFocus
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search for an action"
-          />
-          {query ? (
-            <button aria-label="Clear search" onClick={() => setQuery("")}>
-              <X size={13} />
-            </button>
-          ) : null}
-        </label>
+        <Input
+          className="wheel-picker-search"
+          aria-label="Search for an action"
+          leftIcon={<Search size={14} />}
+          clearable
+          autoFocus
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search for an action"
+        />
 
         {tab === "keys" ? (
           <div className="shortcut-capture">
             <span className="library-section-title">CUSTOM SHORTCUT</span>
             <div>
-              <input
+              <Input
+                aria-label="Record a key combination"
                 readOnly
                 value={captured ? chordLabel(captured.key, captured.modifiers) : ""}
                 placeholder="Click here, then press a key combination"

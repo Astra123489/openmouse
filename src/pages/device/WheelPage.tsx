@@ -511,7 +511,8 @@ export function WheelPage() {
                             {index + 1}
                           </span>
                           <div className="wheel-wing-fields">
-                            <input
+                            <Input
+                              aria-label={`Command ${index + 1} label`}
                               value={wing.label}
                               placeholder={actionLabel(wing.action, config)}
                               onChange={(event) =>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { MousePointer2, RefreshCw, ScanSearch, Usb } from "lucide-react";
-import { Button, Modal } from "nori-ui";
+import { Button, Modal, Tag } from "nori-ui";
 import {
   captureRawButton,
   hidUsageLabel,
@@ -145,11 +145,11 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
                         {engineDevice.controls.length} controls already assignable
                       </span>
                     </div>
-                    <span className="input-lab-engine-badge">HID++ / ENGINE</span>
+                    <Tag tone="accent" size="sm" className="input-lab-engine-badge">HID++ / ENGINE</Tag>
                   </div>
                   <div className="input-lab-engine-chips">
                     {engineDevice.controls.map((control) => (
-                      <span key={control.id}>{control.label}</span>
+                      <Tag key={control.id} tone="neutral" size="sm">{control.label}</Tag>
                     ))}
                   </div>
                   <p>
@@ -314,7 +314,7 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
                       </div>
                     </div>
                     {device.is_mouse ? (
-                      <span className="input-lab-mouse-badge">MOUSE</span>
+                      <Tag tone="accent" size="sm" className="input-lab-mouse-badge">MOUSE</Tag>
                     ) : null}
                   </header>
 
@@ -329,10 +329,10 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
                             {interfaceUsage(iface)}
                           </span>
                           {iface.is_mouse_collection ? (
-                            <span className="input-lab-iface-badge">MOUSE COLLECTION</span>
+                            <Tag tone="neutral" size="sm" className="input-lab-iface-badge">MOUSE COLLECTION</Tag>
                           ) : null}
                           {iface.vendor_pages.length ? (
-                            <span className="input-lab-iface-badge is-vendor">VENDOR</span>
+                            <Tag tone="neutral" size="sm" className="input-lab-iface-badge is-vendor">VENDOR</Tag>
                           ) : null}
                         </div>
 

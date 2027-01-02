@@ -1,6 +1,6 @@
 export const SCRIPT_TEMPLATE = `"""Kestrel Python script.
 
-pyautogui, PIL, pyperclip and the unihub helper module are bundled.
+pyautogui, PIL, pyperclip and the Kestrel helper module are bundled.
 Move the pointer to the top-left corner to trigger PyAutoGUI's FAILSAFE.
 """
 

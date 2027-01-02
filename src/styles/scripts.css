@@ -885,3 +885,29 @@
     flex-direction: column;
   }
 }
+
+/* Nori CodeEditor / LogConsole fill the same editor and console areas. */
+.script-code-editor.nori-code-editor {
+  flex: 1;
+  min-height: 210px;
+  border: 0;
+  border-radius: 0;
+}
+
+.script-code-editor .nori-code-editor__body {
+  flex: 1;
+  height: auto !important;
+}
+
+.script-console-output.nori-log-console {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 7px 12px;
+}
+
+/* Keep the existing page console header; hide Nori LogConsole's duplicate one. */
+.script-console-output.nori-log .nori-log__head {
+  display: none;
+}

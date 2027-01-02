@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { Minus, Square, X } from "lucide-react";
+import { TitleBar } from "nori-ui";
 
 const isTauri = "__TAURI_INTERNALS__" in window;
 
@@ -12,34 +11,9 @@ function report(action: string, error: unknown) {
   console.error(`[window] ${action} failed`, error);
 }
 
+/** Nori TitleBar reduced to the three window controls, positioned in the
+ * top-right of the existing frameless top nav (layout unchanged). */
 export function WindowChrome() {
-  const [maximized, setMaximized] = useState(false);
-
-  useEffect(() => {
-    if (!isTauri) return;
-    let mounted = true;
-    let unlisten: (() => void) | undefined;
-    void currentWindow()
-      .then(async (window) => {
-        const value = await window.isMaximized();
-        if (mounted) setMaximized(value);
-        unlisten = await window.onResized(() => {
-          void window
-            .isMaximized()
-            .then((next) => {
-              if (mounted) setMaximized(next);
-            })
-            .catch(() => {});
-        });
-      })
-      .catch((error) => report("init", error));
-
-    return () => {
-      mounted = false;
-      unlisten?.();
-    };
-  }, []);
-
   const minimize = () => {
     if (!isTauri) return;
     void currentWindow()
@@ -48,15 +22,9 @@ export function WindowChrome() {
   };
 
   const maximize = () => {
-    if (!isTauri) {
-      setMaximized((value) => !value);
-      return;
-    }
+    if (!isTauri) return;
     void currentWindow()
-      .then(async (window) => {
-        await window.toggleMaximize();
-        setMaximized(await window.isMaximized());
-      })
+      .then((window) => window.toggleMaximize())
       .catch((error) => report("maximize", error));
   };
 
@@ -68,26 +36,11 @@ export function WindowChrome() {
   };
 
   return (
-    <div className="window-chrome">
-      <button className="window-control" aria-label="Minimize" title="Minimize" onClick={minimize}>
-        <Minus size={12} strokeWidth={2} />
-      </button>
-      <button
-        className="window-control"
-        aria-label={maximized ? "Restore" : "Maximize"}
-        title={maximized ? "Restore" : "Maximize"}
-        onClick={maximize}
-      >
-        <Square size={10} strokeWidth={2} />
-      </button>
-      <button
-        className="window-control window-control-close"
-        aria-label="Close"
-        title="Close"
-        onClick={close}
-      >
-        <X size={13} strokeWidth={2} />
-      </button>
-    </div>
+    <TitleBar
+      className="window-chrome"
+      onMinimize={minimize}
+      onToggleMaximize={maximize}
+      onClose={close}
+    />
   );
 }

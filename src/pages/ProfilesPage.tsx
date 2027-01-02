@@ -614,8 +614,9 @@ export function ProfilesPage() {
                     >
                       {renamingId === profile.id ? (
                         <div className="application-profile-rename">
-                          <input
+                          <Input
                             autoFocus
+                            aria-label="Profile name"
                             value={renameDraft}
                             onChange={(event) => setRenameDraft(event.target.value)}
                             onBlur={() => commitRename(profile.id)}

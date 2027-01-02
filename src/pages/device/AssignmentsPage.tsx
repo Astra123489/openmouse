@@ -15,8 +15,10 @@ import {
   Chip,
   IconButton,
   Input,
+  Keycap,
   SegmentedControl,
   Tabs,
+  Tag,
 } from "nori-ui";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { DeviceMouseArt } from "../../components/DeviceMouseArt";
@@ -262,9 +264,9 @@ export function AssignmentsPage() {
 
   const renderAssigned = (action: Action) =>
     assignmentsFor(action).map((control) => (
-      <span className="assignment-badge" key={control.id} title={control.label}>
+      <Tag key={control.id} tone="accent" size="sm" className="assignment-badge" title={control.label}>
         {shortLabels[control.id] ?? control.label.slice(0, 3)}
-      </span>
+      </Tag>
     ));
 
   const renderCommandRow = (command: CommandDef) => {
@@ -282,7 +284,11 @@ export function AssignmentsPage() {
         }}
         onClick={() => queueCommand(command)}
       >
-        <span className="command-shortcut">{command.shortcut ?? ""}</span>
+        {command.shortcut ? (
+          <Keycap tone="neutral" className="command-shortcut">{command.shortcut}</Keycap>
+        ) : (
+          <span className="command-shortcut" />
+        )}
         <span className="command-label">{command.label}</span>
         <span className="command-assigned">{renderAssigned(command.action)}</span>
       </button>
@@ -740,7 +746,7 @@ export function AssignmentsPage() {
                 {engineLabel}
               </span>
             </div>
-            <input
+            <Input
               className="assignment-test-input"
               value={testValue}
               onChange={(event) => setTestValue(event.target.value)}

@@ -1,10 +1,8 @@
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
-  type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
 import {
@@ -23,7 +21,7 @@ import {
   Terminal,
   Trash2,
 } from "lucide-react";
-import { Button, IconButton } from "nori-ui";
+import { Button, CodeEditor, IconButton, Input, LogConsole } from "nori-ui";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { PythonPackagesModal } from "../components/PythonPackagesModal";
 import { TopNav } from "../components/TopNav";
@@ -40,170 +38,6 @@ import {
 } from "../lib/hardware";
 import { scriptLineCount } from "../lib/pythonScripts";
 import { useAppStore } from "../store/useAppStore";
-
-const keywords = new Set(
-  "and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case".split(
-    " ",
-  ),
-);
-const constants = new Set(["True", "False", "None"]);
-
-function escapeHtml(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-const pythonTokenPattern =
-  /#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|(?:[rRbBuUfF]{1,2})?"(?:\\.|[^"\\\n])*"|(?:[rRbBuUfF]{1,2})?'(?:\\.|[^'\\\n])*'|@[A-Za-z_]\w*|\b(?:def|class)\s+[A-Za-z_]\w*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b/g;
-
-function renderPython(code: string): string {
-  let html = "";
-  let cursor = 0;
-  for (const match of code.matchAll(pythonTokenPattern)) {
-    const token = match[0];
-    const index = match.index ?? 0;
-    html += escapeHtml(code.slice(cursor, index));
-    cursor = index + token.length;
-
-    const rest = code.slice(cursor);
-    const definition = /^(def|class)(\s+)([A-Za-z_]\w*)$/.exec(token);
-    if (token.startsWith("#")) {
-      html += `<span class="tok-comment">${escapeHtml(token)}</span>`;
-    } else if (token.startsWith("@")) {
-      html += `<span class="tok-decorator">${escapeHtml(token)}</span>`;
-    } else if (/^(?:[rRbBuUfF]{0,2})(?:"""|'''|"|')/.test(token)) {
-      html += `<span class="tok-string">${escapeHtml(token)}</span>`;
-    } else if (definition) {
-      html += `<span class="tok-keyword">${definition[1]}</span>${definition[2]}<span class="tok-function">${definition[3]}</span>`;
-    } else if (keywords.has(token)) {
-      html += `<span class="tok-keyword">${escapeHtml(token)}</span>`;
-    } else if (constants.has(token)) {
-      html += `<span class="tok-constant">${escapeHtml(token)}</span>`;
-    } else if (/^\d/.test(token)) {
-      html += `<span class="tok-number">${escapeHtml(token)}</span>`;
-    } else if (/^[A-Za-z_]\w*$/.test(token) && /^\s*\(/.test(rest)) {
-      html += `<span class="tok-function">${escapeHtml(token)}</span>`;
-    } else {
-      html += escapeHtml(token);
-    }
-  }
-  html += escapeHtml(code.slice(cursor));
-  return html;
-}
-
-function PythonEditor({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange: (next: string) => void;
-}) {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const highlightRef = useRef<HTMLPreElement>(null);
-  const gutterRef = useRef<HTMLDivElement>(null);
-  const highlighted = useMemo(() => renderPython(value), [value]);
-  const lineNumbers = useMemo(
-    () =>
-      Array.from({ length: Math.max(1, value.split("\n").length) }, (_, index) =>
-        String(index + 1),
-      ).join("\n"),
-    [value],
-  );
-
-  const syncScroll = () => {
-    const textarea = textareaRef.current;
-    if (!textarea) return;
-    if (highlightRef.current) {
-      highlightRef.current.scrollTop = textarea.scrollTop;
-      highlightRef.current.scrollLeft = textarea.scrollLeft;
-    }
-    if (gutterRef.current) gutterRef.current.scrollTop = textarea.scrollTop;
-  };
-
-  const handleKeyDown = (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
-    const target = event.currentTarget;
-    if (event.key === "Tab") {
-      event.preventDefault();
-      const start = target.selectionStart;
-      const end = target.selectionEnd;
-      if (event.shiftKey) {
-        const lineStart = value.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
-        const leading = value.slice(lineStart, start).match(/^ {1,4}/);
-        if (!leading) return;
-        target.setRangeText("", lineStart, lineStart + leading[0].length, "end");
-        const cursor = Math.max(lineStart, start - leading[0].length);
-        onChange(target.value);
-        requestAnimationFrame(() => {
-          target.selectionStart = cursor;
-          target.selectionEnd = cursor;
-        });
-        return;
-      }
-      if (start !== end && value.slice(start, end).includes("\n")) {
-        const lineStart = value.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
-        const block = value.slice(lineStart, end);
-        target.setRangeText(
-          block
-            .split("\n")
-            .map((line) => `    ${line}`)
-            .join("\n"),
-          lineStart,
-          end,
-          "select",
-        );
-      } else {
-        target.setRangeText("    ", start, end, "end");
-      }
-      onChange(target.value);
-      return;
-    }
-    if (event.key === "Enter" && !event.shiftKey && !event.ctrlKey && !event.altKey) {
-      const start = target.selectionStart;
-      const end = target.selectionEnd;
-      const before = value.slice(0, start);
-      const currentLine = before.slice(before.lastIndexOf("\n") + 1);
-      const indent = currentLine.match(/^[ \t]*/)?.[0] ?? "";
-      const extra = /:\s*(?:#.*)?$/.test(currentLine) ? "    " : "";
-      const insertion = `\n${indent}${extra}`;
-      event.preventDefault();
-      target.setRangeText(insertion, start, end, "end");
-      const cursor = start + insertion.length;
-      onChange(target.value);
-      requestAnimationFrame(() => {
-        target.selectionStart = cursor;
-        target.selectionEnd = cursor;
-        syncScroll();
-      });
-    }
-  };
-
-  return (
-    <div className="python-editor">
-      <div className="code-gutter" ref={gutterRef} aria-hidden="true">
-        <pre>{lineNumbers}</pre>
-      </div>
-      <div className="code-surface">
-        <pre
-          ref={highlightRef}
-          className="code-highlight"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: `${highlighted}\n` }}
-        />
-        <textarea
-          ref={textareaRef}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          onScroll={syncScroll}
-          onKeyDown={handleKeyDown}
-          spellCheck={false}
-          autoCapitalize="off"
-          autoCorrect="off"
-          aria-label="Python code"
-          wrap="off"
-        />
-      </div>
-    </div>
-  );
-}
 
 function formatStartedAt(value: number): string {
   if (!value) return "";
@@ -240,7 +74,6 @@ export function ScriptsPage() {
   const [runtimeMenuOpen, setRuntimeMenuOpen] = useState(false);
   const [packagesOpen, setPackagesOpen] = useState(false);
   const [changingPython, setChangingPython] = useState(false);
-  const consoleRef = useRef<HTMLPreElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const runtimeMenuRef = useRef<HTMLDivElement>(null);
   const lastScriptId = useRef<string | null>(selected?.id ?? null);
@@ -344,9 +177,6 @@ export function ScriptsPage() {
   }, [runId]);
 
   useEffect(() => {
-    if (consoleRef.current) {
-      consoleRef.current.scrollTop = consoleRef.current.scrollHeight;
-    }
   }, [run?.output, consoleError, starting]);
 
   const runtimeLabel = runtime?.version ?? (isTauri ? "Python unavailable" : "Desktop app only");
@@ -680,7 +510,7 @@ export function ScriptsPage() {
             <section className="script-editor-panel">
               <header className="script-editor-header">
                 <div className="script-title-block">
-                  <input
+                  <Input
                     ref={nameInputRef}
                     className="script-name-input"
                     value={draftName}
@@ -770,7 +600,14 @@ export function ScriptsPage() {
                 </div>
               </header>
 
-              <PythonEditor value={draftCode} onChange={setDraftCode} />
+              <CodeEditor
+                value={draftCode}
+                onChange={setDraftCode}
+                language="python"
+                height="100%"
+                aria-label="Python code"
+                className="script-code-editor"
+              />
 
               <section className="script-console">
                 <header className="script-console-header">
@@ -800,12 +637,24 @@ export function ScriptsPage() {
                     Clear
                   </Button>
                 </header>
-                <pre className="script-console-output" ref={consoleRef}>
-                  {output ||
-                    (running
-                      ? "Starting the bundled Python runtime…"
-                      : "Run the script to see its output here.")}
-                </pre>
+                <LogConsole
+                  className="script-console-output"
+                  entries={
+                    output
+                      ? output.split("\n").map((text, index) => ({ id: index, text }))
+                      : [
+                          {
+                            id: 0,
+                            text: running
+                              ? "Starting the bundled Python runtime…"
+                              : "Run the script to see its output here.",
+                          },
+                        ]
+                  }
+                  autoScroll
+                  showCopy={false}
+                  height={112}
+                />
                 <div className="script-console-hint">
                   PyAutoGUI FAILSAFE is on — move the pointer to the top-left corner
                   to abort. Ctrl+Alt+Shift+Q suspends button remapping.
