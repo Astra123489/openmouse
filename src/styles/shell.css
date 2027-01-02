@@ -1211,28 +1211,27 @@
   margin-top: 16px;
 }
 
+/* Profile card — candidate 20 "Labelled action bar" */
 .application-profile-card {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  min-height: 104px;
-  padding: 12px;
-  border: 1px solid #ffffff0d;
-  border-radius: var(--radius-xs);
+  padding: 16px 18px;
+  border: 1px solid var(--nori-border);
+  border-radius: var(--radius-lg);
   background: var(--surface-low);
 }
 
 .application-profile-card.is-active {
-  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-  background: linear-gradient(180deg, #102027 0%, var(--surface-low) 100%);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface-low));
 }
 
 .application-profile-body {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 12px;
   width: 100%;
-  padding: 0;
+  padding: 0 0 12px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -1240,24 +1239,25 @@
 }
 
 .application-profile-body:hover .application-profile-name {
-  color: #fff;
+  color: var(--nori-text-strong);
 }
 
 .application-profile-title-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .application-profile-name {
   min-width: 0;
+  flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
-  font-weight: 650;
-  color: #e9eaec;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--nori-text-strong);
   transition: color 120ms var(--ease);
 }
 
@@ -1272,35 +1272,79 @@
   display: inline-flex;
   align-items: center;
   height: 16px;
-  padding: 0 5px;
-  border-radius: 3px;
+  padding: 0 6px;
+  border-radius: 4px;
   font-size: 7.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
 
 .profile-status-badge.is-active {
-  background: var(--accent-dim);
-  color: var(--accent-pale);
+  background: var(--accent);
+  color: var(--nori-on-accent);
 }
 
 .profile-status-badge.is-default {
-  background: #ffffff10;
-  color: #9b9da3;
+  background: var(--nori-track);
+  border: 1px solid var(--nori-border);
+  color: var(--nori-text-muted);
 }
 
-.application-profile-meta {
-  color: #86888e;
-  font-size: 10px;
+.application-profile-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.application-profile-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.application-profile-stat-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--nori-text-faint);
+}
+
+.application-profile-stat-value {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--nori-text-label);
 }
 
 .application-profile-actions {
   display: flex;
-  justify-content: flex-end;
-  gap: 2px;
-  margin-top: auto;
-  padding-top: 7px;
-  border-top: 1px solid #ffffff0a;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--nori-border-subtle);
+}
+
+.application-profile-actions .nori-button {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--nori-border);
+  border-radius: 7px;
+  background: var(--nori-raised);
+  color: var(--nori-text-label);
+  box-shadow: none;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.application-profile-actions .nori-button:hover:not(:disabled) {
+  background: var(--nori-raised-hover);
+  border-color: var(--nori-border-strong);
+  color: var(--nori-text-strong);
+}
+
+.application-profile-actions .nori-button:disabled {
+  opacity: 0.4;
 }
 
 .mini-action:disabled {
@@ -1321,6 +1365,7 @@
 .application-profile-rename {
   display: flex;
   align-items: center;
+  margin-bottom: 12px;
 }
 
 .application-profile-rename input {

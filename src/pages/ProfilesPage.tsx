@@ -4,14 +4,11 @@ import {
   AppWindow,
   Check,
   ChevronDown,
-  Copy,
   Crosshair,
   FolderOpen,
   Monitor,
-  Pencil,
   Plus,
   Search,
-  Star,
   Trash2,
   X,
 } from "lucide-react";
@@ -644,47 +641,63 @@ export function ProfilesPage() {
                               {isDefault ? (
                                 <span className="profile-status-badge is-default">DEFAULT</span>
                               ) : null}
+                              {!isActive && !isDefault ? (
+                                <span className="profile-status-badge is-default">CUSTOM</span>
+                              ) : null}
                             </span>
                           </span>
-                          <span className="application-profile-meta">
-                            {typeof dpi === "number" ? `${dpi} DPI` : "No DPI"}
-                            {profile.report_rate ? ` · ${profile.report_rate} Hz` : ""}
-                            {` · ${mappings} mappings`}
+                          <span className="application-profile-stats">
+                            <span className="application-profile-stat">
+                              <span className="application-profile-stat-label">DPI</span>
+                              <span className="application-profile-stat-value">
+                                {typeof dpi === "number" ? dpi : "—"}
+                              </span>
+                            </span>
+                            <span className="application-profile-stat">
+                              <span className="application-profile-stat-label">RATE</span>
+                              <span className="application-profile-stat-value">
+                                {profile.report_rate ? `${profile.report_rate} Hz` : "—"}
+                              </span>
+                            </span>
+                            <span className="application-profile-stat">
+                              <span className="application-profile-stat-label">MAPS</span>
+                              <span className="application-profile-stat-value">{mappings}</span>
+                            </span>
                           </span>
                         </button>
                       )}
 
                       <div className="application-profile-actions">
-                        <IconButton
-                          variant="ghost"
+                        <Button
+                          variant="secondary"
                           size="sm"
                           onClick={() => duplicateProfile(profile.id)}
                           title="Duplicate profile"
                           aria-label={`Duplicate ${profile.name}`}
                         >
-                          <Copy size={14} />
-                        </IconButton>
-                        <IconButton
-                          variant="ghost"
+                          Duplicate
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => startRename(profile.id, profile.name)}
+                          title="Rename profile"
+                          aria-label={`Rename ${profile.name}`}
+                        >
+                          Rename
+                        </Button>
+                        <Button
+                          variant="secondary"
                           size="sm"
                           onClick={() => makeDefaultProfile(profile.id)}
                           disabled={isDefault}
                           title={isDefault ? "Already the default" : "Make default"}
                           aria-label={`Make ${profile.name} default`}
                         >
-                          <Star size={14} />
-                        </IconButton>
-                        <IconButton
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => startRename(profile.id, profile.name)}
-                          title="Rename profile"
-                          aria-label={`Rename ${profile.name}`}
-                        >
-                          <Pencil size={14} />
-                        </IconButton>
-                        <IconButton
-                          variant="danger"
+                          Default
+                        </Button>
+                        <Button
+                          variant="secondary"
                           size="sm"
                           onClick={() => handleDeleteProfile(profile.id)}
                           disabled={isDefault || appProfiles.length <= 1}
@@ -697,8 +710,8 @@ export function ProfilesPage() {
                           }
                           aria-label={`Delete ${profile.name}`}
                         >
-                          <Trash2 size={14} />
-                        </IconButton>
+                          Delete
+                        </Button>
                       </div>
                     </article>
                   );
