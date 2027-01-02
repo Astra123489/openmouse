@@ -106,9 +106,37 @@ html[data-skin="nori"] {
   --red: var(--nori-danger);
   --red-dim: var(--nori-danger-tint);
 
-  /* Keep text fields neutral to match the classic UniHub panel chrome (#202125);
-   * Nori's default --nori-field (#1a1d1a) is green-tinted and looks out of place. */
+  /* Nori's default "Duolingo dark" neutral greys (#1a1d1a, #1f221f, ...) carry
+   * a green cast that clashes with the classic #202125 panel chrome. Map every
+   * neutral surface/border/text token to neutral grey while keeping the green
+   * accent and Nunito/squircle geometry. */
+  --nori-bg: #08090a;
+  --nori-surface: #0d0e10;
+  --nori-panel: #17181b;
+  --nori-card: #202125;
+  --nori-popover: #1c1d20;
   --nori-field: #191a1d;
+  --nori-raised: #2a2b2f;
+  --nori-raised-hover: #303136;
+  --nori-raised-press: #36373d;
+  --nori-track: #26272c;
+  --nori-inset: #141518;
+
+  --nori-border-subtle: #ffffff0d;
+  --nori-border: #ffffff1a;
+  --nori-border-strong: #ffffff33;
+  --nori-field-focus: #71747c;
+  --nori-track-ring: #4a4d54;
+
+  --nori-text-strong: #ffffff;
+  --nori-text: #f4f5f6;
+  --nori-text-label: #dcdde0;
+  --nori-text-secondary: #a0a2a8;
+  --nori-text-muted: #85878d;
+  --nori-text-placeholder: #6f7177;
+  --nori-text-faint: #595b61;
+
+  --nori-accent-tint: #6da34d26;
 
   --radius-xs: 6px;
   --radius-sm: 8px;
@@ -119,6 +147,16 @@ html[data-skin="nori"] {
   --mono: var(--nori-font-mono);
   --shadow-panel: var(--nori-shadow-dialog);
   --shadow-menu: var(--nori-shadow-menu);
+}
+
+/* Switch thumb: soft neutral rounded knob instead of a stark white square. */
+.nori-switch__thumb {
+  border-radius: 50%;
+  background: var(--nori-text-secondary);
+}
+
+.nori-switch[data-on='true'] .nori-switch__thumb {
+  background: var(--nori-white);
 }
 
 /* Window controls follow the active skin's palette. */

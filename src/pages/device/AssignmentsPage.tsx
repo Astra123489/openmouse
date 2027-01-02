@@ -512,7 +512,7 @@ export function AssignmentsPage() {
             {assignmentTab === "macros" ? (
               <>
                 <Button
-                  variant="primary"
+                  variant="secondary"
                   size="md"
                   fullWidth
                   leftIcon={<Plus size={15} />}
@@ -589,7 +589,7 @@ export function AssignmentsPage() {
             {assignmentTab === "scripts" ? (
               <>
                 <Button
-                  variant="primary"
+                  variant="secondary"
                   size="md"
                   fullWidth
                   leftIcon={<Plus size={15} />}

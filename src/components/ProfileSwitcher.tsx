@@ -35,7 +35,7 @@ export function ProfileSwitcher() {
         onOpenChange={setOpen}
         placement="bottom"
         align="end"
-        width={280}
+        width={252}
         panelClassName="profile-menu"
         trigger={
           <button

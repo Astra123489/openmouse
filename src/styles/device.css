@@ -270,12 +270,14 @@
 .create-macro-button {
   width: 100%;
   margin-top: 8px;
+  box-shadow: none;
   background: var(--surface-high);
   color: #f0f1f3;
 }
 
 .create-macro-button:hover {
   background: #34353a;
+  box-shadow: none;
 }
 
 .macro-list {

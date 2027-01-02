@@ -140,11 +140,15 @@
   z-index: 80;
 }
 
+.profile-switcher {
+  width: 252px;
+}
+
 .profile-switcher-button {
   display: flex;
   align-items: center;
   gap: 9px;
-  min-width: 252px;
+  width: 252px;
   height: 42px;
   padding: 0 11px 0 13px;
   border: 1px solid #ffffff0a;
@@ -1612,30 +1616,32 @@
   color: #ffffff;
 }
 
-.rail-button::after {
-  content: attr(data-tooltip);
-  position: absolute;
+/* Rail tooltips use Nori Tooltip, placed to the right of the rail button.
+ * The old white ::after bubble is removed (it rendered empty without data-tooltip). */
+.device-rail .nori-tooltip__bubble,
+.device-rail .nori-tooltip__bubble--bottom {
   left: calc(100% + 10px);
   top: 50%;
+  bottom: auto;
   transform: translateY(-50%) translateX(-4px);
-  z-index: 60;
-  padding: 6px 9px;
-  border-radius: 4px;
-  background: #f3f4f5;
-  color: #131417;
-  font-size: 10.5px;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 120ms var(--ease),
-    transform 120ms var(--ease);
 }
 
-.rail-button:hover::after {
-  opacity: 1;
+.device-rail .nori-tooltip:hover .nori-tooltip__bubble,
+.device-rail .nori-tooltip:focus-within .nori-tooltip__bubble {
   transform: translateY(-50%) translateX(0);
+}
+
+/* Keep the feature-panel lock tooltip inside the panel instead of clipping at its right edge. */
+.feature-panel .nori-tooltip__bubble,
+.feature-panel .nori-tooltip__bubble--bottom {
+  left: auto;
+  right: 0;
+  transform: translateY(-2px);
+}
+
+.feature-panel .nori-tooltip:hover .nori-tooltip__bubble,
+.feature-panel .nori-tooltip:focus-within .nori-tooltip__bubble {
+  transform: translateY(0);
 }
 
 .device-content {

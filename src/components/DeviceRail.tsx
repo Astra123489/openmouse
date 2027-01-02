@@ -21,7 +21,7 @@ export function DeviceRail({ active, onChange }: DeviceRailProps) {
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <Tooltip content={item.label} placement="bottom">
+            <Tooltip content={item.label}>
               <IconButton
                 key={item.tab}
                 variant="ghost"
@@ -36,7 +36,7 @@ export function DeviceRail({ active, onChange }: DeviceRailProps) {
           );
         })}
       </div>
-      <Tooltip content="Device Settings" placement="bottom">
+      <Tooltip content="Device Settings">
         <IconButton
           variant="ghost"
           size="lg"

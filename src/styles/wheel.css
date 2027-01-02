@@ -37,10 +37,14 @@
   margin-top: 14px;
 }
 
-/* Gap between section labels and Nori segmented controls. */
+/* Gap between section labels and Nori segmented controls.
+ * Nori's segmented control is inline-flex by default, so force block-level flex
+ * to put it on its own line below the label instead of overlapping it. */
 .wheel-setting .nori-segmented,
 .wheel-inspector-body .nori-segmented {
-  margin-top: 8px;
+  display: flex;
+  width: fit-content;
+  margin-top: 10px;
 }
 
 .wheel-setting-row {
@@ -284,6 +288,10 @@
   margin-top: 7px;
   color: #8b8f96;
   font-size: 10px;
+}
+
+.wheel-panel-footer .nori-button {
+  margin-top: 12px;
 }
 
 .wheel-assign-button {
