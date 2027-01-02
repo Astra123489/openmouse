@@ -136,7 +136,14 @@ pub fn spawn() {
 fn tray_main() {
     let class_name = to_wide("KestrelTrayClass");
     let tip = to_wide("Kestrel");
-    let temp = std::env::temp_dir().join("kestrel-tray.ico");
+    // Unique filename per icon build so Windows' icon cache never serves a
+    // stale tray icon from an earlier version.
+    let mut hash: u32 = 2166136261;
+    for byte in ICON_BYTES {
+        hash = (hash ^ *byte as u32).wrapping_mul(16777619);
+    }
+    let temp = std::env::temp_dir().join(format!("kestrel-tray-{hash:08x}.ico"));
+    let _ = std::fs::remove_file(std::env::temp_dir().join("kestrel-tray.ico"));
     if std::fs::write(&temp, ICON_BYTES).is_err() {
         return;
     }

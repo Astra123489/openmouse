@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2027-01-02T12:20:37.447Z
+Generated: 2027-01-02T12:27:58.197Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
@@ -58,9 +58,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `Kestrel_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3661.9 KB | `2507c02c5119761438711a6f71c2efe00f3f3529d18241543efe190f687f69e4` |
-| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2324.5 KB | `7cbe19b028de165b0bbaa66be8bf3fa6ed84ef1bf09efdab7ac98aea8573d9df` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 10193.0 KB | `693252ebf71d180c2ac157c4152ffc1349b87525d9297a424f5dd8478f83784d` |
+| `Kestrel_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3662.4 KB | `92eeed95b39d9f2e08f6969139a2bed4f3771eea972798f44783de81fb0d5401` |
+| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2326.0 KB | `e3a6dae35fe97ec8b023a9faff526ea045202bbbac3bb2d1d8c98d86c3b68edd` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 10193.0 KB | `17e7c555e3f930a55ab8b073226daa710ffdfc15a53fbb998759c708204fdad5` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 49.8 KB | `fb7aeab601eb7e3ce3898c113aa6752b2d41b72b54be6e6a309b322ac2e68539` |
 | `dist/assets/index-CTx4aO-6.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 493.6 KB | `577283616d153804ba7ee64213682d811c4617667ad02a2e0b73dc62218b2714` |
 | `dist/assets/index-Ccmy6MES.css` | Config UI CSS bundle (UniHub styles + mouse art) | 265.8 KB | `6d4e09eddf873f41fe9af4de0a7f61d12a2965858c7d314c48101d9e82861fce` |
