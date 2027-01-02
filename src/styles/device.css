@@ -1829,3 +1829,45 @@
 .assignment-test-warn.is-mismatch {
   color: color-mix(in srgb, var(--red) 55%, white);
 }
+
+/* Card-style button fallback for detected mice without a product picture */
+.button-card-fallback {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.button-card-fallback .nori-panel,
+.button-card-fallback .nori-buttongrid {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.button-card-fallback .nori-panel__header,
+.button-card-fallback .nori-panel__body {
+  padding: 0;
+}
+
+.button-card-fallback .nori-panel__header {
+  display: none;
+}
+
+.button-card-fallback .nori-buttongrid__groups {
+  gap: 14px;
+}
+
+.button-card-fallback .nori-buttongrid__cell-cat {
+  display: none;
+}
+
+.button-card-fallback.is-pending .nori-buttongrid__cell {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Nori's Popover wrap defaults to fit-content; let the card fill its grid cell. */
+.button-card-fallback .nori-popover-wrap {
+  display: flex;
+  width: 100%;
+}

@@ -1,1 +1,6 @@
-{"alwaysUpdateLinks":true,"newLinkFormat":"shortest","attachmentFolderPath":"attachments","useMarkdownLinks":false}
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "shortest",
+  "attachmentFolderPath": "attachments",
+  "useMarkdownLinks": false
+}

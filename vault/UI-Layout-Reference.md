@@ -21,7 +21,7 @@ matched closely enough. The strategy is now simpler and exact:
 | `lib/hardware.ts` | `probe_hardware`, `set_dpi`, `set_report_rate`, `sync_engine`, `engine_status` go through driver IPC; `foregroundProfile()` mirrors the driver's own foreground auto-switch; unported write codecs and removed Python runtime return graceful no-ops/errors |
 | `lib/hid.ts` | HID inventory is built from the driver's auto-detection registry instead of a separate WebView scan |
 | Removed | `MouseAppearanceModal`, `styles/mouse.css`, all appearance triggers ("Mouse appearance", "Edit shell"), `mouse_layout` / `mouse_finish` config fields, the finish picker and drag-to-move pieces |
-| Added | `components/DeviceMouseArt.tsx` + `lib/deviceArt.ts`: real product pictures per VID:PID (`src/assets/mice/<vid>-<pid>.webp`, plus `-side` for the side view) with G HUB-style callout placement and a `VIEW 1 / VIEW 2` switch; falls back to the restored read-only `MouseLayoutArt` vector illustration built from `layoutForControls(device.controls)` |
+| Added | `components/DeviceMouseArt.tsx` + `lib/deviceArt.ts`: real product pictures per VID:PID (`src/assets/mice/<vid>-<pid>.webp`, plus `-side` for the side view) with G HUB-style callout placement and a `VIEW 1 / VIEW 2` switch; no-picture fallback is the read-only `MouseLayoutArt` vector illustration on preview stages and Nori's card-style button map (`components/ButtonCardFallback.tsx`, `ButtonMapGrid` + `Keycap`) on the interactive Assignments page |
 | Nori UI | `nori-ui/styles.css` loaded; primitives backed by Nori: `Toggle`→`Switch`, `Select`→portaled `Select`, `ToastViewport`→`ToastProvider`/`useToast`, `ConfirmDialog`→Nori `ConfirmDialog`, settings/onboard/input-lab/packages dialogs→`Modal`, device info→`KeyValueGrid`, settings rows→`SettingsRow`, report rate→`PollingRateSelector`, plus `Alert`, `Button`, `Badge`, `SegmentedControl`, `Checkbox`, `Spinner`, `EmptyState`, `ErrorBoundary`. `styles/nori-skin.css` bridges the two skins and the app CSS cyan/red/yellow/surface literals were tokenized |
 | Skins | `settings.ui_skin` (`unihub` default, `nori`) applied as `<html data-skin>`; `Settings → Appearance → Interface skin` switches live. UniHub classic = dark/cyan/Inter with Nori tokens mapped onto the UniHub palette; Nori native = matte dark, leaf green `#6da34d`, Nunito, squircle corners, larger radii |
 | Title bar | `ui/src-tauri/capabilities/default.json` grants `core:window:allow-minimize`, `allow-toggle-maximize`, `allow-maximize`, `allow-unmaximize`, `allow-close`, `allow-destroy`, `allow-start-dragging`, `allow-set-fullscreen` so the frameless `− □ ×` controls and drag regions work; `WindowChrome.tsx` logs any failure |
@@ -63,6 +63,15 @@ matched closely enough. The strategy is now simpler and exact:
   device settings use Nori `Button` / `IconButton`; the macro discard prompt is a Nori `ConfirmDialog`.
   Remaining custom widgets are list rows, the non-linear DPI stage track (Nori has no non-linear
   slider; its thumbs are restyled to Nori's squircle thumb) and the circular add-step button.
+- **No-picture fallback:** button cards appear **only on the Assignments page**. For any detected
+  mouse without a registered product picture, the interactive Assignments stage shows Nori
+  `ButtonMapGrid` cards (`LMB / Primary Click`, `RMB / Secondary Click`, `MMB / Middle Click`,
+  `B4 / Back`, `B5 / Forward`, `SL / Scroll Left`, `SR / Scroll Right`, `SNP / DPI Shift`, `DPI+`,
+  `DPI−`, `PRF / Onboard Profile Cycle`, grouped as Primary, Side, Wheel, DPI & Shift, Custom).
+  Cards are clickable (select/assign), accept command drops, and follow the active profile's layer;
+  unassigned native controls show their physical button name. The Home lobby card, LIGHTSYNC stage
+  and Device Settings hero keep the original vector `MouseLayoutArt` illustration — no button cards
+  there. No fake mouse silhouette on Assignments and no drag-to-move pieces.
 - Settings modal: Nori `Modal` with `SettingsRow` sections — Appearance (Interface skin segmented
   control), Startup & Behaviour, Hardware (StatusDot + Badge + Reconnect), Input Safety (Nori `Alert`s),
   Local Data (Reset). All other dialogs (ConfirmDialog, Onboard memory, Input Lab, Python packages) are
@@ -75,8 +84,9 @@ matched closely enough. The strategy is now simpler and exact:
 Headless Chrome screenshots at 1440×900 of the dev build and a live WebView2 capture of the
 installed Tauri window connected to the resident driver (G502 HERO, 11 detected buttons, VIEW 1 with
 8 callouts and VIEW 2 with 3 callouts, no overlapping labels; clicking a callout opens the button
-inspector) confirmed the layout. The vector fallback was checked by forcing an unregistered product
-id.
+inspector) confirmed the layout. The Assignments-only card fallback was checked by forcing the
+no-picture path (11 auto-detected cards, group headings, click-to-select) while the Home lobby kept
+its vector mouse illustration.
 
 ## Explicitly not restored
 

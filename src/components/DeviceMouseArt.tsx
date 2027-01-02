@@ -4,6 +4,7 @@ import {
   type DragEvent as ReactDragEvent,
 } from "react";
 import { MouseLayoutArt } from "./MouseLayoutArt";
+import { ButtonCardFallback } from "./ButtonCardFallback";
 import {
   PHOTO_ART_HEIGHT,
   PHOTO_ART_WIDTH,
@@ -17,7 +18,7 @@ import {
   type DeviceArtView,
 } from "../lib/deviceArt";
 import { layoutForControls } from "../lib/mouseAppearance";
-import type { DeviceDescriptor, LightingZone } from "../lib/types";
+import type { Action, DeviceDescriptor, LightingZone } from "../lib/types";
 
 interface DeviceMouseArtProps {
   device: DeviceDescriptor;
@@ -29,6 +30,8 @@ interface DeviceMouseArtProps {
   pending?: boolean;
   selectedId?: string | null;
   labels?: Record<string, string>;
+  /** Current layer's actions for the card-style button fallback. */
+  actions?: Record<string, Action>;
   /** Index into `art.views`; defaults to the first view. */
   view?: number;
   onSelect?: (controlId: string) => void;
@@ -381,10 +384,26 @@ function PhotoMouseArt({
 }
 
 /** Picture of the connected mouse: the real product render when one is
- * registered for the device, otherwise the vector illustration. */
+ * registered for the device; on the interactive Assignments page, a Nori
+ * card-style button map built from the auto-detected controls; elsewhere, the
+ * read-only vector illustration. */
 export function DeviceMouseArt({ device, art, logo, ...rest }: DeviceMouseArtProps) {
   const layout = useMemo(() => layoutForControls(device.controls), [device.controls]);
   if (art) return <PhotoMouseArt art={art} device={device} {...rest} />;
+  if (rest.interactive) {
+    return (
+      <ButtonCardFallback
+        controls={device.controls}
+        labels={rest.labels}
+        actions={rest.actions}
+        selectedId={rest.selectedId}
+        pending={rest.pending}
+        className={rest.className}
+        onSelect={rest.onSelect}
+        onDropControl={rest.onDropControl}
+      />
+    );
+  }
   return (
     <MouseLayoutArt
       layout={layout}

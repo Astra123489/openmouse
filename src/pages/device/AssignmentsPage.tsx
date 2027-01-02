@@ -797,6 +797,7 @@ export function AssignmentsPage() {
             pending={Boolean(pendingAction)}
             selectedId={selectedControl}
             labels={labels}
+            actions={layerMap}
             view={viewIndex}
             onSelect={(controlId) => {
               if (pendingAction) assignToControl(controlId);
