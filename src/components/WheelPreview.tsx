@@ -76,10 +76,14 @@ export function WheelPreview({
       aria-label="Macro Wheel preview"
     >
       <defs>
-        <radialGradient id="wheel-hub-fill" cx="50%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#262a31" />
-          <stop offset="100%" stopColor="#121417" />
-        </radialGradient>
+        <linearGradient id="wheel-active-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="#6da34d" />
+          <stop offset="100%" stopColor="#7cb35a" />
+        </linearGradient>
+        <linearGradient id="wheel-fan-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stopColor="#6da34d" />
+          <stop offset="100%" stopColor="#7cb35a" />
+        </linearGradient>
       </defs>
 
       {commands.length > 0 &&
@@ -138,8 +142,10 @@ export function WheelPreview({
         );
       })}
 
-      <circle r={CORE_RADIUS} fill="url(#wheel-hub-fill)" stroke="#ffffff12" />
-      <circle r={CORE_RADIUS - 7} fill="none" stroke="#ffffff0a" />
+      {/* Duolingo hub: leaf-green ring with deep-green ledge around an inset disc */}
+      <circle r={CORE_RADIUS} fill="#3f6c11" />
+      <circle r={CORE_RADIUS - 3} fill="#6da34d" />
+      <circle r={CORE_RADIUS - 7} fill="#0d0f0e" stroke="#3f6c11" strokeWidth={2} />
       <text className="wheel-hub-title" y={-2} textAnchor="middle">
         KESTREL
       </text>

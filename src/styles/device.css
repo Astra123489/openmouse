@@ -889,38 +889,34 @@
 .dpi-chips {
   display: flex;
   align-items: center;
-  gap: 13px;
-  min-height: 29px;
+  gap: 8px;
+  min-height: 32px;
 }
 
 .dpi-chip {
   position: relative;
-  padding: 2px 0;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  background: transparent;
+  padding: 4px 11px;
+  border: 1px solid #ffffff14;
+  border-radius: 6px;
+  background: var(--nori-field);
   color: #e4e5e8;
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .dpi-chip:hover {
+  border-color: #ffffff2b;
   color: #fff;
 }
 
 .dpi-chip.active {
-  border-bottom-color: transparent;
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--nori-field));
   color: #fff;
 }
 
 .dpi-chip.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -5px;
-  height: 1px;
-  background: #fff;
+  content: none;
 }
 
 .dpi-chip-input {
@@ -1046,13 +1042,13 @@
 
 .dpi-slider-area {
   position: relative;
-  height: 155px;
+  height: 96px;
   cursor: crosshair;
 }
 
 .dpi-level-label {
   position: absolute;
-  top: 8px;
+  top: 4px;
   transform: translateX(-50%);
   padding: 0;
   border: 0;
@@ -1061,6 +1057,17 @@
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Thin connector ties each number to its knob on the track. */
+.dpi-level-label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 16px;
+  background: #ffffff24;
 }
 
 .dpi-level-label:hover {
@@ -1073,9 +1080,13 @@
   text-underline-offset: 4px;
 }
 
+.dpi-level-label.active::after {
+  background: var(--yellow);
+}
+
 .dpi-track {
   position: absolute;
-  top: 91px;
+  top: 40px;
   left: 0;
   right: 0;
   height: 1px;
@@ -1140,7 +1151,7 @@
 
 .dpi-axis {
   position: absolute;
-  top: 111px;
+  top: 60px;
   left: 0;
   right: 0;
 }

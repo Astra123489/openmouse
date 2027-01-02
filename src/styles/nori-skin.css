@@ -239,8 +239,12 @@ html[data-skin="nori"] .window-control-close:hover {
 .report-rate-row .nori-segmented {
   width: 100%;
   max-width: 100%;
-  overflow-x: visible;
+  overflow: hidden;
   justify-content: space-between;
+}
+
+.report-rate-row .nori-segmented__indicator {
+  transition: none;
 }
 
 .report-rate-row .nori-segmented__option {

@@ -560,7 +560,7 @@ export function WheelPage() {
             ) : (
               <div className="wheel-empty-state">
                 <p>This sector is reserved and empty.</p>
-                <Button variant="primary" size="sm" onClick={() => setClassification("command")}>
+                <Button variant="secondary" size="sm" onClick={() => setClassification("command")}>
                   Add a command
                 </Button>
               </div>
