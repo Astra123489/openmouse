@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "HY 4.1 Flash",
+  "productName": "Kestrel",
   "version": "4.1.0",
   "identifier": "com.hy4flash.config",
   "build": {
@@ -12,7 +12,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "HY 4.1 Flash",
+        "title": "Kestrel",
         "width": 1440,
         "height": 900,
         "minWidth": 1080,
@@ -32,9 +32,9 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
-    "publisher": "HY 4.1 Flash",
+    "publisher": "Kestrel",
     "shortDescription": "Low-RAM, focus-stable multi-brand mouse macro driver",
-    "longDescription": "HY 4.1 Flash pairs a ~8 MB resident Rust driver with an on-demand Nori UI configuration window that is destroyed on close.",
+    "longDescription": "Kestrel pairs a ~8 MB resident Rust driver with an on-demand Nori UI configuration window that is destroyed on close.",
     "category": "Utility",
     "icon": ["icons/icon.ico"],
     "resources": {

@@ -7,7 +7,7 @@ import { useAppStore } from "../store/useAppStore";
 import { Toggle } from "./Toggle";
 
 const SKIN_OPTIONS = [
-  { value: "unihub" as const, label: "UniHub classic" },
+  { value: "unihub" as const, label: "Classic dark" },
   { value: "nori" as const, label: "Nori native" },
 ];
 
@@ -43,7 +43,7 @@ export function AppSettingsModal() {
         <div className="settings-modal-eyebrow">APPEARANCE</div>
         <SettingsRow
           title="Interface skin"
-          description="UniHub classic keeps the dark/cyan Inter look. Nori native uses matte dark surfaces, leaf-green accents, Nunito and squircle corners."
+          description="Classic dark keeps the original dark/cyan Inter look. Nori native uses matte dark surfaces, leaf-green accents, Nunito and squircle corners."
           control={
             <SegmentedControl<UiSkin>
               aria-label="Interface skin"
@@ -60,7 +60,7 @@ export function AppSettingsModal() {
         <div className="settings-modal-eyebrow">STARTUP &amp; BEHAVIOUR</div>
         <SettingsRow
           title="Start with Windows"
-          description="Launch the HY 4.1 Flash driver when you sign in."
+          description="Launch the Kestrel driver when you sign in."
           control={
             <Toggle
               checked={config.settings.start_with_windows}
@@ -201,7 +201,7 @@ export function AppSettingsModal() {
 
       <div className="settings-modal-about">
         <Info size={14} />
-        <span>HY 4.1 Flash {snapshot.agent_version} · Universal mouse configuration for Windows</span>
+        <span>Kestrel {snapshot.agent_version} · Universal mouse configuration for Windows</span>
       </div>
     </Modal>
   );

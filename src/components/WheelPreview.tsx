@@ -141,7 +141,7 @@ export function WheelPreview({
       <circle r={CORE_RADIUS} fill="url(#wheel-hub-fill)" stroke="#ffffff12" />
       <circle r={CORE_RADIUS - 7} fill="none" stroke="#ffffff0a" />
       <text className="wheel-hub-title" y={-2} textAnchor="middle">
-        UNIHUB
+        KESTREL
       </text>
       <text className="wheel-hub-caption" y={16} textAnchor="middle">
         MACRO WHEEL

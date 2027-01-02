@@ -1,4 +1,4 @@
-export const SCRIPT_TEMPLATE = `"""UniHub Python script.
+export const SCRIPT_TEMPLATE = `"""Kestrel Python script.
 
 pyautogui, PIL, pyperclip and the unihub helper module are bundled.
 Move the pointer to the top-left corner to trigger PyAutoGUI's FAILSAFE.
@@ -10,7 +10,7 @@ import time
 # import unihub
 
 time.sleep(0.4)
-print("Hello from UniHub!")
+print("Hello from Kestrel!")
 `;
 
 export function scriptLineCount(code: string): number {

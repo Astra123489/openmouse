@@ -26,7 +26,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     {overlay ? (
       <WheelOverlay />
     ) : (
-      <ErrorBoundary title="HY 4.1 Flash hit an interface error">
+      <ErrorBoundary title="Kestrel hit an interface error">
         <ToastProvider>
           <App />
         </ToastProvider>

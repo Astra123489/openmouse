@@ -1,8 +1,8 @@
-# HY 4.1 Flash (isolated branch)
+# Kestrel (HY 4.1 Flash isolated branch)
 
 > **Do not merge into `main` until Phase 6 sign-off.** Progress is tracked in `vault/progress.md`.
 
-This branch is the from-scratch rebuild of the macro unit on top of the OpenMouse multi-brand protocol fork (`Astra123489/openmouse`, forked from `OpenMouse-Project/openmouse`).
+This branch is the from-scratch rebuild of the macro unit on top of the OpenMouse multi-brand protocol fork (`Astra123489/openmouse`, forked from `OpenMouse-Project/openmouse`). The product is branded **Kestrel** with a pixel-art mouse logo (`public/kestrel-logo.png`, packed into `ui/src-tauri/icons/icon.ico`); internal executable, IPC pipe and Tauri identifier names remain `hy4flash-*` for compatibility.
 
 ## Decisions
 

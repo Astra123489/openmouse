@@ -30,7 +30,7 @@ matched closely enough. The strategy is now simpler and exact:
 
 ## Layout (unchanged from UniHub)
 
-- Top bar (64 px): brand diamond + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear.
+- Top bar (64 px): Kestrel pixel-art mouse logo + `KESTREL` wordmark + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear.
 - Frameless window with custom `− □ ×` controls, 1440×900, dark theme.
 - Devices home: centered 360×492 device card with cyan glow, connection badge and footer
   (`Auto-detected · N buttons`). The card shows the connected mouse's real product picture

@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2027-01-02T10:53:14.532Z
+Generated: 2027-01-02T11:39:24.600Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
@@ -58,9 +58,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `HY4Flash_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3016.8 KB | `d44ebdd06a98846855f6235b08dbe77774f2335ae976fd5d05c1062c09b7672e` |
+| `Kestrel_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3064.2 KB | `0a17525ec41e7a257f1227c9ed7ee84a8bb14fe34d6555d8fdec050caae1ad9b` |
 | `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2227.0 KB | `afe59bebc0c959a6b42a79d29f86ecbeee82d718459c27c520bf547f12412368` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9555.0 KB | `9339374fbe791a02e5cea4cefe549690c0c75ba9c9c609413bd4593af14f7666` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9677.5 KB | `a1a6f825ebe8cea8377b67327135103f514c06523e14b475f70cdd5b1d286dc0` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 49.8 KB | `fb7aeab601eb7e3ce3898c113aa6752b2d41b72b54be6e6a309b322ac2e68539` |
-| `dist/assets/index-CxFaFzJ1.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 493.7 KB | `f9b65d12e0c94a6cf1f925efd389c7afb6b010978c7ed0cb731a9b7b129aa9e0` |
-| `dist/assets/index-S_GvNv68.css` | Config UI CSS bundle (UniHub styles + mouse art) | 265.8 KB | `4c5251b1de2b3017ff286c0ee7524fe8f21408d2c9040d8a0e7f5b5af8c6048d` |
+| `dist/assets/index-8bdZotsz.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 493.7 KB | `d0ca838491d1ac13b5417571cbbc9e5bea0434a692663880ebb705fc4d291c30` |
+| `dist/assets/index-CLpdECIS.css` | Config UI CSS bundle (UniHub styles + mouse art) | 265.8 KB | `c75fd8e6976faee09b5929469fa703c2e79374cbfc1d5e122ed3989f39b1d653` |

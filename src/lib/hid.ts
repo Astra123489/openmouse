@@ -74,7 +74,7 @@ export async function loadHidInventory(): Promise<HidDeviceInfo[]> {
 }
 
 export async function captureRawButton(_timeoutMs = 8000): Promise<RawCaptureOutcome> {
-  throw new Error("Raw button capture is not available in the HY 4.1 Flash driver");
+  throw new Error("Raw button capture is not available in the Kestrel driver");
 }
 
 export function hidUsageLabel(page: number, usage: number): string {

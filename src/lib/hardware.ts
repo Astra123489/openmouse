@@ -328,11 +328,11 @@ export async function scriptRuntimeInfo(): Promise<ScriptRuntimeInfo | null> {
 }
 
 export async function setScriptPython(_path: string | null): Promise<ScriptRuntimeInfo> {
-  throw new Error("Python scripting is not bundled in HY 4.1 Flash");
+  throw new Error("Python scripting is not bundled in Kestrel");
 }
 
 export async function scriptPackages(): Promise<PythonPackageList> {
-  throw new Error("Python scripting is not bundled in HY 4.1 Flash");
+  throw new Error("Python scripting is not bundled in Kestrel");
 }
 
 export async function engineStatus(): Promise<EngineStatus | null> {
@@ -360,7 +360,7 @@ export async function runPythonScript(
   _name: string,
   _code: string,
 ): Promise<string> {
-  throw new Error("Python scripting is not bundled in HY 4.1 Flash");
+  throw new Error("Python scripting is not bundled in Kestrel");
 }
 
 export async function scriptRunStatus(_runId: string): Promise<ScriptRunStatus | null> {

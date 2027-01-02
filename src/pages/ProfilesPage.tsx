@@ -771,7 +771,7 @@ export function ProfilesPage() {
                   <p>
                     Selected buttons pass straight through while {selectedApp.name} is focused, so
                     its rebinder sees the real mouse button instead of our injected keys. Unselected
-                    buttons keep their UniHub assignments.
+                    buttons keep their Kestrel assignments.
                   </p>
                   <div className="native-control-chips">
                     {controls.map((control) => {

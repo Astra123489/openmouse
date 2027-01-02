@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the Windows NSIS installer for HY 4.1 Flash.
+ * Builds the Windows NSIS installer for Kestrel.
  *
  * Produces a single setup.exe containing both the on-demand Tauri/Nori config
  * window and the resident Rust driver (bundled as an app resource). The config
@@ -34,13 +34,15 @@ run('npx', ['tauri', 'build', '--bundles', 'nsis'], join(root, 'ui'));
 
 // 3. Copy the installer to the branch root with a predictable name
 const bundleDir = join(root, 'ui', 'src-tauri', 'target', 'release', 'bundle', 'nsis');
-const found = existsSync(bundleDir)
-  ? readdirSync(bundleDir).find((f) => f.toLowerCase().endsWith('-setup.exe'))
-  : undefined;
+const productName = JSON.parse(readFileSync(join(root, 'ui', 'src-tauri', 'tauri.conf.json'), 'utf8')).productName;
+const setupFiles = existsSync(bundleDir)
+  ? readdirSync(bundleDir).filter((f) => f.toLowerCase().endsWith('-setup.exe'))
+  : [];
+const found = setupFiles.find((f) => f.startsWith(`${productName}_`)) ?? setupFiles[0];
 if (!found) throw new Error(`no NSIS setup.exe found in ${bundleDir}`);
 
 const src = join(bundleDir, found);
-const dest = join(root, 'HY4Flash_4.1.0_x64-setup.exe');
+const dest = join(root, `${productName}_${JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version}_x64-setup.exe`);
 copyFileSync(src, dest);
 
 const hash = createHash('sha256').update(readFileSync(dest)).digest('hex');

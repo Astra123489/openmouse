@@ -153,7 +153,7 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
                     ))}
                   </div>
                   <p>
-                    These are the controls UniHub already reads and remaps. The Raw Input
+                    These are the controls Kestrel already reads and remaps. The Raw Input
                     test below only exercises the standard Windows mouse path; HID++ controls
                     will not appear there.
                   </p>
@@ -173,7 +173,7 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
               <span>{error}</span>
               {desktopOnly ? (
                 <span className="input-lab-empty-hint">
-                  Open the installed UniHub app to inspect the HID interfaces of your mouse.
+                  Open the installed Kestrel app to inspect the HID interfaces of your mouse.
                 </span>
               ) : (
                 <button
@@ -209,7 +209,7 @@ export function InputLabModal({ open, onClose }: InputLabModalProps) {
                 </div>
               </div>
               <p className="input-lab-intro-note">
-                UniHub restores the standard five-button HID map on Logitech mice, so
+                Kestrel restores the standard five-button HID map on Logitech mice, so
                 primary, secondary, middle, Back, and Forward use the Windows mouse path.
                 Sniper, DPI keys, Profile, and wheel tilt are HID++ controls listed above.
                 Wheel tilt is a horizontal scroll axis, not a button.

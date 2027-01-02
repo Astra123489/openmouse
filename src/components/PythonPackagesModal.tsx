@@ -74,7 +74,7 @@ export function PythonPackagesModal({ open, onClose }: PythonPackagesModalProps)
       }
       description={
         data
-          ? `${data.custom ? "Custom interpreter" : "Bundled with UniHub"}${
+          ? `${data.custom ? "Custom interpreter" : "Bundled with Kestrel"}${
               data.version ? ` · ${data.version}` : ""
             }`
           : "Reading the active interpreter"

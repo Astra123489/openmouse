@@ -181,7 +181,7 @@ export function WheelOverlay() {
             textAnchor="middle"
             fontSize={15 * scale}
           >
-            UNIHUB
+            KESTREL
           </text>
           <text
             className="wheel-overlay-hub-caption"

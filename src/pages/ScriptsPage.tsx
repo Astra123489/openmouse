@@ -393,7 +393,7 @@ export function ScriptsPage() {
       return;
     }
     if (!runtime?.ready) {
-      notify("The bundled Python runtime is missing. Reinstall UniHub.", "error");
+      notify("The bundled Python runtime is missing. Reinstall Kestrel.", "error");
       return;
     }
     const name = draftName.trim();
@@ -520,7 +520,7 @@ export function ScriptsPage() {
             </div>
             <h2>Python on every button</h2>
             <p>
-              UniHub ships a private Python runtime with PyAutoGUI, Pillow and
+              Kestrel ships a private Python runtime with PyAutoGUI, Pillow and
               pyperclip. Create a script, press Run to test it, then bind it to a
               mouse button.
             </p>
@@ -588,7 +588,7 @@ export function ScriptsPage() {
                     {runtime?.ready
                       ? runtime.custom
                         ? "Custom interpreter"
-                        : "Bundled with UniHub"
+                        : "Bundled with Kestrel"
                       : isTauri
                         ? "Reinstall or choose Python"
                         : "Desktop app only"}
@@ -637,7 +637,7 @@ export function ScriptsPage() {
                         <span>
                           {runtime?.custom
                             ? "Switch back to the included runtime"
-                            : runtime?.version ?? "Included with UniHub"}
+                            : runtime?.version ?? "Included with Kestrel"}
                         </span>
                       </span>
                       {!runtime?.custom ? <Check size={13} /> : null}
