@@ -450,9 +450,19 @@ body{overflow:auto}
 .tile-num{font-size:10px;font-weight:900;color:var(--green-pale);background:color-mix(in srgb,var(--green) 15%,transparent);padding:3px 8px;border-radius:6px}
 .tile-preview{padding:16px;background:var(--page);flex:1}
 .tile-foot{padding:10px 15px;border-top:1px solid var(--line)}
-.tile-foot a{color:var(--green-pale);font-size:11px;font-weight:800;text-decoration:none}
+.tile-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tile-foot a{color:var(--muted);font-size:10.5px;font-weight:700;text-decoration:none}
 .tile-foot a:hover{text-decoration:underline}
+.open-btn{height:28px;padding:0 10px;border:1px solid color-mix(in srgb,var(--green) 45%,var(--border));border-radius:7px;background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green-pale);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.open-btn:hover{background:var(--green);color:#0b0f0a}
 .tile[data-c="02"] .card-stats{display:none}
+.overlay{position:fixed;inset:0;z-index:9999;background:#050605;display:none;flex-direction:column}
+.overlay.open{display:flex}
+.overlay-bar{height:48px;flex:0 0 48px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--border);background:var(--card)}
+.overlay-bar strong{font-size:13px;color:var(--strong);flex:1}
+.overlay-bar button{height:30px;padding:0 12px;border:1px solid var(--border);border-radius:7px;background:var(--card-raised);color:var(--label);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.overlay-bar button:hover{border-color:var(--green);color:var(--green-pale)}
+#preview-frame{flex:1;border:0;width:100%;background:var(--page)}
 `;
 const gallery = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -467,10 +477,35 @@ ${candidates.map((c) => {
   return `<div class="tile" data-c="${id}">
   <div class="tile-head"><div><div class="tile-title">${c.name}</div><div class="tile-tag">${c.tag}</div></div><span class="tile-num">#${id}</span></div>
   <div class="tile-preview">${c.card(profiles[0])}</div>
-  <div class="tile-foot"><a href="candidates/candidate-${id}.html">Open full page →</a></div>
+  <div class="tile-foot"><button class="open-btn" data-open="${id}">Open full page →</button><a href="candidates/candidate-${id}.html" target="_blank">standalone file</a></div>
 </div>`;
 }).join('\n')}
 </div>
+<div class="overlay" id="overlay"><div class="overlay-bar"><strong id="overlay-title"></strong><button id="download">Download HTML</button><button id="close">Close ×</button></div><iframe id="preview-frame" title="Candidate full page"></iframe></div>
+<script>
+const PAGES = ${JSON.stringify(Object.fromEntries(candidates.map((c) => [String(c.id).padStart(2, '0'), pageShell(c)]))).replace(/</g, '\\u003c')};
+const NAMES = ${JSON.stringify(Object.fromEntries(candidates.map((c) => [String(c.id).padStart(2, '0'), `${String(c.id).padStart(2, '0')} · ${c.name}`])))};
+const overlay = document.getElementById('overlay');
+const frame = document.getElementById('preview-frame');
+const title = document.getElementById('overlay-title');
+let current = '';
+document.querySelectorAll('.open-btn').forEach((btn) => btn.addEventListener('click', () => {
+  current = btn.getAttribute('data-open');
+  title.textContent = NAMES[current];
+  frame.srcdoc = PAGES[current];
+  overlay.classList.add('open');
+}));
+document.getElementById('close').addEventListener('click', () => overlay.classList.remove('open'));
+document.getElementById('download').addEventListener('click', () => {
+  const blob = new Blob([PAGES[current]], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'candidate-' + current + '.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') overlay.classList.remove('open'); });
+</script>
 </body></html>`;
 fs.writeFileSync(path.join(root, 'candidate.html'), gallery);
 console.log(`Generated ${candidates.length} candidates + gallery index`);
