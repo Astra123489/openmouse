@@ -15,6 +15,7 @@ pub mod ipc_win;
 pub mod registry;
 pub mod runtime;
 pub mod spy;
+pub mod tray;
 
 use serde::{Deserialize, Serialize};
 

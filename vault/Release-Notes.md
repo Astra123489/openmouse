@@ -1,6 +1,6 @@
 # HY 4.1 Flash - Release Notes (4.1.0)
 
-Generated: 2027-01-02T11:39:24.600Z
+Generated: 2027-01-02T11:53:48.485Z
 Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/openmouse`)
 **Merge policy: NO MERGE TO `main` until user sign-off.**
 
@@ -58,9 +58,9 @@ Branch: `HY-4.1-Flash` on `Astra123489/openmouse` (fork of `OpenMouse-Project/op
 
 | File | Description | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| `Kestrel_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3064.2 KB | `0a17525ec41e7a257f1227c9ed7ee84a8bb14fe34d6555d8fdec050caae1ad9b` |
-| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2227.0 KB | `afe59bebc0c959a6b42a79d29f86ecbeee82d718459c27c520bf547f12412368` |
-| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 9677.5 KB | `a1a6f825ebe8cea8377b67327135103f514c06523e14b475f70cdd5b1d286dc0` |
+| `Kestrel_4.1.0_x64-setup.exe` | Windows NSIS installer (driver + config window) | 3710.2 KB | `86c827517f21ef1c8d1aa2cefbbdcc41a5123353ce9cfb82e029aa3e4d344dd3` |
+| `driver/target/release/hy4flash-driver.exe` | Resident native driver (release) | 2474.0 KB | `7a2f66f070403d5ac81865aade19cda6b0f5513adee9455a114359fefde83b08` |
+| `ui/src-tauri/target/release/hy4flash-ui.exe` | On-demand config window shell (release) | 10231.5 KB | `b4d2125edbf55576bfd8df101bf9badbea98d6ad79eb1803364640ed59af6c71` |
 | `driver/registry/devices.toml` | Auto-detection HID registry | 49.8 KB | `fb7aeab601eb7e3ce3898c113aa6752b2d41b72b54be6e6a309b322ac2e68539` |
-| `dist/assets/index-8bdZotsz.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 493.7 KB | `d0ca838491d1ac13b5417571cbbc9e5bea0434a692663880ebb705fc4d291c30` |
-| `dist/assets/index-CLpdECIS.css` | Config UI CSS bundle (UniHub styles + mouse art) | 265.8 KB | `c75fd8e6976faee09b5929469fa703c2e79374cbfc1d5e122ed3989f39b1d653` |
+| `dist/assets/index-BkIP-6li.js` | Config UI JS bundle (UniHub base + driver bridge + mouse pictures) | 493.6 KB | `577283616d153804ba7ee64213682d811c4617667ad02a2e0b73dc62218b2714` |
+| `dist/assets/index-CTfCMBEZ.css` | Config UI CSS bundle (UniHub styles + mouse art) | 265.8 KB | `0e9971ac52f633276003bc052b8bfa354fd55effc3c99326ad74fd01868ed252` |

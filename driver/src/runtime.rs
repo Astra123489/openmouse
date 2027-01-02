@@ -201,6 +201,9 @@ impl DriverRuntime {
         // HID++ button spy for the G502 HERO's firmware-only buttons.
         crate::spy::spawn(&runtime);
 
+        // Resident tray icon (message-only window, opens the config window on click).
+        crate::tray::spawn();
+
         eprintln!(
             "[hy4flash] driver ready | pipe={PIPE_NAME} | registry={} vendors / {} filters | {} devices",
             runtime.registry.vendor_count(),

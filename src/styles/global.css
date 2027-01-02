@@ -486,18 +486,18 @@ input[type="number"]::-webkit-inner-spin-button {
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .brand-mark img {
-  width: 30px;
-  height: 30px;
-  border-radius: 6px;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
   display: block;
 }
 
 .brand-wordmark {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 750;
   letter-spacing: 0.16em;
   color: #f5f6f7;

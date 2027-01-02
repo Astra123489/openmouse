@@ -30,7 +30,7 @@ matched closely enough. The strategy is now simpler and exact:
 
 ## Layout (unchanged from UniHub)
 
-- Top bar (64 px): Kestrel pixel-art mouse logo + `KESTREL` wordmark + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear.
+- Top bar (64 px): Kestrel transparent pixel-art mouse logo (42 px) + `KESTREL` wordmark + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear. The resident driver also shows the same transparent Kestrel icon in the Windows tray (click to open the config window); `public/kestrel-logo.png` and `ui/src-tauri/icons/icon.ico` (6 PNG sizes) both use the user-supplied transparent, enlarged art.
 - Frameless window with custom `− □ ×` controls, 1440×900, dark theme.
 - Devices home: centered 360×492 device card with cyan glow, connection badge and footer
   (`Auto-detected · N buttons`). The card shows the connected mouse's real product picture
@@ -40,7 +40,7 @@ matched closely enough. The strategy is now simpler and exact:
   lock button, tabs and `TEST INPUT`; main stage.
 - Assignments stage: the mouse picture with G HUB's callout layout copied 1:1 from G HUB's own
   G502 HERO screens (779×590 top view, 397×514 side view) onto a 1000×700 stage. Top view: picture
-  box x 355.6–630.3, y 215.9–664.4 (274.7×448.5, the same stretch G HUB uses); label columns end at
+  box x 355.6–630.3, y 176.3–664.4 (274.7×488.1, stretched upward ~40 px so the mouse body top meets the first callout row); label columns end at
   x 77 (left) and x 917.8 (right); rules at y 200.5 / 263.4 / 329.2 / 396.9 on the left (Primary
   Click, DPI Up, Scroll Left, DPI Down) and y 200.5 / 329.2 / 423.6 on the right (Secondary Click,
   Scroll Right, Onboard Profile Cycle). Left labels are left-aligned 4 px right of a 6.5 px tick at
@@ -50,7 +50,7 @@ matched closely enough. The strategy is now simpler and exact:
   dots, so they read as one straight line. Middle Click is centred over the wheel dot (x ≈ 513.7,
   baseline 110.5) with a vertical leader from y 118.6. Dots are 14.4 px white circles with a soft
   glow (selected: 16 px + 28 px accent ring + accent label). Text: Inter 700, 17 px, 1.1 px tracking.
-  Side view (VIEW 2): picture 171.2×448.5 at x 634.4, rules at y 351 / 426.9 / 501.6 from x 77
+  Side view (VIEW 2): picture 171.2×488.1 at x 407 (aligned with the top view's centre), rules at y 351 / 426.9 / 501.6 from x 77
   (DPI Shift, Forward, Back). A `VIEW 1 / VIEW 2` Nori `Tabs` strip above a DEFAULT / G-SHIFT Nori
   `SegmentedControl` swaps the picture. Default bindings show the G HUB button name, custom
   assignments show the command. Buttons are fixed targets — click a hotspot or label to assign or

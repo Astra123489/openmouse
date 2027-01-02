@@ -22,12 +22,13 @@ const G502_CALLOUT_ROWS: Record<string, { left?: number[]; right?: number[] }> =
   side: { left: [351, 426.9, 501.6] },
 };
 
-/** Picture box on the stage, copied from G HUB (the render is stretched into
- * the same box there). Top view: x 277..491, y 182..560 of 779x590. Side view:
+/** Picture box on the stage, copied from G HUB with the mouse stretched
+ * upward so the body top sits level with the first callout row (x 277..491,
+ * y 182..560 of 779x590, extended 40 px upward from the top). Side view:
  * 142 px wide at 372 px tall of 397x514, sitting right of centre like G HUB. */
 const G502_STAGE_FRAMES: Record<string, { x: number; y: number; width: number; height: number }> = {
-  top: { x: 355.58, y: 215.93, width: 274.71, height: 448.47 },
-  side: { x: 634.4, y: 215.93, width: 171.2, height: 448.47 },
+  top: { x: 355.58, y: 176.33, width: 274.71, height: 488.07 },
+  side: { x: 407, y: 176.33, width: 171.2, height: 488.07 },
 };
 
 export type MarkerSide = "left" | "right" | "top";
@@ -152,14 +153,16 @@ const ART_SPECS: Record<string, DeviceArtSpec> = {
         picture: "046d-c08b",
         source: { width: 1391, height: 2700 },
         markers: {
-          "mouse.left": { x: 536, y: 400, side: "left" }, // g1
-          "mouse.right": { x: 1109, y: 400, side: "right" }, // g2
-          "mouse.middle": { x: 801, y: 682, side: "top" }, // g3
-          "mouse.dpi_up": { x: 320, y: 561, side: "left" }, // g8
-          "mouse.dpi_down": { x: 313, y: 814, side: "left" }, // g7
-          "wheel.right": { x: 897, y: 682, side: "right" }, // g10
-          "wheel.left": { x: 699, y: 682, side: "left" }, // g11
-          "mouse.profile": { x: 833, y: 1250, side: "right" }, // g9
+          // y markers compensate for the upward stretch so every dot stays
+          // on its callout row while the picture top reaches the first row.
+          "mouse.left": { x: 536, y: 587, side: "left" }, // g1
+          "mouse.right": { x: 1109, y: 587, side: "right" }, // g2
+          "mouse.middle": { x: 801, y: 846, side: "top" }, // g3
+          "mouse.dpi_up": { x: 320, y: 735, side: "left" }, // g8
+          "mouse.dpi_down": { x: 313, y: 967, side: "left" }, // g7
+          "wheel.right": { x: 897, y: 846, side: "right" }, // g10
+          "wheel.left": { x: 699, y: 846, side: "left" }, // g11
+          "mouse.profile": { x: 833, y: 1368, side: "right" }, // g9
         },
         calloutRows: G502_CALLOUT_ROWS.top,
         stageFrame: G502_STAGE_FRAMES.top,
@@ -170,9 +173,9 @@ const ART_SPECS: Record<string, DeviceArtSpec> = {
         picture: "046d-c08b-side",
         source: { width: 936, height: 2700 },
         markers: {
-          "mouse.sniper": { x: 272, y: 1103, side: "left" }, // g6 DPI Shift paddle
-          "mouse.forward": { x: 504, y: 1270, side: "left" }, // g5
-          "mouse.back": { x: 587, y: 1720, side: "left" }, // g4
+          "mouse.sniper": { x: 272, y: 1233, side: "left" }, // g6 DPI Shift paddle
+          "mouse.forward": { x: 504, y: 1386, side: "left" }, // g5
+          "mouse.back": { x: 587, y: 1800, side: "left" }, // g4
         },
         calloutRows: G502_CALLOUT_ROWS.side,
         stageFrame: G502_STAGE_FRAMES.side,
