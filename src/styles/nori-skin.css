@@ -106,6 +106,10 @@ html[data-skin="nori"] {
   --red: var(--nori-danger);
   --red-dim: var(--nori-danger-tint);
 
+  /* Keep text fields neutral to match the classic UniHub panel chrome (#202125);
+   * Nori's default --nori-field (#1a1d1a) is green-tinted and looks out of place. */
+  --nori-field: #191a1d;
+
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius: 10px;
