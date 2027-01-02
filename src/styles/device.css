@@ -1490,8 +1490,8 @@
 }
 
 .lighting-stage .mouse-layout-art {
-  height: calc(100vh - 168px);
-  max-height: 760px;
+  height: min(calc(100vh - 360px), 460px);
+  max-height: 460px;
   width: auto;
   max-width: 100%;
   filter: drop-shadow(0 30px 44px #000000a6);
