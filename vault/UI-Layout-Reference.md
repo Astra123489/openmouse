@@ -30,7 +30,7 @@ matched closely enough. The strategy is now simpler and exact:
 
 ## Layout (unchanged from UniHub)
 
-- Top bar (64 px): Kestrel transparent pixel-art mouse logo (42 px) + `KESTREL` wordmark + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear. The resident driver also shows the same transparent Kestrel icon in the Windows tray (click to open the config window); `public/kestrel-logo.png` and `ui/src-tauri/icons/icon.ico` (6 PNG sizes) both use the user-supplied transparent, enlarged art.
+- Top bar (64 px): Kestrel circular gear logo (42 px, transparent corners) + `KESTREL` wordmark + `Devices / Profiles / Scripts` + `Desktop: Default · AUTO` pill + settings gear. The resident driver shows the same filled circular gear in the Windows tray (click to open the config window); `public/kestrel-logo.png` (512 px) and `ui/src-tauri/icons/icon.ico` / `tray.ico` all use the user-supplied transparent gear art.
 - Frameless window with custom `− □ ×` controls, 1440×900, dark theme.
 - Devices home: centered 360×492 device card with cyan glow, connection badge and footer
   (`Auto-detected · N buttons`). The card shows the connected mouse's real product picture
